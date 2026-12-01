@@ -51,10 +51,10 @@ Rules: gold only in five places (cave, star, path, lamps, Magi lanterns); about 
 ## Costs (rough, ±25%, 10% contingency included)
 | Tier | Total | What it counts |
 |---|---|---|
-| Prop-only | ₹74,525 | Prop materials only. Figures reused from 2023, stage rented, lights rented. Half the 2023 plywood reused. Smaller rock, painted hills, simpler backdrop and cascade. |
-| Lean | ₹1,43,935 | Reuse and DIY where possible, own lights, own electrics |
-| Full | ₹2,42,000 | Everything bought new |
-Totals as rebuilt on 20 Nov (evening) for the FULLER plan (adds block N, five houses, field detail, silhouettes; they replace ₹70,015 / ₹1,34,640 / ₹2,26,765 of 20 Nov morning, ₹71,885 / ₹1,37,720 / ₹2,30,835 of 19 Nov and the earlier ₹82,885 / ₹1,50,535 / ₹2,53,660 and ₹84,645 / ₹1,58,015 / ₹2,66,640). Per block: see the owner guide start page. Block H (lights) is ₹11,550 / ₹22,550 / ₹34,900. All costs are estimates; get quotes. The interactive pack, `build-pack.pdf` and `index.html` still show the old plan and numbers.
+| Prop-only | ₹69,520 | Prop materials only. Figures reused from 2023, stage rented, lights rented. Half the 2023 plywood reused. Smaller rock, painted hills, simpler backdrop and cascade. |
+| Lean | ₹1,30,295 | Reuse and DIY where possible, own lights, own electrics |
+| Full | ₹2,27,590 | Everything bought new |
+Totals as rebuilt on 1 Dec for the COST-CUT plan: lights without the box, trunks and speaker (block H ₹7,250 / ₹14,950 / ₹23,600), borrowed ladder, spare mirror, half the skirting reused (they replace ₹74,250 / ₹1,43,495 / ₹2,40,020 and every earlier set). Per block: owner guide start page. All costs are estimates; get quotes. The interactive pack, `build-pack.pdf` and `index.html` still show the old plan and numbers.
 
 ## Schedule (today when written: 16 Nov 2026)
 Week 1 (16–22 Nov): measure on site, order long-lead items, start frame and backdrop. 23 Nov → 13 Dec: build in the workshop. 14–17 Dec: install in the church. 18–23 Dec: wire, aim, rehearse. 24 Dec: open. About 80 person-days with 6–8 volunteers.
@@ -71,7 +71,7 @@ Deck height (2 ft assumed) · ceiling height (about 15 ft assumed) and ceiling t
 - The first prompts failed because they said "church hall" and never said where the altar is. Version 2 fixed that. If a generated image is wrong, compare it against the blueprint before changing the prompt.
 
 ## FINAL plan (19 Nov 2026, built into every guide)
-- Two flat layers, no slope; craft props only (no screen, mist, resin, UV, microcontroller); pipe-cleaner angel choir is block F; lights are block H: one plug from the church socket (right behind the stage, back-left corner) into one box at the back-left of the upper layer, 12 V inside, three hand switches (Lamps, Night sky, Glory), Austin Joel's team (Team 3) builds it. Colour rule: gold only in the cave, star, path, lamps and Magi lanterns; warm white, cool white and deep indigo otherwise; no red, bright green, pink, multicolour, flashing or UV.
+- Two flat layers, no slope; craft props only (no screen, mist, resin, UV, microcontroller); pipe-cleaner angel choir is block F; lights are block H (1 Dec): ONE RCCB safety plug in the church socket (right behind the stage, back-left corner), a 5 m lead to hatch A at the back-left of the upper layer where three switched extension boards sit under a loose lid (Lamps, Night sky, Glory), one small 12 V adapter per light group, thin 12 V wires; NO distribution box, NO trunks, NO speaker, NO star-point strings; Austin Joel's team builds it. Colour rule: gold only in the cave, star, path, lamps and Magi lanterns; warm white, cool white and deep indigo otherwise; no red, bright green, pink, multicolour, flashing or UV.
 - Approved looks (replaced 20 Nov with the fuller layout): `crib-final-3q.jpg` (day) and `crib-final-night.jpg` (night) from the public spot, plus one per block (stage-bare-3q, B-cave-holy-family, C-upper-house, E-shepherds-field, F-angel-choir, G-village-street, H-lights-control, I-sky-cascade, J-backdrop, K-far-village-magi, L-foreground-view-spot, N-foreground, N-pond, M-selfie-mirror); `crib-final-top.jpg` is still the old layout. Earlier: `2026/images/generated/crib-final-3q.jpg` and `crib-final-top.jpg` (the finished crib), `stage-bare-3q.jpg` and `stage-bare-top.jpg` (the empty stage). Reference drawings: `2026/images/top-view-reference.png`, `stage-only-reference.png`, `lighting-plan.png`.
 - All-sides prompts (20 Nov): `2026/docs/all-sides-prompts.md`, one shared description of the fuller crib + 6 camera views (public spot, front, left side, above, cave close-up, night).
 - Prompts: `2026/docs/final-prompts.md` (finished crib, night version, bare stage, top views). Plans: `craft-simplification-plan.md`, `lighting-plan.md`.
@@ -82,6 +82,22 @@ Deck height (2 ft assumed) · ceiling height (about 15 ft assumed) and ceiling t
 - Outputs to send: crew = `2026/crew/crew-pack.pdf` (no prices). Keep: owner = `2026/owner/owner-guide.pdf`.
 - Regenerate everything: `make_views.py`, `make_topview_ref.py`, `make_lighting.py`, `make_stage_ref.py`, then `make_crew.py` and `make_crew_pack.py` (block data in `make_blocks.py`, steps in `crew_steps.py`, image looks in `make_prompts.py`).
 - `2026/blocks/` and `2026/share/` (older block sheets and share pack) were removed because they showed the old plan.
+
+## Three-crew tracking (1 Dec 2026, new, separate from the block guides)
+`2026/crews/`: `card-build.pdf`, `card-craft.pdf`, `card-lights.pdf` (people, order of work, shopping list without prices, tools), `board.pdf` (one row per piece, 76 pieces, ticks MADE / PLACED / LIT, fixed dates, check-ins Mon/Thu/Sat) and `pieces-build.pdf` (36), `pieces-craft.pdf` (34), `pieces-lights.pdf` (6): ONE PAGE PER PIECE with what the finished piece looks like, a drawing with exact size in feet and inches, place, materials, 3-6 plain steps and a check list. Pictures: `2026/docs/piece-prompts.md` has an image prompt for every piece (made by `source/make_piece_prompts.py`); the user generates them and saves each as `2026/images/pieces/<KEY>.jpg` (KEY like B3); `make_pieces.py` then shows it at the top of that piece's page (needs a rebuild). Rule from the user: simple words, only doable tasks (no sewing machine, no hot-wire cutter, mains only by the electrician). Plain steps live in `source/piece_text.py` (`S` and `simple()`); finished-look text in `source/make_pieces.py` (`LOOK`). BUILD = wood, thermocol, plaster (12 people); CRAFT = hand-made, placed last (8); LIGHTS = Austin Joel, Richard, Allwyn. Made by `make_crews.py`, `make_pieces.py`. The older team packs, crew pack and owner guide are rebuilt with the same cuts. Crew leads are blank.
+
+## Statues already available (user, 2 Dec 2026)
+The user already has these figures, so they are NOT made or bought and are off the shopping lists and budget: Holy Family (B6), ox and donkey (B7), sleeping travellers (C7), shepherds (E10), sheep (E11), census figures (G8), donkeys and travellers (G9), kings and camels (K4), shepherd boy (N2). Piece pages say ALREADY AVAILABLE, place only (`piece_text.AVAIL`). Piece pictures for 40 pieces are in `2026/images/pieces/`. New totals (reuse / lean / all new): ₹69,190 / ₹1,07,855 / ₹1,74,020.
+
+## 2 Dec 2026 changes
+- BACKDROP = TWO PRINTED BANNERS ONLY (user): no drape, no gold stars, no backdrop angels, no light pocket, no curtain track. Banners hang from a rope or batten at 7 ft. Block J is now 3 pieces; the pieces total is 72 (Build 36, Craft 30, Lights 6).
+- HOUSES = 5 mm PVC foam board kits (the five G houses and the C guest room walls and roof): panels packed on 5 sheets of 8 x 4 ft and drawn full size in `2026/crews/house-sheets-fullsize.pdf` (96 x 48 in pages; doors and windows dashed); stone/door/window faces are printed stickers or flex; bases stay plywood. Made by `source/make_housekits.py`.
+- Totals now (reuse / lean / all new): ₹66,110 / ₹1,03,565 / ₹1,67,750.
+- WEBSITE: `2026/site/index.html` (also `2026/crib-site.zip`): landing = top-view blueprint (hover a part for its name, click to open its block); block page = menu of its pieces with picture, exact size, steps and checks; no prices. Built by `source/make_site.py` from the same data as the piece pages. Rebuild after saving new piece pictures in `2026/images/pieces/`.
+- Pieces with pictures: about 60 of 72; missing: B7, C5, H1-H4, I6, J1, L3, M1, M2, N2, N5.
+
+## Website link (3 Dec)
+Published with GitHub Pages: https://roosewelt-nacth.github.io/Crib2k26/2026/site/ (public repo; pushing main republishes). Show lights layer and a lights card per block. Pieces still without a picture: B7, C5, H3. Finished-look picture: `2026/images/generated/crib-final-lit.jpg`.
 
 ## Files
 - `index.html`: the showcase site (GitHub Pages). `2026/pack/index.html`: the full interactive build pack.

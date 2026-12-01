@@ -8,6 +8,7 @@ import make_prompts as mp
 import make_crew as mc
 import crew_steps as cs
 import object_guide as og
+import piece_text as pt
 import team_pages as tp
 
 ROOT = mb.ROOT; OUT = os.path.join(ROOT, '2026', 'crew'); os.makedirs(os.path.join(OUT, 'img'), exist_ok=True)
@@ -74,6 +75,7 @@ def obj_pages(k):
     for p in range(0, len(objs), PER):
         cards = ''
         for i, (nm, size, mat, reuse, steps) in enumerate(objs[p:p+PER], p + 1):
+            steps = pt.S[f"{k}{i}"]; size = pt.simple(size); mat = pt.simple(mat); reuse = pt.simple(reuse)
             bx = og.BOX[k][i-1]; col = mb.rgb(k)
             boxl = (f'<p><b>Box:</b> {tp.ft(bx[0])} W × {tp.ft(bx[1])} D' + (f' × {tp.ft(bx[2])} H' if bx[2] else '') + '</p>' + tp.box_svg(bx, col)) if bx else ''
             cards += (f'<div class="box"><h2>{i}. {html.escape(nm)}</h2>{boxl}<p><b>Size and place:</b> {html.escape(size)}</p><p><b>Materials:</b> {html.escape(mat)}</p>'

@@ -17,12 +17,14 @@ MIST = '#AEBBD9'      # pond / angel cool
 TRUNK = '#444450'
 
 # (kind, label, [(x, y), ...])
+HOUSES = [(7.35, 14.0, 16.0, 6), (7.5, 12.4, 13.9, 5), (7.6, 11.0, 12.3, 4), (7.8, 9.9, 10.9, 3), (8.0, 9.15, 9.85, 2)]
+WINDOWS = [(hx + 0.05, y0 + (y1 - y0) * (i + 0.5) / n) for hx, y0, y1, n in HOUSES for i in range(n)]
 LIGHTS = [
  ('warm', 'cave glow (2 warm COB, above the arch and behind the manger)', [(3.7, 8.3), (4.7, 7.0)]),
  ('wwhite', 'manger spot (warm white)', [(4.3, 7.6)]),
  ('warm', 'cross-shadow lamp (fixed, behind the Holy Family)', [(5.1, 6.7)]),
  ('warm', 'house room lamps x3', [(4.9, 5.7), (5.4, 6.0), (5.9, 6.3)]),
- ('warm', 'window lamps x15 (A 5, B 6, C 4)', [(7.45, 9.6+0.3*i) for i in range(5)] + [(7.3, 11.5+0.28*i) for i in range(6)] + [(7.45, 13.5+0.3*i) for i in range(4)]),
+ ('warm', 'window lamps x20 (houses 1-5: 6, 5, 4, 3, 2)', WINDOWS),
  ('warm', 'campfire (orange flicker)', [(1.0, 8.3)]),
  ('warm', 'far village + Magi lanterns (40 micro LEDs)', [(8.2, 5.4+0.5*i) for i in range(8)]),
  ('neutral', 'field flood x2 (3500-4000 K)', [(1.6, 6.4), (2.9, 8.6)]),
@@ -31,18 +33,18 @@ LIGHTS = [
 ]
 PATH = [(1.9, 15.9), (2.2, 13.6), (2.9, 11.2), (3.45, 9.25), (3.73, 8.45)]
 STAR = (7.8, 1.2)
-WASH = [(2.0, 0.8), (5.0, 0.8), (8.3, 2.0)]     # indigo wash floods on small stands on the upper layer, aimed up at the backdrop
-STARBAND = [((0.1, 0.25), (9.0, 0.25)), ((8.85, 0.25), (8.85, 16.0))]   # cool-white star points along the top of both walls
+WASH = [(2.0, 0.8), (8.3, 2.0)]     # indigo wash floods on small stands on the upper layer, aimed up at the backdrop
+STARBAND = []
 DBOX = (0.7, 0.75)       # hatch A: distribution box, back-left corner of the upper layer, next to the church socket
 SOCKET = (0.0, 0.0)
 HATCH_C = (0.5, 15.5)    # front-left junction
 HATCH_B = (1.5, 4.0)     # field junction (upper layer)
 TRUNKS = [
- ('T1 left trunk', [DBOX, (0.3, 4.2), (0.3, 12.0), HATCH_C]),
- ('T1b field branch', [(0.3, 4.1), HATCH_B]),
- ('T2 back trunk', [DBOX, (4.5, 0.4), (8.9, 0.3)]),
- ('T3 right trunk', [(8.9, 0.3), (8.5, 5.4), (8.7, 9.0), (8.7, 13.0), (8.2, 15.5)]),
- ('T4 centre trunk', [DBOX, (3.0, 4.3), (4.4, 7.4)]),
+ ('L1 left lead', [DBOX, (0.3, 4.2), (0.3, 12.0), HATCH_C]),
+ ('L1b field branch', [(0.3, 4.1), HATCH_B]),
+ ('L2 back lead', [DBOX, (4.5, 0.4), (8.9, 0.3)]),
+ ('L3 right lead', [(8.9, 0.3), (8.5, 5.4), (8.7, 9.0), (8.7, 13.0), (8.2, 15.5)]),
+ ('L4 cave lead', [DBOX, (3.0, 4.3), (4.4, 7.4)]),
 ]
 
 def svg():
@@ -50,7 +52,7 @@ def svg():
     vw = mv.View('top', S, tx, ty, (0, 9, 0, 16))
     def P(x, y): return vw.pt(x, y)
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{mv.DEFS}<rect width="{W}" height="{H}" fill="#fff"/>']
-    s.append(mv.T(20, 34, 'Crib 2026 · lighting plan: one plug from the church socket (back-left corner) into one box, everything else 12 V', 24, weight='bold'))
+    s.append(mv.T(20, 34, 'Crib 2026 · lighting plan: one RCCB plug (back-left), three switched boards under hatch A, everything else 12 V', 24, weight='bold'))
     s.append(mv.T(tx, ty-14, 'TOP VIEW (x from the left edge, y from the back wall, feet)', 15, weight='bold'))
     s.append(f'<rect x="{tx}" y="{ty}" width="{9*S}" height="{16*S}" fill="#fdfdfb" stroke="#2b2a33" stroke-width="2"/>')
     for i in range(10): s.append(f'<line x1="{vw.X(i):.1f}" y1="{ty}" x2="{vw.X(i):.1f}" y2="{ty+16*S}" stroke="#e8ebf2"/>')
@@ -97,7 +99,7 @@ def svg():
     items = [(WARM, '#7a5a10', 'Warm gold 2200-2700 K: cave, lamps, windows, campfire, path, star burst, lanterns'),
              (WWHITE, '#7a5a10', 'Warm white 2700-3000 K: manger spot (the brightest spot in the crib)'),
              (NEUTRAL, '#8a7a30', 'Warm-neutral 3500-4000 K: field floods (Glory moment)'),
-             (COOL, '#3d6aa0', 'Cool white 5000-6500 K: angel lamp, star points on the walls'),
+             (COOL, '#3d6aa0', 'Cool white 5000-6500 K: angel lamp'),
              (MIST, '#3d4f8f', 'Mist blue / cool white: pond lights'),
              (INDIGO, '#fff', 'Indigo (night-blue gel on white floods, about #1A2A78): night-sky wash, floods on small stands on the upper layer'),
              ]
@@ -105,9 +107,9 @@ def svg():
         y = ly + 30 + i*30
         s.append(f'<circle cx="{lx+10}" cy="{y-5}" r="8" fill="{f}" stroke="{st_}" stroke-width="1.5"/>' + mv.T(lx+28, y, t, 13.5))
     y = ly + 30 + len(items)*30 + 14
-    s.append(f'<rect x="{lx+1}" y="{y-14}" width="24" height="20" fill="#fff2c8" stroke="#a8322c" stroke-width="3"/>' + mv.T(lx+34, y, 'D = distribution box (hatch A, back-left, upper layer): the only 230 V point', 13.5))
-    s.append(f'<line x1="{lx}" y1="{y+22}" x2="{lx+26}" y2="{y+22}" stroke="{TRUNK}" stroke-width="3" stroke-dasharray="9 5"/>' + mv.T(lx+34, y+27, 'T1–T4 = 12 V cable trunks; ceiling feed (back right) = star burst and spiral only', 13.5))
-    s.append(mv.T(lx, y+54, 'One plug into the church socket right behind the stage. B, C = junction hatches. No mains inside the crib.', 13.5, '#a8322c'))
+    s.append(f'<rect x="{lx+1}" y="{y-14}" width="24" height="20" fill="#fff2c8" stroke="#a8322c" stroke-width="3"/>' + mv.T(lx+34, y, 'D = hatch A: 3 switched boards (the only 230 V, under a loose lid)', 13.5))
+    s.append(f'<line x1="{lx}" y1="{y+22}" x2="{lx+26}" y2="{y+22}" stroke="{TRUNK}" stroke-width="3" stroke-dasharray="9 5"/>' + mv.T(lx+34, y+27, 'L1–L4 = thin 12 V leads; ceiling lead (back right) = star and spiral', 13.5))
+    s.append(mv.T(lx, y+54, 'One RCCB plug in the church socket right behind the stage. B, C = junction hatches. No mains inside the crib.', 13.5, '#a8322c'))
     s.append(mv.T(lx, y+86, 'NOT ALLOWED: red, bright green, pink, multicolour or flashing fairy lights, RGB colour-cycling.', 13.5, '#a8322c', weight='bold'))
     s.append(mv.T(lx, y+108, 'Fairy lights are steady (not twinkle/flash mode), warm white or cool white only.', 13.5, '#a8322c'))
     s.append('</svg>')

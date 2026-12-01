@@ -61,18 +61,15 @@ add('K', 'far-village rock ridge', 'box', rect(7.8,5.2,0.8,3.8), 0.0, 3.0)
 add('K', 'far village', 'box', rect(7.8,5.2,0.8,3.8), 3.0, 3.35)
 add('K', 'Magi shelf + caravan', 'box', rect(8.7,5.4,0.3,3.0), 3.6, 3.95)
 add('H', 'path of light', 'flat', [(1.75,15.9),(2.05,15.9),(2.55,13.6),(3.25,11.2),(3.8,9.25),(MOUTH[0]+0.25,MOUTH[1]),(MOUTH[0]-0.25,MOUTH[1]),(3.3,9.25),(2.75,11.2),(2.05,13.6)], 0.0, 0.03, gold=True)
-add('H', 'speaker', 'box', rect(0.0,15.2,0.3,0.4), 0.0, 0.5)
-add('H', 'distribution box (hatch A)', 'box', rect(0.0,0.2,1.2,0.8), 1.0, 1.5, hidden=True)
-for (x, y) in ((2.0,0.8),(5.0,0.8),(8.3,2.0)): add('H', 'night-sky wash flood (on a stand)', 'box', rect(x,y,0.4,0.3), 1.5, 2.3)
+add('H', 'power boards (hatch A)', 'box', rect(0.0,0.2,1.2,0.8), 1.0, 1.5, hidden=True)
+for (x, y) in ((2.0,0.8),(8.3,2.0)): add('H', 'night-sky wash flood (on a stand)', 'box', rect(x,y,0.4,0.3), 1.5, 2.3)
 for (x, y) in ((1.6,6.4),(2.9,8.6)): add('H', 'field flood (on a stand)', 'box', rect(x,y,0.4,0.3), 0.0, 0.8)
 add('H', 'angel lamp (clip lamp)', 'box', rect(1.8,2.3,0.3,0.3), 2.0, 2.5)
 add('I', 'star burst', 'star', circ(HANG[0],HANG[1],1.0), 10.5, 12.5)
 add('I', 'bead strands', 'strands', circ(HANG[0],HANG[1],0.9), 4.5, 10.5)
 add('I', 'cloud and angel spiral', 'spiral', [HANG, LND], 4.5, 10.5)
 add('J', 'back-wall banner 9 x 7 ft', 'box', rect(0,-0.12,9,0.12), 0.0, 7.0)
-add('J', 'back-wall drape', 'box', rect(0,-0.12,9,0.12), 7.0, CEIL, drape=True)
 add('J', 'right-wall banner 16 x 7 ft', 'box', rect(9.0,0,0.12,16), 0.0, 7.0)
-add('J', 'right-wall drape', 'box', rect(9.0,0,0.12,16), 7.0, CEIL, drape=True)
 add('L', 'olive tree (front left)', 'tree', circ(0.7,14.3,0.55), 0.0, 2.6)
 add('L', 'olive tree (front right)', 'tree', circ(3.7,12.3,0.45), 0.0, 1.8)
 add('L', 'plaque', 'box', rect(3.2,15.5,2.0,0.4), 0.0, 0.8)
@@ -244,7 +241,7 @@ def persp_panel(elems, fillfn, strokefn, W=1200, H=680, ghost=lambda e: False, l
         for b in COL:
             if b == 'A': continue
             sel = [e for e in elems if e['b'] == b and e['kind'] not in ('flat', 'spiral', 'strands') and not e.get('hidden')]
-            if b == 'H': sel = [e for e in elems if e['b'] == 'H' and e['name'] == 'speaker']
+            if b == 'H': sel = [e for e in elems if e['b'] == 'H' and e['name'].startswith('night-sky wash')]
             pts = [pr(sum(q[0] for q in e['poly'])/len(e['poly']), sum(q[1] for q in e['poly'])/len(e['poly']), e['z1']) for e in sel]
             if b == 'I': pts = [pr(HANG[0], HANG[1], 11.5)]
             if b == 'J': pts = [pr(1.0, 0.0, 9.0)]
@@ -283,7 +280,7 @@ def master():
         for b in COL:
             if b in ('A',): continue
             sel = [e for e in E if e['b'] == b and e['name'] != 'selfie mirror' and not (vw.kind != 'top' and e['kind'] == 'flat')]
-            if b == 'H': sel = [e for e in sel if (e['name'] == 'path of light' if vw.kind == 'top' else e['name'] == 'speaker')]
+            if b == 'H': sel = [e for e in sel if (e['name'] == 'path of light' if vw.kind == 'top' else e['name'].startswith('night-sky wash'))]
             pe = [proj(vw.kind, e) for e in sel]
             if not pe: continue
             hs = [h for (hh, _) in pe for h in hh]; ws = [w for (_, ww) in pe for w in ww]
@@ -385,7 +382,7 @@ def part_groups(b):
         elif nm == 'night-sky wash flood (on a stand)': size = '10 W 12 V cool-white flood behind a deep night-blue gel, on a small stand about 10 in high, aimed up at the backdrop'
         elif nm == 'field flood (on a stand)': size = '10 W 12 V flood, warm-neutral 3500–4000 K, on a small stand hidden behind a rock, aimed at the shepherds'
         elif nm == 'angel lamp (clip lamp)': size = '10 W cool-white 5000 K clip lamp on the sheepfold post, aimed at the angels'
-        elif nm == 'distribution box (hatch A)': size = 'metal box with 6 A MCB, 30 mA RCCB, 3 switches, power supplies; under loose lid A (1.2 × 0.8 ft)'
+        elif nm == 'power boards (hatch A)': size = 'three switched extension boards (Lamps, Night sky, Glory) on a plywood tray 1.5 × 0.8 ft, one RCCB plug to the church socket; under loose lid A (1.2 × 0.8 ft)'
         elif nm == 'shepherd': size = 'figure 1.2 ft (14 in) tall, scale 1:6; stands on a base about 4 in across'
         elif nm == 'sheep': size = 'about 0.45 ft (5 in) long, 0.4 ft (5 in) tall; real wool'
         elif nm == 'campfire': size = 'about 4 in across, 4 in tall, orange flicker LED inside'
@@ -487,9 +484,9 @@ def frame_groups():
     return [dict(no=1, name='Upper layer: two plywood boxes U1 and U2', size='each 4.5 ft × 4.5 ft × 1.5 ft high, side by side = 9 ft wide × 4.5 ft deep × 1.5 ft high', wheres=['U1: x 0–4.5, y 0–4.5; U2: x 4.5–9, y 0–4.5 (against the back wall)'], count=1, base='on the deck'),
             dict(no=2, name='Step face', size='9 ft long × 1.5 ft high plywood face along the front of the boxes; faced with dry-stone by block E', wheres=['y 4.5 (11.5 ft from the front), x 0–9'], count=1, base='on the deck'),
             dict(no=3, name='Lower layer = the rented deck', size='flat, 9 ft wide × 11.5 ft deep in front of the step (the deck itself is 16 ft long and 2 ft above the church floor)', wheres=['x 0–9, y 4.5–16'], count=1, base='0 ft (deck level)'),
-            dict(no=4, name='Hatch lid A (distribution box)', size='1.2 ft × 0.8 ft, loose plywood lid', wheres=['x 0–1.2, y 0.2–1.0'], count=1, base='flush with the top of the upper layer (+1.5 ft)'),
+            dict(no=4, name='Hatch lid A (power boards)', size='1.2 ft × 0.8 ft, loose plywood lid', wheres=['x 0–1.2, y 0.2–1.0'], count=1, base='flush with the top of the upper layer (+1.5 ft)'),
             dict(no=5, name='Hatch lid B (field junction)', size='1 ft × 0.8 ft, loose plywood lid', wheres=['x 1.0–2.0, y 3.6–4.4'], count=1, base='flush with the top of the upper layer (+1.5 ft)'),
-            dict(no=6, name='Hatch lid C (speaker)', size='1 ft × 1 ft, loose plywood lid', wheres=['x 0–1, y 15–16'], count=1, base='flush with the deck'),
+            dict(no=6, name='Hatch lid C (front-left lead junction)', size='1 ft × 1 ft, loose plywood lid', wheres=['x 0–1, y 15–16'], count=1, base='flush with the deck'),
             dict(no=7, name='Skirting, black pleated', size='25 ft run (9 ft front + 16 ft left), 2 ft drop, Velcro', wheres=['front edge and left edge'], count=1, base='hangs to the church floor')]
 
 def frame_svg():
