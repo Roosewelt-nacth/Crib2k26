@@ -35,7 +35,7 @@ def piece_data():
         out.append(dict(key=key, no=p['no'], name=p['name'], crew=p['crew'], block=k, due=mcr.fd(p['due']), lit=p['lit'], have=key in pt.AVAIL,
                         look=pt.simple(mp.LOOK.get(key, '')), where=pt.simple(o[1]), mats=('None: you already have it.' if key in pt.AVAIL else pt.simple(o[2])),
                         reuse=('Nothing to buy. Check it is clean and not broken.' if key in pt.AVAIL else pt.simple(o[3])),
-                        steps=[pt.simple(s) for s in pt.S[key]], dims=dims, checks=[c for c in checks if c], img=(f'img/{key}.jpg' if has_pic else ''), svg=svg))
+                        steps=[pt.simple(s) for s in pt.S[key]], dims=dims, checks=[c for c in checks if c], img=(f'img/{key}.jpg' if has_pic else ''), svg=svg, pos=POS[key]))
     return out
 
 def elements():
@@ -62,6 +62,28 @@ def light_data():
     items.append(dict(b='J', lab='night-sky wash floods x2', col=COLS['indigo'][0], cn=COLS['indigo'][1], pts=[[round(x, 2), round(y, 2)] for x, y in ml.WASH], note='small stands on the upper level, hidden behind a rock, aimed up at the banners', tail=False))
     leads = [[[round(x, 2), round(y, 2)] for x, y in pts] for nm, pts in ml.TRUNKS]
     return dict(items=items, leads=leads, hatch=dict(A=list(ml.DBOX), B=list(ml.HATCH_B), C=list(ml.HATCH_C)), socket=list(ml.SOCKET))
+
+def P(*pts, r=0.4): return [[round(x - r, 2), round(y - r, 2), round(x + r, 2), round(y + r, 2)] for x, y in pts]
+POS = {
+ 'A1': [[0, 0, 4.5, 4.5], [4.5, 0, 9, 4.5]], 'A2': [[0, 4.35, 9, 4.65]], 'A3': [[0, 0.2, 1.2, 1.0], [1, 3.6, 2, 4.4], [0, 15, 1, 16]], 'A4': [[0, 15.85, 9, 16.1], [-0.15, 0, 0.1, 16]], 'A5': [[0, 0, 9, 16]],
+ 'B1': [[2, 1.7, 9, 9.9]], 'B2': [[2, 1.7, 9, 9.9]], 'B3': [[2.0, 5.3, 6.8, 9.5]], 'B4': [[4.1, 7.2, 5.0, 7.8]], 'B5': [[3.6, 8.0, 3.9, 8.3]], 'B6': [[2.7, 6.2, 5.9, 8.8]], 'B7': [[4.6, 6.0, 5.8, 6.8]],
+ 'C1': [[3.0, 4.2, 7.4, 8.1]], 'C2': [[3.2, 6.0, 3.6, 6.4], [6.8, 6.0, 7.2, 6.4]], 'C3': [[3.0, 4.2, 7.4, 8.1]], 'C4': [[3.0, 4.2, 7.4, 8.1]], 'C5': [[3.0, 4.2, 7.4, 8.1]], 'C6': [[2.6, 8.2, 3.6, 9.4]], 'C7': [[3.0, 4.2, 7.4, 8.1]],
+ 'E1': [[0, 4.35, 9, 4.65]], 'E2': [[0.4, 1.75, 2.4, 3.05]], 'E3': [[2.5, 0.5, 3.5, 1.5]], 'E4': [[0, 0, 2.6, 9.6]], 'E5': [[0.85, 8.15, 1.15, 8.45]], 'E6': [[0, 6.3, 1.55, 6.55]], 'E7': [[0.05, 4.6, 0.95, 5.35]],
+ 'E8': [[0.1, 4.5, 2.2, 9.2]], 'E9': [[1.95, 9.25, 2.55, 9.85]], 'E10': [[0.2, 5.6, 1.6, 8.3]], 'E11': [[0.3, 4.8, 1.8, 9.6]],
+ 'F1': [[0.4, 1.0, 2.8, 4.0]], 'F2': [[1.45, 2.25, 1.75, 2.55]], 'F3': [[0.4, 1.0, 2.8, 4.0]],
+ 'G1': [[7.35, 14, 9, 16]], 'G2': [[7.5, 12.4, 9, 13.9]], 'G3': [[7.6, 11, 9, 12.3]], 'G4': [[7.8, 9.9, 9, 10.9]], 'G5': [[8, 9.15, 9, 9.85]], 'G6': [[6, 9.2, 7.55, 16]], 'G7': [[5.15, 10.75, 6.05, 11.65]],
+ 'G8': [[4.4, 12.4, 5.8, 13.4]], 'G9': [[3.9, 10.4, 5.0, 11.0]], 'G10': [[5.3, 14.7, 5.95, 15.55]], 'G11': [[6.15, 9.15, 6.85, 9.85]], 'G12': [[4.7, 11.5, 5.0, 11.9]],
+ 'H1': [[0, 0.2, 1.2, 1.0]], 'H2': [[0.2, 0, 0.45, 16], [0, 0.3, 9, 0.55], [8.6, 0, 8.85, 16]],
+ 'H3': P((3.7, 8.3), (4.7, 7.0), (4.3, 7.6), (5.1, 6.7), (5.4, 6.0), (1.0, 8.3), (7.5, 15), (7.8, 10.4), (2.9, 11.2), (8.2, 7), r=0.35),
+ 'H4': P((1.6, 6.4), (2.9, 8.6), (2.0, 0.8), (8.3, 2.0), (1.8, 2.3), (0.9, 11.2), (1.4, 12.4), r=0.4),
+ 'I1': [[7.3, 0.7, 8.3, 1.7]], 'I2': [[7.0, 0.4, 8.6, 2.0]], 'I3': P((7.8, 1.2), (7.3, 2.2), (6.8, 3.2), (6.4, 4.2), (6.0, 4.9), r=0.45), 'I4': P((7.3, 2.2), (6.8, 3.2), (6.4, 4.2), (6.0, 4.9), r=0.45),
+ 'I5': P((7.8, 1.2), (6.9, 2.8), (6.1, 4.6), (5.4, 6.2), r=0.3), 'I6': P((7.8, 1.2), (6.8, 3.0), (6.0, 4.9), r=0.4),
+ 'J1': [[0, -0.1, 9, 0.1], [8.9, 0, 9.1, 16]], 'J2': [[0, -0.15, 9, 0.15]], 'J3': [[8.85, 0, 9.15, 16]],
+ 'K1': [[7.8, 5.2, 8.6, 9.0]], 'K2': [[7.8, 5.2, 8.6, 9.0]], 'K3': [[8.7, 5.4, 9.0, 8.4]], 'K4': [[8.7, 5.4, 9.0, 8.4]],
+ 'L1': [[0.4, 14.0, 1.0, 14.6], [3.4, 12.0, 4.0, 12.6]], 'L2': [[3.2, 15.5, 5.2, 15.9]], 'L3': [[-3.5, 18.5, -2.5, 19.5], [-1.3, 15.2, 0.7, 17.3]],
+ 'M1': [[-7.0, 18.5, -5.0, 19.5]], 'M2': [[-5.0, 19.6, -4.3, 20.4]],
+ 'N1': [[0, 13.6, 1.7, 16]], 'N2': [[2.5, 14.9, 3.1, 15.4]], 'N3': [[3.4, 14.6, 5.25, 14.9]], 'N4': [[0.35, 10.3, 1.95, 13.3]], 'N5': [[3.0, 14.6, 6.0, 16.0]],
+}
 
 def labels():
     out = {}
@@ -113,7 +135,7 @@ h3{margin:16px 0 4px;font-size:13px;letter-spacing:.07em;text-transform:uppercas
 .mini{max-width:360px}.crew{display:inline-block;border-radius:999px;padding:2px 10px;color:#fff;font-size:12px;font-weight:700}
 .empty{color:var(--mute);padding:30px 6px}
 </style></head><body>
-<header><h1>Crib 2026 · That Night in Bethlehem</h1><a href="#">Top view</a><span class="sp"></span><input type="search" id="q" placeholder="Search a piece (cave, house, angel...)"><div id="qres"></div></header>
+<header><h1>Crib 2026 · That Night in Bethlehem</h1><a href="#">Top view</a><a href="#gallery">All pictures</a><span class="sp"></span><input type="search" id="q" placeholder="Search a piece (cave, house, angel...)"><div id="qres"></div></header>
 <main id="app"></main><div id="tip"></div>
 <script>
 const D=__DATA__;
@@ -121,7 +143,7 @@ const CREWC={BUILD:'#b9711f',CRAFT:'#7a3fb3',LIGHTS:'#a98200'};
 const app=document.getElementById('app'),tip=document.getElementById('tip');
 const byBlock={};D.pieces.forEach(p=>(byBlock[p.block]=byBlock[p.block]||[]).push(p));
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function topSVG(hl,clickable){
+function topSVG(hl,clickable,hi){
   const X0=-8.5,Y0=-2,W=19.5,H=23.5;let s=`<svg class="top" viewBox="${X0} ${Y0} ${W} ${H}">`;
   s+=`<rect x="-6.5" y="17" width="13" height="5" fill="#0000" /><rect x="0" y="0" width="9" height="16" fill="#e9d3a2" stroke="#222" stroke-width=".1"/>`;
   s+=`<rect x="0" y="0" width="9" height="4.5" fill="#d0ab6a" opacity=".9"/><line x1="0" y1="4.5" x2="9" y2="4.5" stroke="#6b5a36" stroke-width=".12" stroke-dasharray=".5 .3"/>`;
@@ -135,6 +157,8 @@ function topSVG(hl,clickable){
     if(e.k==='star'){const cx=e.p.reduce((a,q)=>a+q[0],0)/e.p.length,cy=e.p.reduce((a,q)=>a+q[1],0)/e.p.length;s+=`<circle class="${cls}" data-b="${e.b}" data-n="${esc(e.n)}" cx="${cx}" cy="${cy}" r=".6" fill="${c}"/>`;return}
     s+=`<polygon class="${cls}" data-b="${e.b}" data-n="${esc(e.n)}" points="${e.p.map(q=>q.join(',')).join(' ')}" fill="${c}"/>`});
   Object.entries(D.labels).forEach(([b,q])=>{if(!hl||hl===b)s+=`<text class="lab" x="${q[0]}" y="${q[1]+.28}">${b}</text>`});
+  if(hi)hi.forEach(r=>{s+=`<rect x="${r[0]}" y="${r[1]}" width="${r[2]-r[0]}" height="${r[3]-r[1]}" fill="#e5191e" fill-opacity=".4" stroke="#e5191e" stroke-width=".14"/>`});
+  if(window.PON&&!hi)D.pieces.forEach(p=>{if(hl&&p.block!==hl)return;const r=p.pos[0],cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2;s+=`<g class="pin" data-k="${p.key}" data-b="${p.block}" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r=".42" fill="${p.img?'#fff':'#ffe9a8'}" stroke="#222" stroke-width=".07"/><text x="${cx}" y="${cy+.15}" font-size=".38" font-weight="700" text-anchor="middle" fill="#111" style="pointer-events:none">${p.key}</text></g>`});
   if(window.LON){const L=D.lights;L.leads.forEach(l=>{s+=`<polyline points="${l.map(q=>q.join(',')).join(' ')}" fill="none" stroke="#444" stroke-width=".12" stroke-dasharray=".4 .25" opacity=".8"/>`});
     L.items.forEach(it=>{const dim=hl&&hl!==it.b;if(it.line){s+=`<polyline class="lt" data-i="${esc(it.lab)}" data-c="${esc(it.cn)}" data-b="${it.b}" points="${it.pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${it.col}" stroke-width=".35" stroke-linecap="round" opacity="${dim?.25:1}"/>`;return}
       it.pts.forEach(q=>{s+=`<circle class="lt" data-i="${esc(it.lab)}" data-c="${esc(it.cn)}" data-b="${it.b}" cx="${q[0]}" cy="${q[1]}" r=".3" fill="${it.col}" stroke="#222" stroke-width=".07" opacity="${dim?.25:1}"/>`})});
@@ -146,14 +170,18 @@ function wireLights(root){root.querySelectorAll('.lt').forEach(el=>{el.addEventL
 function lightsBtn(){return `<button class="chip ${window.LON?'on':''}" onclick="toggleLights()">${window.LON?'Hide lights':'Show lights'}</button>`}
 function toggleLights(){window.LON=!window.LON;route()}
 function lightsCard(k){const it=D.lights.items.filter(i=>i.b===k);if(!it.length)return '';return `<div class="card" style="margin:10px 0"><h3 style="margin-top:0">Lights in this block (the Lights crew fits them: leave a hole and a 1 ft cable tail)</h3>${it.map(i=>`<div style="display:flex;gap:8px;align-items:flex-start;margin:6px 0"><i style="width:16px;height:16px;border-radius:50%;background:${i.col};border:1px solid #222;flex:none;margin-top:4px"></i><div><b>${esc(i.lab)}</b> <small style="color:var(--mute)">(${esc(i.cn)})</small><br>${esc(i.note)}<br><small style="color:var(--mute)">${i.pts.map(q=>'x '+q[0]+', y '+q[1]).join(' · ')}</small></div></div>`).join('')}<small style="color:var(--mute)">Show lights on the top view to see where they are. A, B, C are the hatches: A holds the power boards (back-left), B the field junction, C the front-left junction.</small></div>`}
-function wireTop(root,onClick){wireLights(root);root.querySelectorAll('.poly').forEach(el=>{
+function wirePins(root){root.querySelectorAll('.pin').forEach(el=>{const p=D.pieces.find(x=>x.key===el.dataset.k);el.addEventListener('mousemove',ev=>{tip.style.display='block';tip.style.left=(ev.clientX+14)+'px';tip.style.top=(ev.clientY+14)+'px';tip.innerHTML=(p.img?`<img src="${p.img}" style="width:170px;border-radius:6px;display:block;margin-bottom:4px">`:'')+`<b>${p.key} · ${esc(p.name)}</b><br>${p.crew}`});el.addEventListener('mouseleave',()=>{tip.style.display='none'});el.addEventListener('click',()=>{location.hash='#'+p.block+'/'+p.key})})}
+function piecesBtn(){return `<button class="chip ${window.PON?'on':''}" onclick="togglePins()">${window.PON?'Hide pieces':'Show pieces'}</button>`}
+function togglePins(){window.PON=!window.PON;route()}
+function gallery(){const rows=Object.entries(D.blocks).map(([k,b])=>{const ps=byBlock[k]||[];return `<h2 style="margin:22px 0 8px"><span class="chip" style="background:${b.color};color:#fff">${k}</span> ${esc(b.name)} <small style="color:var(--mute);font-size:14px">${esc(b.team)}</small></h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px">${ps.map(p=>{const r=p.pos[0];return `<a href="#${k}/${p.key}" style="text-decoration:none;color:inherit" class="card"><div style="height:130px;background:var(--chip);border-radius:8px;overflow:hidden">${p.img?`<img src="${p.img}" style="width:100%;height:100%;object-fit:cover">`:''}</div><b>${p.key} · ${esc(p.name)}</b><br><small style="color:var(--mute)">${p.crew}${p.have?' · have it':''} · on the stage at x ${r[0]} to ${r[2]}, y ${r[1]} to ${r[3]}</small></a>`}).join('')}</div>`}).join('');app.innerHTML=`<h1 style="margin:.2em 0">All pictures, by block</h1><p class="empty" style="padding:0">Each picture is the finished piece. Open one to see exactly where it goes on the stage plan.</p>${rows}`}
+function wireTop(root,onClick){wireLights(root);wirePins(root);root.querySelectorAll('.poly').forEach(el=>{
   el.addEventListener('mousemove',ev=>{tip.style.display='block';tip.style.left=(ev.clientX+14)+'px';tip.style.top=(ev.clientY+14)+'px';const b=el.dataset.b;tip.innerHTML=`<b>${b} · ${esc(D.blocks[b].name)}</b><br>${esc(el.dataset.n)}<br><span style="opacity:.8">${esc(D.blocks[b].team)}</span>`;
     root.querySelectorAll('.poly').forEach(o=>{o.classList.toggle('dim',o.dataset.b!==b);o.classList.toggle('hl',o.dataset.b===b)})});
   el.addEventListener('mouseleave',()=>{tip.style.display='none';root.querySelectorAll('.poly').forEach(o=>o.classList.remove('dim','hl'))});
   if(onClick)el.addEventListener('click',()=>{location.hash='#'+el.dataset.b})})}
 function home(){
   let leg=Object.entries(D.blocks).map(([k,b])=>`<a href="#${k}"><i style="background:${b.color}"></i><div><b>${k} · ${esc(b.name)}</b><br><small>${(byBlock[k]||[]).length} pieces · ${esc(b.team.split(':')[0])}</small></div></a>`).join('');
-  app.innerHTML=`<div class="land"><div><div class="chips">${lightsBtn()}</div>${topSVG(null,true)}<p class="empty" style="padding:6px 2px">Top view of the stage: 9 ft wide × 16 ft long. Hover a part to see what it is. Click it to open its block. Press Show lights to see every light, its colour and the thin 12 V leads.</p></div>
+  app.innerHTML=`<div class="land"><div><div class="chips">${piecesBtn()}${lightsBtn()}<a class="chip" href="#gallery" style="text-decoration:none">All pictures</a></div>${topSVG(null,true)}<p class="empty" style="padding:6px 2px">Top view of the stage: 9 ft wide × 16 ft long. Hover a part to see what it is. Click it to open its block. Press Show lights to see every light, its colour and the thin 12 V leads.</p></div>
   <div><div class="card"><h2 style="margin:0 0 6px">Pick your block</h2><div class="legend">${leg}</div></div>
   <div class="card" style="margin-top:12px"><h3 style="margin-top:0">The finished crib</h3><img class="pic" src="img/final-3q.jpg" onerror="this.style.display='none'"><p class="empty" style="padding:6px 0 0">Back wall at the top of the plan. The step (dashed line) is 11.5 ft from the front; the back 4.5 ft is raised 1.5 ft.</p></div></div></div>`;
   wireTop(app,true)}
@@ -161,6 +189,7 @@ function pieceDetail(p){
   const crew=`<span class="crew" style="background:${CREWC[p.crew]}">${p.crew}</span>`;
   let h=`<div class="det"><div>${crew} <span class="chip">${p.key}</span> <span class="chip">made by ${esc(p.due)}</span> ${p.lit?'<span class="chip">has a light</span>':''}</div><h2>${esc(p.name)}</h2>`;
   if(p.have)h+=`<div class="have">ALREADY AVAILABLE. Do not make it. Do not buy it. Only place it.</div>`;
+  h+=`<h3>Where it goes on the stage (red)</h3><div class="mini">${topSVG(p.block,false,p.pos)}</div>`;
   h+=p.img?`<img class="pic" src="${p.img}" alt="${esc(p.name)}">`:(p.svg?`<div class="card" style="max-width:340px">${p.svg}</div>`:'');
   h+=`<h3>The final piece looks like</h3><p>${esc(p.look)}</p>`;
   if(p.dims)h+=`<h3>Exact size</h3><table>${p.dims.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
@@ -172,13 +201,13 @@ function block(k,pin){
   const b=D.blocks[k];if(!b){home();return}const ps=byBlock[k]||[];let pinned=pin&&ps.find(p=>p.key===pin)?pin:(ps[0]&&ps[0].key);let shown=pinned;
   app.innerHTML=`<p><a href="#" style="color:var(--acc)">← Top view</a></p><div class="chips"><span class="chip" style="background:${b.color};color:#fff">${k}</span><span class="chip">${esc(b.team)}</span><span class="chip">build ${esc(b.window)}</span></div><h1 style="margin:.1em 0">${esc(b.name)}</h1>
   <p>${esc(b.where)}</p>${lightsCard(k)}<div class="blk"><div><div class="menu" id="menu">${ps.map(p=>`<div class="mi" data-k="${p.key}">${p.img?`<img src="${p.img}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(p.name)}</b><small>${p.crew}${p.have?' · have it':''}${p.lit?' · light':''}</small></div></div>`).join('')}</div>
-  <div class="mini" style="margin-top:14px"><div class="chips">${lightsBtn()}</div>${topSVG(k,false)}</div></div><div class="card" id="det"></div></div>`;
+  <div class="mini" style="margin-top:14px"><div class="chips">${piecesBtn()}${lightsBtn()}</div>${topSVG(k,false)}</div></div><div class="card" id="det"></div></div>`;
   const det=document.getElementById('det');
   function show(key){shown=key;const p=ps.find(x=>x.key===key);det.innerHTML=p?pieceDetail(p):'';document.querySelectorAll('.mi').forEach(m=>m.classList.toggle('on',m.dataset.k===key))}
   show(pinned);
   document.querySelectorAll('.mi').forEach(m=>{m.addEventListener('mouseenter',()=>show(m.dataset.k));m.addEventListener('click',()=>{pinned=m.dataset.k;history.replaceState(null,'','#'+k+'/'+pinned);show(pinned);if(innerWidth<860)det.scrollIntoView({behavior:'smooth'})})});
   document.getElementById('menu').addEventListener('mouseleave',()=>show(pinned))}
-function route(){const h=location.hash.slice(1);window.scrollTo(0,0);if(!h)return home();const [k,p]=h.split('/');block(k,p)}
+function route(){const h=location.hash.slice(1);window.scrollTo(0,0);if(!h)return home();if(h==='gallery')return gallery();const [k,p]=h.split('/');block(k,p)}
 addEventListener('hashchange',route);route();
 const q=document.getElementById('q'),qr=document.getElementById('qres');
 q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();if(t.length<2){qr.innerHTML='';return}
