@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import board_tex as tx, board_parts as bp, make_boards as mb
 import imageio_ffmpeg
+import video_models as vm
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOARDS = os.path.join(ROOT, '2026', 'boards'); OUT = os.path.join(BOARDS, 'video'); IMG = os.path.join(ROOT, '2026', 'site', 'img')
@@ -258,6 +259,16 @@ def box_steps(v, team, key):
         last = v.last
         v.hold(last, 1.6 + 0.04 * len(text))
 
+def model_steps(v, team, key):
+    scenes = vm.MODELS[key](); steps = bp.STEPS[key]; n = len(steps)
+    for i, text in enumerate(steps, 1):
+        sc = next((s for s in scenes if i in s.steps), scenes[-1]); base = frame_base(team, f'{key} · {bp.NAMES[key]}', i, text, n)
+        k = sum(1 for f in sc.faces if any(a[0] == i for a in f['acts']))
+        v.scene(); fr_n = int(min(5.5, 2.2 + .12 * k) * FPS) if k else 1
+        for f in range(fr_n):
+            fr = base.copy().convert('RGBA'); fr.alpha_composite(sc.draw(i, (f + 1) / fr_n)); v.frame(fr)
+        v.hold(v.last, 1.6 + 0.04 * len(text))
+
 def team_video(code):
     t = next(x for x in DATA['teams'] if x['code'] == code)
     rgb = tuple(int(c) for c in t['colour'][4:-1].split(','))
@@ -275,6 +286,7 @@ def team_video(code):
             if not mine: continue
             board_scene(v, team, bd, hi=set(mine), caption=f'Cut {mine[0]}' + (f' to {mine[-1]}' if len(mine) > 1 else '') + f' from board {bid} (lit up)', secs=3.2)
         if key in BOX: box_steps(v, team, key)
+        elif key in vm.MODELS: model_steps(v, team, key)
         else:
             for i, s in enumerate(pc['steps'], 1): step_card(v, team, key, i, len(pc['steps']), s)
         check_card(v, team, key)
