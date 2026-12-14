@@ -91,7 +91,7 @@ The user already has these figures, so they are NOT made or bought and are off t
 
 ## 2 Dec 2026 changes
 - BACKDROP = TWO PRINTED BANNERS ONLY (user): no drape, no gold stars, no backdrop angels, no light pocket, no curtain track. Banners hang from a rope or batten at 7 ft. Block J is now 3 pieces; the pieces total is 72 (Build 36, Craft 30, Lights 6).
-- HOUSES = 5 mm PVC foam board kits (the five G houses and the C guest room walls and roof): panels packed on 5 sheets of 8 x 4 ft and drawn full size in `2026/crews/house-sheets-fullsize.pdf` (96 x 48 in pages; doors and windows dashed); stone/door/window faces are printed stickers or flex; bases stay plywood. Made by `source/make_housekits.py`.
+- HOUSES: replaced on 14 Dec by the 2 mm printed foam-board kit (see below). `make_housekits.py` and the 5 mm house sheets are retired.
 - Totals now (reuse / lean / all new): ₹66,110 / ₹1,03,565 / ₹1,67,750.
 - WEBSITE: `2026/site/index.html` (also `2026/crib-site.zip`): landing = top-view blueprint (hover a part for its name, click to open its block); block page = menu of its pieces with picture, exact size, steps and checks; no prices. Built by `source/make_site.py` from the same data as the piece pages. Rebuild after saving new piece pictures in `2026/images/pieces/`.
 - Pieces with pictures: about 60 of 72; missing: B7, C5, H1-H4, I6, J1, L3, M1, M2, N2, N5.
@@ -114,3 +114,11 @@ Published with GitHub Pages: https://roosewelt-nacth.github.io/Crib2k26/2026/sit
 2. Add a folder card in `index.html` (copy the 2026 card).
 3. Add a row to the Years table above and update the status.
 4. Keep the stage geometry and the 30-item numbering if the stage is the same.
+
+## Foam-board kit (14 Dec 2026)
+- ONE material for all built pieces: 2 mm white PVC foam board (Sunboard) 8 × 4 ft, UV-printed full size with the face already on it (whitewashed limestone, stacked stone, cobbles, wood, rock, water, earth floor; textures drawn in code in the twelve colours, no downloads). Teams only cut and glue.
+- NOT on foam board (user): Stage team and Team 3 work (hatch lids, plaque, mirror, signs, star, bead ring, lights), figures, angels, the rock hill, ridge and outcrop, the plywood upper box, hill base and house bases (they carry weight), banners, skirting.
+- On foam board: Team 5 G1–G5 houses, G6 street, G7 well, G10 stall · Team 2 C1 tray floor and rim, C2 post faces (on a wood batten core), C3 walls, C4 roof, C6 stair, N3 front wall, N4 pond water and rim · Team 1 E1 step-wall face, E2 sheepfold, E3 watchtower, E6 terrace, E8 trough · Team 4 B3 cave face (arch), inside walls and floor (no ceiling: visitors look down into it), B4 manger, K2 20 far-village fold-up houses, K3 Magi shelf.
+- Saving rules: 10 boards (T5-1..3, T2-1..2, T1-1, T4-1..2, shared S1, S2), 84 % of the board area becomes parts. Hidden house and tower backs are open (2 braces instead), thin identical strips are ganged with shared cut lines, stair sides and triangles are cut in pairs, small parts are printed inside the cave arch, guest-room roof is one layer + 5 ribs. Shared boards: every part's label starts with its team name and has a team-colour square.
+- Files: `2026/boards/print/<team>/*.pdf` (96 × 48 in, 100 dpi, print at 100 %), `foam-board-print-files.zip`, `print-shop-order.pdf`, `foam-board-pack.pdf`, `T1/T2/T4/T5-*-pack.pdf`, `boards.json`. Website: Foam boards page (`#boards`) plus a parts card on every foam-board piece. Made by `source/make_boards.py` (parts in `board_parts.py`, textures in `board_tex.py`); then run `make_site.py`. Piece steps for these pieces come from `board_parts.STEPS` (via `piece_text.py`).
+- Costs: about ₹1,800 per printed board (board ₹550 + UV print about ₹40/sq ft), ₹2,300 in the all-new tier; get quotes. Totals now (reuse / lean / all new, with tools and 10 % contingency): ₹75,185 / ₹1,09,175 / ₹1,73,910.

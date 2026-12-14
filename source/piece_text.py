@@ -3,7 +3,7 @@
 no sewing machine (use tape and clips), no hot-wire cutter (use a long saw blade), no mains wiring (plug-in only; the electrician checks).
 Keys are block letter + position in object_guide.O[block]."""
 
-MAP = [('4 mm plywood', '5 mm foam board'), ('6 mm plywood', '5 mm foam board'), ('plywood box', 'foam-board box'), ('thin plywood', 'foam board'), ('putty-and-sand', 'putty and sand'), ('dry-stone', 'stacked-stone'), ('Dry-stone', 'Stacked-stone'), ('PoP', 'plaster powder'), ('plaster of Paris', 'plaster powder'),
+MAP = [('4 mm plywood', '2 mm printed foam board'), ('6 mm plywood', '2 mm printed foam board'), ('plywood box', 'foam-board box'), ('thin plywood', 'foam board'), ('putty-and-sand', 'putty and sand'), ('dry-stone', 'stacked-stone'), ('Dry-stone', 'Stacked-stone'), ('PoP', 'plaster powder'), ('plaster of Paris', 'plaster powder'),
        ('putty-and-sand skin', 'thin coat of wall putty mixed with sand'), ('lime-washed', 'painted warm white'), ('lime-wash', 'warm-white paint'),
        ('whitewash', 'white paint'), ('parapet', 'low edge'), ('strata', 'rock layers'), ('thermocol core', 'thermocol inside'),
        ('chenille stems', 'pipe cleaners'), ('chenille', 'pipe-cleaner'), ('pleated', 'folded'), 
@@ -307,7 +307,7 @@ S.update({
 _H = {'G1': (1.65, 2.0, 3.5, 6, 'House 1'), 'G2': (1.5, 1.5, 3.0, 5, 'House 2'), 'G3': (1.4, 1.3, 2.5, 4, 'House 3'), 'G4': (1.2, 1.0, 2.0, 3, 'House 4'), 'G5': (1.0, 0.7, 1.5, 2, 'House 5')}
 def _in(x): return f'{x*12:g}'
 for _k, (_w, _d, _h, _n, _nm) in _H.items():
-    S[_k] = [f'Print the house sheets (house-sheets-fullsize.pdf, full size) or lay the printed sheet on the 5 mm foam board. Find the panels of {_nm}.',
+    S[_k] = [f'Print the house sheets (house-sheets-fullsize.pdf, full size) or lay the printed sheet on the 2 mm printed foam board. Find the panels of {_nm}.',
              f'Cut the 4 walls and the roof along the solid lines with a sharp knife and a metal ruler: front {_in(_w)} × {_in(_h)} in, back {_in(_w)} × {_in(_h)} in, two sides {_in(_d)} × {_in(_h)} in, roof {_in(_w+0.1)} × {_in(_d+0.1)} in.',
              f'Cut out the door and the {_n} windows along the dashed lines.',
              'Stick the printed sticker (door, windows, stone) on the outside of the walls. Or paint the stone by hand.',
@@ -322,3 +322,11 @@ S['C3'] = ['Find the guest room panels on the foam-board sheets: back wall 48 ×
 S['C4'] = ['Cut the roof 48 × 24 in from foam board.', 'Glue a 3 in strip along the back and both sides as a low edge.', 'Glue the roof on top of the walls. The top of the roof is 4 ft 9½ in above the deck.']
 S['C5'] = ['Stick the printed stone sticker on the outside walls, or paint stone shapes by hand.', 'Paint the roof top plain warm white.', 'Rub a little brown paint into the corners.']
 S['J1'] = ['Mark a line 7 ft above the deck along the back wall and the right wall. Check it with a spirit level.', 'Fix a rope or wooden batten on that line. Put a hook every 2 ft.', 'Use the church ladder with a second person.']
+
+# Foam-board pieces: steps come from the foam-board kit (board_parts.py), so every guide says the same thing.
+try:
+    import board_parts as _bp
+    for _k, _st in _bp.STEPS.items(): S[_k] = list(_st)
+    S['C5'] = ['Nothing to paint: stone and whitewash are printed on the foam-board walls and roof (C3, C4).', 'Only touch up a white cut edge with a cream paint pen.']
+except ImportError:
+    pass

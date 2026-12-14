@@ -579,5 +579,5 @@ O['J'] = [('Banner hanging rope or batten', 'A rope or wooden batten 25 ft long 
            ['Mark a line 7 ft above the deck.', 'Fix the rope or batten with a hook every 2 ft.'])] + O['J'][1:3]
 BOX['J'] = BOX['J'][:3]
 for _k in ('G', 'C'):
-    O[_k] = [tuple(x.replace('6 mm plywood', '5 mm foam board').replace('4 mm plywood', '5 mm foam board').replace('plywood box', 'foam-board box') if isinstance(x, str) else x for x in o) for o in O[_k]]
+    O[_k] = [tuple(x.replace('6 mm plywood', '2 mm printed foam board').replace('4 mm plywood', '2 mm printed foam board').replace('plywood box', 'foam-board box') if isinstance(x, str) else x for x in o) for o in O[_k]]
 for _k in O: assert len(BOX[_k]) == len(O[_k]), _k

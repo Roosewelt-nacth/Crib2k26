@@ -1,0 +1,2936 @@
+{
+ "dpi": 100,
+ "board": "2 mm PVC foam board (Sunboard), 8 × 4 ft",
+ "teams": [
+  {
+   "code": "T5",
+   "name": "Team 5",
+   "people": "Jino, Shibi, Suja, Adrian, Deric, Vk",
+   "blocks": "G",
+   "colour": "rgb(30,110,220)",
+   "boards": [
+    {
+     "id": "T5-1",
+     "shared": false,
+     "note": "",
+     "file": "print/T5/T5-Team-5-board-1.pdf",
+     "preview": "preview/T5-1.jpg",
+     "used": 87,
+     "parts": [
+      "G1-02",
+      "G1-03",
+      "G1-04",
+      "G1-07",
+      "G1-08",
+      "G1-09",
+      "G10-05",
+      "G2-04",
+      "G2-06",
+      "G4-08",
+      "G6-01",
+      "G7-01"
+     ]
+    },
+    {
+     "id": "T5-2",
+     "shared": false,
+     "note": "",
+     "file": "print/T5/T5-Team-5-board-2.pdf",
+     "preview": "preview/T5-2.jpg",
+     "used": 86,
+     "parts": [
+      "G1-01",
+      "G1-05",
+      "G1-06",
+      "G2-01",
+      "G2-02",
+      "G2-03",
+      "G2-10",
+      "G4-01",
+      "G4-09",
+      "G5-08",
+      "G5-09",
+      "G7-04"
+     ]
+    },
+    {
+     "id": "T5-3",
+     "shared": false,
+     "note": "",
+     "file": "print/T5/T5-Team-5-board-3.pdf",
+     "preview": "preview/T5-3.jpg",
+     "used": 84,
+     "parts": [
+      "G10-01",
+      "G2-05",
+      "G2-07",
+      "G2-11",
+      "G2-12",
+      "G3-01",
+      "G3-02",
+      "G3-03",
+      "G3-05",
+      "G3-06",
+      "G4-02",
+      "G4-03",
+      "G4-05",
+      "G5-01",
+      "G5-02",
+      "G5-05"
+     ]
+    },
+    {
+     "id": "S1",
+     "shared": true,
+     "note": "Shared with Team 2, Team 1, Team 4: cut this board together; take the parts whose label says Team 5 (coloured square in your team colour).",
+     "file": "print/shared/shared-board-S1.pdf",
+     "preview": "preview/S1.jpg",
+     "used": 88,
+     "parts": [
+      "G1-10",
+      "G10-02",
+      "G2-12",
+      "G2-13",
+      "G3-10",
+      "G4-10",
+      "G5-03",
+      "G5-10"
+     ]
+    },
+    {
+     "id": "S2",
+     "shared": true,
+     "note": "Shared with Team 2, Team 1: cut this board together; take the parts whose label says Team 5 (coloured square in your team colour).",
+     "file": "print/shared/shared-board-S2.pdf",
+     "preview": "preview/S2.jpg",
+     "used": 64,
+     "parts": [
+      "G10-02",
+      "G10-03",
+      "G10-04",
+      "G2-08",
+      "G2-09",
+      "G2-12",
+      "G3-04",
+      "G3-07",
+      "G3-08",
+      "G3-09",
+      "G4-04",
+      "G4-06",
+      "G4-07",
+      "G5-04",
+      "G5-06",
+      "G5-07",
+      "G7-02",
+      "G7-03"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "key": "G1",
+     "name": "House 1",
+     "steps": [
+      "Find the parts marked G1 on your boards. Before cutting, write each label on the BACK in pencil.",
+      "Cut every window marked with a dashed line first (light lamps shine through them). Then cut the outline: 3 light passes with a sharp blade along a steel ruler.",
+      "Glue the corner strips into L shapes (2 strips each). Glue the two side walls to the front wall, with an L in each corner. The back stays open (it stands against the wall): glue the 2 back braces across the back, one at the top and one at the bottom.",
+      "Glue the stiffener ring inside, 1 in below the top edge and one more at half height.",
+      "Glue the roof on top (it overhangs ½ in all round), then the four roof edges standing up on the roof.",
+      "Stand the house on its plywood base and fix it with 4 small screws through the corner strips, or glue."
+     ],
+     "check": [
+      "Height 3.5 ft, walls straight and square",
+      "All windows open (light passes through)",
+      "Roof flat, edges glued, no gaps at the corners"
+     ],
+     "parts": [
+      {
+       "label": "G1-01",
+       "part": "front wall (faces the street)",
+       "w": "19¾",
+       "h": "42",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G1-01.jpg",
+       "boards": [
+        "T5-2"
+       ]
+      },
+      {
+       "label": "G1-02",
+       "part": "side wall toward the visitors",
+       "w": "23¾",
+       "h": "42",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G1-02.jpg",
+       "boards": [
+        "T5-1"
+       ]
+      },
+      {
+       "label": "G1-03",
+       "part": "side wall toward the back",
+       "w": "23¾",
+       "h": "42",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G1-03.jpg",
+       "boards": [
+        "T5-1"
+       ]
+      },
+      {
+       "label": "G1-04",
+       "part": "back brace (top and bottom; the back stays open against the wall)",
+       "w": "19¾",
+       "h": "2",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/G1-04.jpg",
+       "boards": [
+        "T5-1"
+       ]
+      },
+      {
+       "label": "G1-05",
+       "part": "flat roof",
+       "w": "20¾",
+       "h": "25",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G1-05.jpg",
+       "boards": [
+        "T5-2"
+       ]
+      },
+      {
+       "label": "G1-06",
+       "part": "roof edge, long",
+       "w": "20¾",
+       "h": "1½",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/G1-06.jpg",
+       "boards": [
+        "T5-2"
+       ]
+      },
+      {
+       "label": "G1-07",
+       "part": "roof edge, short",
+       "w": "24¾",
+       "h": "1½",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/G1-07.jpg",
+       "boards": [
+        "T5-1"
+       ]
+      },
+      {
+       "label": "G1-08",
+       "part": "stiffener ring, long side (under the roof and at half height)",
+       "w": "19½",
+       "h": "1",
+       "qty": 4,
+       "printed": false,
+       "thumb": "preview/parts/G1-08.jpg",
+       "boards": [
+        "T5-1"
+       ]
+      },
+      {
+       "label": "G1-09",
+       "part": "stiffener ring, short side",
+       "w": "23½",
+       "h": "1",
+       "qty": 4,
+       "printed": false,
+       "thumb": "preview/parts/G1-09.jpg",
+       "boards": [
+        "T5-1"
+       ]
+      },
+      {
+       "label": "G1-10",
+       "part": "corner strip (glue 2 into an L in each inside corner)",
+       "w": "¾",
+       "h": "40¾",
+       "qty": 8,
+       "printed": false,
+       "thumb": "preview/parts/G1-10.jpg",
+       "boards": [
+        "S1"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "G2",
+     "name": "House 2 (outside stair)",
+     "steps": [
+      "Find the parts marked G2 on your boards. Before cutting, write each label on the BACK in pencil.",
+      "Cut every window marked with a dashed line first (light lamps shine through them). Then cut the outline: 3 light passes with a sharp blade along a steel ruler.",
+      "Glue the corner strips into L shapes (2 strips each). Glue the two side walls to the front wall, with an L in each corner. The back stays open (it stands against the wall): glue the 2 back braces across the back, one at the top and one at the bottom.",
+      "Glue the stiffener ring inside, 1 in below the top edge and one more at half height.",
+      "Glue the roof on top (it overhangs ½ in all round), then the four roof edges standing up on the roof.",
+      "Build the outside stair: cut the stair rectangle in two along the stepped line (printed side faces out, plain side against the house), glue the 6 steps and 6 risers between them, then glue the stair against the side wall up to the upper door.",
+      "Stand the house on its plywood base and fix it with 4 small screws through the corner strips, or glue."
+     ],
+     "check": [
+      "Height 3.0 ft, walls straight and square",
+      "All windows open (light passes through)",
+      "Roof flat, edges glued, no gaps at the corners"
+     ],
+     "parts": [
+      {
+       "label": "G2-01",
+       "part": "front wall (faces the street)",
+       "w": "18",
+       "h": "36",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G2-01.jpg",
+       "boards": [
+        "T5-2"
+       ]
+      },
+      {
+       "label": "G2-02",
+       "part": "side wall toward the visitors",
+       "w": "17¾",
+       "h": "36",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G2-02.jpg",
+       "boards": [
+        "T5-2"
+       ]
+      },
+      {
+       "label": "G2-03",
+       "part": "side wall toward the back",
+       "w": "17¾",
+       "h": "36",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G2-03.jpg",
+       "boards": [
+        "T5-2"
+       ]
+      },
+      {
+       "label": "G2-04",
+       "part": "back brace (top and bottom; the back stays open against the wall)",
+       "w": "18",
+       "h": "2",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/G2-04.jpg",
+       "boards": [
+        "T5-1"
+       ]
+      },
+      {
+       "label": "G2-05",
+       "part": "flat roof",
+       "w": "19",
+       "h": "19",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G2-05.jpg",
+       "boards": [
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G2-06",
+       "part": "roof edge, long",
+       "w": "19",
+       "h": "1½",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/G2-06.jpg",
+       "boards": [
+        "T5-1"
+       ]
+      },
+      {
+       "label": "G2-07",
+       "part": "roof edge, short",
+       "w": "18¾",
+       "h": "1½",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/G2-07.jpg",
+       "boards": [
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G2-08",
+       "part": "stiffener ring, long side (under the roof and at half height)",
+       "w": "17¾",
+       "h": "1",
+       "qty": 4,
+       "printed": false,
+       "thumb": "preview/parts/G2-08.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G2-09",
+       "part": "stiffener ring, short side",
+       "w": "17½",
+       "h": "1",
+       "qty": 4,
+       "printed": false,
+       "thumb": "preview/parts/G2-09.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G2-10",
+       "part": "corner strip (glue 2 into an L in each inside corner)",
+       "w": "¾",
+       "h": "34¾",
+       "qty": 8,
+       "printed": false,
+       "thumb": "preview/parts/G2-10.jpg",
+       "boards": [
+        "T5-2"
+       ]
+      },
+      {
+       "label": "G2-11",
+       "part": "outside stair sides: printed outer + plain inner (cut apart along the steps)",
+       "w": "21",
+       "h": "18",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G2-11.jpg",
+       "boards": [
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G2-12",
+       "part": "outside stair step",
+       "w": "5",
+       "h": "3¼",
+       "qty": 6,
+       "printed": true,
+       "thumb": "preview/parts/G2-12.jpg",
+       "boards": [
+        "S1",
+        "S2",
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G2-13",
+       "part": "outside stair riser",
+       "w": "5",
+       "h": "3",
+       "qty": 6,
+       "printed": true,
+       "thumb": "preview/parts/G2-13.jpg",
+       "boards": [
+        "S1"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "G3",
+     "name": "House 3",
+     "steps": [
+      "Find the parts marked G3 on your boards. Before cutting, write each label on the BACK in pencil.",
+      "Cut every window marked with a dashed line first (light lamps shine through them). Then cut the outline: 3 light passes with a sharp blade along a steel ruler.",
+      "Glue the corner strips into L shapes (2 strips each). Glue the two side walls to the front wall, with an L in each corner. The back stays open (it stands against the wall): glue the 2 back braces across the back, one at the top and one at the bottom.",
+      "Glue the stiffener ring inside, 1 in below the top edge and one more at half height.",
+      "Glue the roof on top (it overhangs ½ in all round), then the four roof edges standing up on the roof.",
+      "Stand the house on its plywood base and fix it with 4 small screws through the corner strips, or glue."
+     ],
+     "check": [
+      "Height 2.5 ft, walls straight and square",
+      "All windows open (light passes through)",
+      "Roof flat, edges glued, no gaps at the corners"
+     ],
+     "parts": [
+      {
+       "label": "G3-01",
+       "part": "front wall (faces the street)",
+       "w": "16¾",
+       "h": "30",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G3-01.jpg",
+       "boards": [
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G3-02",
+       "part": "side wall toward the visitors",
+       "w": "15¼",
+       "h": "30",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G3-02.jpg",
+       "boards": [
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G3-03",
+       "part": "side wall toward the back",
+       "w": "15¼",
+       "h": "30",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G3-03.jpg",
+       "boards": [
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G3-04",
+       "part": "back brace (top and bottom; the back stays open against the wall)",
+       "w": "16¾",
+       "h": "2",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/G3-04.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G3-05",
+       "part": "flat roof",
+       "w": "17¾",
+       "h": "16½",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G3-05.jpg",
+       "boards": [
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G3-06",
+       "part": "roof edge, long",
+       "w": "17¾",
+       "h": "1½",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/G3-06.jpg",
+       "boards": [
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G3-07",
+       "part": "roof edge, short",
+       "w": "16¼",
+       "h": "1½",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/G3-07.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G3-08",
+       "part": "stiffener ring, long side (under the roof and at half height)",
+       "w": "16½",
+       "h": "1",
+       "qty": 4,
+       "printed": false,
+       "thumb": "preview/parts/G3-08.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G3-09",
+       "part": "stiffener ring, short side",
+       "w": "15",
+       "h": "1",
+       "qty": 4,
+       "printed": false,
+       "thumb": "preview/parts/G3-09.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G3-10",
+       "part": "corner strip (glue 2 into an L in each inside corner)",
+       "w": "¾",
+       "h": "28¾",
+       "qty": 8,
+       "printed": false,
+       "thumb": "preview/parts/G3-10.jpg",
+       "boards": [
+        "S1"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "G4",
+     "name": "House 4",
+     "steps": [
+      "Find the parts marked G4 on your boards. Before cutting, write each label on the BACK in pencil.",
+      "Cut every window marked with a dashed line first (light lamps shine through them). Then cut the outline: 3 light passes with a sharp blade along a steel ruler.",
+      "Glue the corner strips into L shapes (2 strips each). Glue the two side walls to the front wall, with an L in each corner. The back stays open (it stands against the wall): glue the 2 back braces across the back, one at the top and one at the bottom.",
+      "Glue the stiffener ring inside, 1 in below the top edge.",
+      "Glue the roof on top (it overhangs ½ in all round), then the four roof edges standing up on the roof.",
+      "Stand the house on its plywood base and fix it with 4 small screws through the corner strips, or glue."
+     ],
+     "check": [
+      "Height 2.0 ft, walls straight and square",
+      "All windows open (light passes through)",
+      "Roof flat, edges glued, no gaps at the corners"
+     ],
+     "parts": [
+      {
+       "label": "G4-01",
+       "part": "front wall (faces the street)",
+       "w": "14½",
+       "h": "24",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G4-01.jpg",
+       "boards": [
+        "T5-2"
+       ]
+      },
+      {
+       "label": "G4-02",
+       "part": "side wall toward the visitors",
+       "w": "11¾",
+       "h": "24",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G4-02.jpg",
+       "boards": [
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G4-03",
+       "part": "side wall toward the back",
+       "w": "11¾",
+       "h": "24",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G4-03.jpg",
+       "boards": [
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G4-04",
+       "part": "back brace (top and bottom; the back stays open against the wall)",
+       "w": "14½",
+       "h": "2",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/G4-04.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G4-05",
+       "part": "flat roof",
+       "w": "15½",
+       "h": "13",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G4-05.jpg",
+       "boards": [
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G4-06",
+       "part": "roof edge, long",
+       "w": "15½",
+       "h": "1½",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/G4-06.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G4-07",
+       "part": "roof edge, short",
+       "w": "12¾",
+       "h": "1½",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/G4-07.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G4-08",
+       "part": "stiffener ring, long side (under the roof)",
+       "w": "14¼",
+       "h": "1",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/G4-08.jpg",
+       "boards": [
+        "T5-1"
+       ]
+      },
+      {
+       "label": "G4-09",
+       "part": "stiffener ring, short side",
+       "w": "11½",
+       "h": "1",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/G4-09.jpg",
+       "boards": [
+        "T5-2"
+       ]
+      },
+      {
+       "label": "G4-10",
+       "part": "corner strip (glue 2 into an L in each inside corner)",
+       "w": "¾",
+       "h": "22¾",
+       "qty": 8,
+       "printed": false,
+       "thumb": "preview/parts/G4-10.jpg",
+       "boards": [
+        "S1"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "G5",
+     "name": "House 5",
+     "steps": [
+      "Find the parts marked G5 on your boards. Before cutting, write each label on the BACK in pencil.",
+      "Cut every window marked with a dashed line first (light lamps shine through them). Then cut the outline: 3 light passes with a sharp blade along a steel ruler.",
+      "Glue the corner strips into L shapes (2 strips each). Glue the two side walls to the front wall, with an L in each corner. The back stays open (it stands against the wall): glue the 2 back braces across the back, one at the top and one at the bottom.",
+      "Glue the stiffener ring inside, 1 in below the top edge.",
+      "Glue the roof on top (it overhangs ½ in all round), then the four roof edges standing up on the roof.",
+      "Stand the house on its plywood base and fix it with 4 small screws through the corner strips, or glue."
+     ],
+     "check": [
+      "Height 1.5 ft, walls straight and square",
+      "All windows open (light passes through)",
+      "Roof flat, edges glued, no gaps at the corners"
+     ],
+     "parts": [
+      {
+       "label": "G5-01",
+       "part": "front wall (faces the street)",
+       "w": "12",
+       "h": "18",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G5-01.jpg",
+       "boards": [
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G5-02",
+       "part": "side wall toward the visitors",
+       "w": "8¼",
+       "h": "18",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G5-02.jpg",
+       "boards": [
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G5-03",
+       "part": "side wall toward the back",
+       "w": "8¼",
+       "h": "18",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G5-03.jpg",
+       "boards": [
+        "S1"
+       ]
+      },
+      {
+       "label": "G5-04",
+       "part": "back brace (top and bottom; the back stays open against the wall)",
+       "w": "12",
+       "h": "2",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/G5-04.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G5-05",
+       "part": "flat roof",
+       "w": "13",
+       "h": "9½",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G5-05.jpg",
+       "boards": [
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G5-06",
+       "part": "roof edge, long",
+       "w": "13",
+       "h": "1½",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/G5-06.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G5-07",
+       "part": "roof edge, short",
+       "w": "9¼",
+       "h": "1½",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/G5-07.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G5-08",
+       "part": "stiffener ring, long side (under the roof)",
+       "w": "11¾",
+       "h": "1",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/G5-08.jpg",
+       "boards": [
+        "T5-2"
+       ]
+      },
+      {
+       "label": "G5-09",
+       "part": "stiffener ring, short side",
+       "w": "8",
+       "h": "1",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/G5-09.jpg",
+       "boards": [
+        "T5-2"
+       ]
+      },
+      {
+       "label": "G5-10",
+       "part": "corner strip (glue 2 into an L in each inside corner)",
+       "w": "¾",
+       "h": "16¾",
+       "qty": 8,
+       "printed": false,
+       "thumb": "preview/parts/G5-10.jpg",
+       "boards": [
+        "S1"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "G6",
+     "name": "Cobbled street",
+     "steps": [
+      "Cut the street along its outline (it is narrow at one end).",
+      "Lay it flat on the deck between the houses: WIDE end at the front (y 16), narrow end at the back.",
+      "Fix it with double-sided tape. The cobbles already get smaller toward the back, so the street looks long."
+     ],
+     "check": [
+      "Wide end 15 in at the front, narrow end 6½ in at the back",
+      "Lies flat, no lifted corners"
+     ],
+     "parts": [
+      {
+       "label": "G6-01",
+       "part": "street (one piece, wide end at the front)",
+       "w": "15",
+       "h": "81½",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G6-01.jpg",
+       "boards": [
+        "T5-1"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "G7",
+     "name": "Well",
+     "steps": [
+      "Warm the well wall with a hair dryer and roll it slowly round a bucket about 10½ in wide. Glue the 1 in overlap.",
+      "Glue the round water piece inside, 1 in below the top.",
+      "Glue 2 post strips into an L to make each post; glue the posts outside the ring, opposite each other.",
+      "Glue the 2 beam strips together and glue them across the post tops."
+     ],
+     "check": [
+      "Ring round, about 10¾ in across",
+      "Posts upright, beam level"
+     ],
+     "parts": [
+      {
+       "label": "G7-01",
+       "part": "well wall (roll into a ring)",
+       "w": "34¾",
+       "h": "7¼",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G7-01.jpg",
+       "boards": [
+        "T5-1"
+       ]
+      },
+      {
+       "label": "G7-02",
+       "part": "water inside the well",
+       "w": "10½",
+       "h": "10½",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G7-02.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G7-03",
+       "part": "well post (glue 2 into an L, make 2 posts)",
+       "w": "¾",
+       "h": "13",
+       "qty": 4,
+       "printed": true,
+       "thumb": "preview/parts/G7-03.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G7-04",
+       "part": "cross beam",
+       "w": "¾",
+       "h": "12½",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/G7-04.jpg",
+       "boards": [
+        "T5-2"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "G10",
+     "name": "Market stall",
+     "steps": [
+      "Glue the counter: front, 2 sides, then the top.",
+      "Make 2 posts (2 strips glued into an L). Glue them to the back corners of the counter.",
+      "Glue the awning on the post tops, sloping down to the front."
+     ],
+     "check": [
+      "Stands without wobbling",
+      "About 1 ft 6 in tall with the awning"
+     ],
+     "parts": [
+      {
+       "label": "G10-01",
+       "part": "counter front",
+       "w": "7¾",
+       "h": "5",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G10-01.jpg",
+       "boards": [
+        "T5-3"
+       ]
+      },
+      {
+       "label": "G10-02",
+       "part": "counter side",
+       "w": "4",
+       "h": "5",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/G10-02.jpg",
+       "boards": [
+        "S1",
+        "S2"
+       ]
+      },
+      {
+       "label": "G10-03",
+       "part": "counter top",
+       "w": "7¾",
+       "h": "4¼",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G10-03.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G10-04",
+       "part": "back post (glue 2 into an L, make 2 posts)",
+       "w": "¾",
+       "h": "13",
+       "qty": 4,
+       "printed": true,
+       "thumb": "preview/parts/G10-04.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "G10-05",
+       "part": "awning",
+       "w": "9",
+       "h": "6",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/G10-05.jpg",
+       "boards": [
+        "T5-1"
+       ]
+      }
+     ]
+    }
+   ],
+   "count": 153,
+   "own": 3
+  },
+  {
+   "code": "T2",
+   "name": "Team 2",
+   "people": "Lenin, Runo, Aarthi, Milton, Monus",
+   "blocks": "C, N",
+   "colour": "rgb(0,150,90)",
+   "boards": [
+    {
+     "id": "T2-1",
+     "shared": false,
+     "note": "",
+     "file": "print/T2/T2-Team-2-board-1.pdf",
+     "preview": "preview/T2-1.jpg",
+     "used": 86,
+     "parts": [
+      "C1-02",
+      "C3-03",
+      "C3-04",
+      "C3-06",
+      "C3-07",
+      "C6-01",
+      "N3-03",
+      "N4-01"
+     ]
+    },
+    {
+     "id": "T2-2",
+     "shared": false,
+     "note": "",
+     "file": "print/T2/T2-Team-2-board-2.pdf",
+     "preview": "preview/T2-2.jpg",
+     "used": 83,
+     "parts": [
+      "C1-03",
+      "C2-01",
+      "C2-02",
+      "C3-01",
+      "C4-01",
+      "C4-02",
+      "C4-04",
+      "C6-02",
+      "C6-03",
+      "N3-01",
+      "N3-02",
+      "N3-04",
+      "N4-02",
+      "N4-03"
+     ]
+    },
+    {
+     "id": "S1",
+     "shared": true,
+     "note": "Shared with Team 5, Team 1, Team 4: cut this board together; take the parts whose label says Team 2 (coloured square in your team colour).",
+     "file": "print/shared/shared-board-S1.pdf",
+     "preview": "preview/S1.jpg",
+     "used": 88,
+     "parts": [
+      "C1-01",
+      "C3-02",
+      "C3-05"
+     ]
+    },
+    {
+     "id": "S2",
+     "shared": true,
+     "note": "Shared with Team 5, Team 1: cut this board together; take the parts whose label says Team 2 (coloured square in your team colour).",
+     "file": "print/shared/shared-board-S2.pdf",
+     "preview": "preview/S2.jpg",
+     "used": 64,
+     "parts": [
+      "C4-03",
+      "C6-03",
+      "C6-04"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "key": "C1",
+     "name": "Floor tray",
+     "steps": [
+      "Glue the tray floor onto the plywood base (Fevicol SR, press flat with books for 1 hour).",
+      "Glue the 4 rim strips standing up round the edge."
+     ],
+     "check": [
+      "Floor flat, no bubbles",
+      "Rim 1¼ in high all round"
+     ],
+     "parts": [
+      {
+       "label": "C1-01",
+       "part": "tray floor (glue on the plywood base)",
+       "w": "47¾",
+       "h": "23¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/C1-01.jpg",
+       "boards": [
+        "S1"
+       ]
+      },
+      {
+       "label": "C1-02",
+       "part": "tray rim, long",
+       "w": "48",
+       "h": "1¼",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/C1-02.jpg",
+       "boards": [
+        "T2-1"
+       ]
+      },
+      {
+       "label": "C1-03",
+       "part": "tray rim, short",
+       "w": "23¾",
+       "h": "1¼",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/C1-03.jpg",
+       "boards": [
+        "T2-2"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "C2",
+     "name": "Two posts",
+     "steps": [
+      "Each post has a wooden core: a 1½ × 1½ in batten 3 ft 3½ in long (reuse scrap wood). The core carries the weight.",
+      "Glue 2 narrow and 2 wide faces round each batten."
+     ],
+     "check": [
+      "Both posts 3 ft 3½ in, upright",
+      "Faces glued flat, no gaps"
+     ],
+     "parts": [
+      {
+       "label": "C2-01",
+       "part": "post face, wide (2 per post)",
+       "w": "1¾",
+       "h": "39½",
+       "qty": 4,
+       "printed": true,
+       "thumb": "preview/parts/C2-01.jpg",
+       "boards": [
+        "T2-2"
+       ]
+      },
+      {
+       "label": "C2-02",
+       "part": "post face, narrow (2 per post)",
+       "w": "1½",
+       "h": "39½",
+       "qty": 4,
+       "printed": true,
+       "thumb": "preview/parts/C2-02.jpg",
+       "boards": [
+        "T2-2"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "C3",
+     "name": "Back wall and side walls",
+     "steps": [
+      "Cut the 3 windows first (dashed), then the outlines.",
+      "Glue corner strips into L shapes. Glue front, back and both side walls into a box on the floor tray (sides between front and back).",
+      "Glue the stiffener ring 1 in below the top edge.",
+      "Wall texture is already printed: no painting needed (piece C5 is done by the print)."
+     ],
+     "check": [
+      "Box 4 ft × 2 ft, 1 ft 6 in high, square",
+      "Windows open",
+      "Whole room under 12 kg"
+     ],
+     "parts": [
+      {
+       "label": "C3-01",
+       "part": "front wall with 3 windows (faces the visitors)",
+       "w": "48",
+       "h": "18",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/C3-01.jpg",
+       "boards": [
+        "T2-2"
+       ]
+      },
+      {
+       "label": "C3-02",
+       "part": "back wall (hidden)",
+       "w": "48",
+       "h": "18",
+       "qty": 1,
+       "printed": false,
+       "thumb": "preview/parts/C3-02.jpg",
+       "boards": [
+        "S1"
+       ]
+      },
+      {
+       "label": "C3-03",
+       "part": "side wall with the door (stair side)",
+       "w": "23¾",
+       "h": "18",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/C3-03.jpg",
+       "boards": [
+        "T2-1"
+       ]
+      },
+      {
+       "label": "C3-04",
+       "part": "side wall, plain",
+       "w": "23¾",
+       "h": "18",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/C3-04.jpg",
+       "boards": [
+        "T2-1"
+       ]
+      },
+      {
+       "label": "C3-05",
+       "part": "stiffener ring, long side (under the roof)",
+       "w": "47¾",
+       "h": "1",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/C3-05.jpg",
+       "boards": [
+        "S1"
+       ]
+      },
+      {
+       "label": "C3-06",
+       "part": "stiffener ring, short side",
+       "w": "23½",
+       "h": "1",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/C3-06.jpg",
+       "boards": [
+        "T2-1"
+       ]
+      },
+      {
+       "label": "C3-07",
+       "part": "corner strip (glue 2 into an L in each inside corner)",
+       "w": "¾",
+       "h": "16¾",
+       "qty": 8,
+       "printed": false,
+       "thumb": "preview/parts/C3-07.jpg",
+       "boards": [
+        "T2-1"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "C4",
+     "name": "Roof with a low edge",
+     "steps": [
+      "Glue the 5 ribs underneath, front to back, about 8 in apart (they keep the roof flat).",
+      "Glue the 4 low-edge strips standing up round the roof.",
+      "Glue the roof on the walls. Top of the roof is 4 ft 9½ in above the deck."
+     ],
+     "check": [
+      "Roof does not sag",
+      "Low edge 3 in all round"
+     ],
+     "parts": [
+      {
+       "label": "C4-01",
+       "part": "roof, top layer",
+       "w": "49",
+       "h": "25",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/C4-01.jpg",
+       "boards": [
+        "T2-2"
+       ]
+      },
+      {
+       "label": "C4-02",
+       "part": "roof rib (glue under the roof)",
+       "w": "23½",
+       "h": "1½",
+       "qty": 5,
+       "printed": false,
+       "thumb": "preview/parts/C4-02.jpg",
+       "boards": [
+        "T2-2"
+       ]
+      },
+      {
+       "label": "C4-03",
+       "part": "low edge, long",
+       "w": "49",
+       "h": "3",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/C4-03.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "C4-04",
+       "part": "low edge, short",
+       "w": "24¾",
+       "h": "3",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/C4-04.jpg",
+       "boards": [
+        "T2-2"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "C6",
+     "name": "Outside stair",
+     "steps": [
+      "Cut the big rectangle, then cut it in two along the stepped line: you get 2 stair sides. The printed one faces the visitors, the white one goes against the hill.",
+      "Stand the 2 sides 12 in apart and glue the 4 cross braces between them.",
+      "Glue the 11 risers (upright) and 11 steps (flat) from the bottom up.",
+      "Place the stair against the hill and house, top step at the guest room door."
+     ],
+     "check": [
+      "1 ft wide, 4 ft long, 3 ft 3½ in high",
+      "Every step level"
+     ],
+     "parts": [
+      {
+       "label": "C6-01",
+       "part": "stair sides: printed outer side + plain inner side (cut apart along the steps)",
+       "w": "52¼",
+       "h": "39½",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/C6-01.jpg",
+       "boards": [
+        "T2-1"
+       ]
+      },
+      {
+       "label": "C6-02",
+       "part": "cross brace inside the stair",
+       "w": "11¾",
+       "h": "3",
+       "qty": 4,
+       "printed": false,
+       "thumb": "preview/parts/C6-02.jpg",
+       "boards": [
+        "T2-2"
+       ]
+      },
+      {
+       "label": "C6-03",
+       "part": "step",
+       "w": "11¾",
+       "h": "4½",
+       "qty": 11,
+       "printed": true,
+       "thumb": "preview/parts/C6-03.jpg",
+       "boards": [
+        "S2",
+        "T2-2"
+       ]
+      },
+      {
+       "label": "C6-04",
+       "part": "riser",
+       "w": "11¾",
+       "h": "3½",
+       "qty": 11,
+       "printed": true,
+       "thumb": "preview/parts/C6-04.jpg",
+       "boards": [
+        "S2"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "N3",
+     "name": "Front stacked-stone wall",
+     "steps": [
+      "Glue front, back and the 2 ends into a long box.",
+      "Stuff crumpled newspaper inside for strength.",
+      "Glue the top on. Place it at the front-left."
+     ],
+     "check": [
+      "22¼ × 3½ in, 7¼ in high",
+      "No gaps at the corners"
+     ],
+     "parts": [
+      {
+       "label": "N3-01",
+       "part": "wall front",
+       "w": "22¼",
+       "h": "7¼",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/N3-01.jpg",
+       "boards": [
+        "T2-2"
+       ]
+      },
+      {
+       "label": "N3-02",
+       "part": "wall back",
+       "w": "22¼",
+       "h": "7¼",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/N3-02.jpg",
+       "boards": [
+        "T2-2"
+       ]
+      },
+      {
+       "label": "N3-03",
+       "part": "wall top",
+       "w": "22¼",
+       "h": "3½",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/N3-03.jpg",
+       "boards": [
+        "T2-1"
+       ]
+      },
+      {
+       "label": "N3-04",
+       "part": "wall end",
+       "w": "3¼",
+       "h": "7¼",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/N3-04.jpg",
+       "boards": [
+        "T2-2"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "N4",
+     "name": "Pond",
+     "steps": [
+      "Lay the printed water flat at x 0.35–1.95 ft, y 10.3–13.3 ft (long side front to back). Tape it down.",
+      "Lay the clear sheet on top.",
+      "Glue the 4 rim strips standing up round the edge, holding the clear sheet.",
+      "Hide the rim with small stones and reeds (N5)."
+     ],
+     "check": [
+      "1 ft 7¼ in × 3 ft, flat",
+      "No real water anywhere"
+     ],
+     "parts": [
+      {
+       "label": "N4-01",
+       "part": "pond water (lies on the deck, under the clear sheet)",
+       "w": "19¼",
+       "h": "36",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/N4-01.jpg",
+       "boards": [
+        "T2-1"
+       ]
+      },
+      {
+       "label": "N4-02",
+       "part": "pond rim, long",
+       "w": "36",
+       "h": "1½",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/N4-02.jpg",
+       "boards": [
+        "T2-2"
+       ]
+      },
+      {
+       "label": "N4-03",
+       "part": "pond rim, short",
+       "w": "19",
+       "h": "1½",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/N4-03.jpg",
+       "boards": [
+        "T2-2"
+       ]
+      }
+     ]
+    }
+   ],
+   "count": 76,
+   "own": 2
+  },
+  {
+   "code": "T1",
+   "name": "Team 1",
+   "people": "Rufus, Sanjeetha, Andrew, Samuel",
+   "blocks": "E",
+   "colour": "rgb(200,90,30)",
+   "boards": [
+    {
+     "id": "T1-1",
+     "shared": false,
+     "note": "",
+     "file": "print/T1/T1-Team-1-board-1.pdf",
+     "preview": "preview/T1-1.jpg",
+     "used": 85,
+     "parts": [
+      "E1-01",
+      "E1-02",
+      "E2-04",
+      "E2-05",
+      "E2-07",
+      "E3-01",
+      "E3-02",
+      "E3-07",
+      "E3-09",
+      "E6-01",
+      "E6-02"
+     ]
+    },
+    {
+     "id": "S1",
+     "shared": true,
+     "note": "Shared with Team 5, Team 2, Team 4: cut this board together; take the parts whose label says Team 1 (coloured square in your team colour).",
+     "file": "print/shared/shared-board-S1.pdf",
+     "preview": "preview/S1.jpg",
+     "used": 88,
+     "parts": [
+      "E2-03",
+      "E2-08",
+      "E2-10",
+      "E6-04",
+      "E8-02",
+      "E8-03"
+     ]
+    },
+    {
+     "id": "S2",
+     "shared": true,
+     "note": "Shared with Team 5, Team 2: cut this board together; take the parts whose label says Team 1 (coloured square in your team colour).",
+     "file": "print/shared/shared-board-S2.pdf",
+     "preview": "preview/S2.jpg",
+     "used": 64,
+     "parts": [
+      "E2-01",
+      "E2-02",
+      "E2-06",
+      "E2-09",
+      "E3-02",
+      "E3-03",
+      "E3-04",
+      "E3-05",
+      "E3-06",
+      "E3-08",
+      "E6-03",
+      "E8-01"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "key": "E1",
+     "name": "Stacked-stone step wall",
+     "steps": [
+      "Cut the 5 panels.",
+      "Stick the 3 face panels side by side on the front of the upper level (the step), 9 ft in all. Use double-sided foam tape or Fevicol SR on the plywood.",
+      "Stick the 2 end panels side by side on the open left end of the upper level.",
+      "Rub dust or a little sand into the joints so they do not show."
+     ],
+     "check": [
+      "Covers the whole 9 ft × 1 ft 6 in step",
+      "Joints lined up, no bubbles"
+     ],
+     "parts": [
+      {
+       "label": "E1-01",
+       "part": "step-wall face (3 side by side = 9 ft)",
+       "w": "36",
+       "h": "18",
+       "qty": 3,
+       "printed": true,
+       "thumb": "preview/parts/E1-01.jpg",
+       "boards": [
+        "T1-1"
+       ]
+      },
+      {
+       "label": "E1-02",
+       "part": "left end face of the upper level (2 side by side = 4 ft 6 in)",
+       "w": "27",
+       "h": "18",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/E1-02.jpg",
+       "boards": [
+        "T1-1"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "E2",
+     "name": "Sheepfold",
+     "steps": [
+      "Each wall is a thin box: outer strip, inner strip 1 in inside it, top strip on both.",
+      "Glue the back, the 2 sides and the 2 front pieces into a U, leaving a 4 in gate in the front.",
+      "Close the 2 gate ends. Set it on the upper level."
+     ],
+     "check": [
+      "2 ft × 1 ft 3½ in, walls 3 in high",
+      "Gate gap 4 in"
+     ],
+     "parts": [
+      {
+       "label": "E2-01",
+       "part": "outer back",
+       "w": "24",
+       "h": "3",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/E2-01.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "E2-02",
+       "part": "inner back",
+       "w": "22",
+       "h": "3",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/E2-02.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "E2-03",
+       "part": "top of the back",
+       "w": "24",
+       "h": "1",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/E2-03.jpg",
+       "boards": [
+        "S1"
+       ]
+      },
+      {
+       "label": "E2-04",
+       "part": "outer side",
+       "w": "15½",
+       "h": "3",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/E2-04.jpg",
+       "boards": [
+        "T1-1"
+       ]
+      },
+      {
+       "label": "E2-05",
+       "part": "inner side",
+       "w": "13½",
+       "h": "3",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/E2-05.jpg",
+       "boards": [
+        "T1-1"
+       ]
+      },
+      {
+       "label": "E2-06",
+       "part": "top of the side",
+       "w": "15½",
+       "h": "1",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/E2-06.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "E2-07",
+       "part": "outer front piece (gate gap 4 in between)",
+       "w": "10",
+       "h": "3",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/E2-07.jpg",
+       "boards": [
+        "T1-1"
+       ]
+      },
+      {
+       "label": "E2-08",
+       "part": "inner front piece (gate gap 4 in between)",
+       "w": "8",
+       "h": "3",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/E2-08.jpg",
+       "boards": [
+        "S1"
+       ]
+      },
+      {
+       "label": "E2-09",
+       "part": "top of the front piece (gate gap 4 in between)",
+       "w": "10",
+       "h": "1",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/E2-09.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "E2-10",
+       "part": "gate end",
+       "w": "1",
+       "h": "3",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/E2-10.jpg",
+       "boards": [
+        "S1"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "E3",
+     "name": "Watchtower",
+     "steps": [
+      "Cut the slit windows (dashed) first.",
+      "Glue the front and 2 side walls with L corner strips inside; the back is open against the wall: glue the 2 back braces across it.",
+      "Glue the ring inside, 1 in below the top, then the platform on top and the 4 parapet strips round it."
+     ],
+     "check": [
+      "1 × 1 ft, 1 ft 6 in high, upright",
+      "Slits open"
+     ],
+     "parts": [
+      {
+       "label": "E3-01",
+       "part": "tower front with door and slit window",
+       "w": "12",
+       "h": "18",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/E3-01.jpg",
+       "boards": [
+        "T1-1"
+       ]
+      },
+      {
+       "label": "E3-02",
+       "part": "tower side",
+       "w": "11¾",
+       "h": "18",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/E3-02.jpg",
+       "boards": [
+        "S2",
+        "T1-1"
+       ]
+      },
+      {
+       "label": "E3-03",
+       "part": "tower back brace (top and bottom; back is open against the wall)",
+       "w": "12",
+       "h": "2",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/E3-03.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "E3-04",
+       "part": "top platform",
+       "w": "13",
+       "h": "13",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/E3-04.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "E3-05",
+       "part": "parapet, long",
+       "w": "13",
+       "h": "2",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/E3-05.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "E3-06",
+       "part": "parapet, short",
+       "w": "12¾",
+       "h": "2",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/E3-06.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "E3-07",
+       "part": "stiffener ring, long side (under the roof)",
+       "w": "11¾",
+       "h": "1",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/E3-07.jpg",
+       "boards": [
+        "T1-1"
+       ]
+      },
+      {
+       "label": "E3-08",
+       "part": "stiffener ring, short side",
+       "w": "11½",
+       "h": "1",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/E3-08.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "E3-09",
+       "part": "corner strip (glue 2 into an L in each inside corner)",
+       "w": "¾",
+       "h": "16¾",
+       "qty": 8,
+       "printed": false,
+       "thumb": "preview/parts/E3-09.jpg",
+       "boards": [
+        "T1-1"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "E6",
+     "name": "Terrace wall",
+     "steps": [
+      "Glue front, back and ends into a box, stuff with newspaper, glue the top on."
+     ],
+     "check": [
+      "18½ × 3 in, 6 in high"
+     ],
+     "parts": [
+      {
+       "label": "E6-01",
+       "part": "terrace front",
+       "w": "18½",
+       "h": "6",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/E6-01.jpg",
+       "boards": [
+        "T1-1"
+       ]
+      },
+      {
+       "label": "E6-02",
+       "part": "terrace back",
+       "w": "18½",
+       "h": "6",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/E6-02.jpg",
+       "boards": [
+        "T1-1"
+       ]
+      },
+      {
+       "label": "E6-03",
+       "part": "terrace top",
+       "w": "18½",
+       "h": "3",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/E6-03.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "E6-04",
+       "part": "terrace end",
+       "w": "2¾",
+       "h": "6",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/E6-04.jpg",
+       "boards": [
+        "S1"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "E8",
+     "name": "Trough",
+     "steps": [
+      "Glue the 2 sides and 2 ends on the bottom. Put a little straw inside."
+     ],
+     "check": [
+      "6 × 2½ in, 2 in high"
+     ],
+     "parts": [
+      {
+       "label": "E8-01",
+       "part": "trough long side",
+       "w": "6",
+       "h": "2",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/E8-01.jpg",
+       "boards": [
+        "S2"
+       ]
+      },
+      {
+       "label": "E8-02",
+       "part": "trough end",
+       "w": "2¼",
+       "h": "2",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/E8-02.jpg",
+       "boards": [
+        "S1"
+       ]
+      },
+      {
+       "label": "E8-03",
+       "part": "trough bottom",
+       "w": "6",
+       "h": "2½",
+       "qty": 1,
+       "printed": false,
+       "thumb": "preview/parts/E8-03.jpg",
+       "boards": [
+        "S1"
+       ]
+      }
+     ]
+    }
+   ],
+   "count": 54,
+   "own": 1
+  },
+  {
+   "code": "T4",
+   "name": "Team 4",
+   "people": "Janet, Mithul, Yugesh, Stephen, Alvin",
+   "blocks": "B, K",
+   "colour": "rgb(200,50,140)",
+   "boards": [
+    {
+     "id": "T4-1",
+     "shared": false,
+     "note": "",
+     "file": "print/T4/T4-Team-4-board-1.pdf",
+     "preview": "preview/T4-1.jpg",
+     "used": 99,
+     "parts": [
+      "B3-01",
+      "B3-02",
+      "B3-03",
+      "B3-05",
+      "B4-01",
+      "B4-03",
+      "K2-01",
+      "K2-02",
+      "K2-04",
+      "K2-06",
+      "K2-08",
+      "K2-10",
+      "K2-11",
+      "K2-12",
+      "K2-13",
+      "K2-15",
+      "K2-16",
+      "K2-17",
+      "K2-18",
+      "K2-19",
+      "K2-20",
+      "K2-21",
+      "K2-22",
+      "K2-24",
+      "K2-26",
+      "K2-28",
+      "K2-30",
+      "K2-31",
+      "K2-33",
+      "K2-34",
+      "K2-35",
+      "K2-36",
+      "K2-38",
+      "K2-39",
+      "K2-40",
+      "K3-01"
+     ]
+    },
+    {
+     "id": "T4-2",
+     "shared": false,
+     "note": "",
+     "file": "print/T4/T4-Team-4-board-2.pdf",
+     "preview": "preview/T4-2.jpg",
+     "used": 80,
+     "parts": [
+      "B3-02",
+      "B3-04",
+      "B3-06",
+      "B4-02",
+      "K2-03",
+      "K2-05",
+      "K2-07",
+      "K2-09",
+      "K2-14",
+      "K2-23",
+      "K2-25",
+      "K2-27",
+      "K2-29",
+      "K2-32",
+      "K2-37",
+      "K3-02",
+      "K3-03",
+      "K3-04"
+     ]
+    },
+    {
+     "id": "S1",
+     "shared": true,
+     "note": "Shared with Team 5, Team 2, Team 1: cut this board together; take the parts whose label says Team 4 (coloured square in your team colour).",
+     "file": "print/shared/shared-board-S1.pdf",
+     "preview": "preview/S1.jpg",
+     "used": 88,
+     "parts": [
+      "B3-05"
+     ]
+    }
+   ],
+   "pieces": [
+    {
+     "key": "B3",
+     "name": "Cave",
+     "steps": [
+      "The rock hill and its wooden frame stay as planned: they carry the weight. The board only gives the cave its faces.",
+      "Cut the arch out of the face (dashed). Glue the 2 legs and the top piece behind it, round the arch, to make it stiff.",
+      "Lay the floor on the deck. Glue the back wall and the 2 side walls standing on it.",
+      "No board ceiling: visitors look down into the cave, so paint the underside of the hill frame dark brown.",
+      "Fix the front face to the hill frame, arch over the cave mouth. Blend the edges into the hill with plaster cloth."
+     ],
+     "check": [
+      "Arch 3 ft wide, 2 ft 6 in high",
+      "Front face upright and turned toward the public spot",
+      "Hill frame underside painted dark"
+     ],
+     "parts": [
+      {
+       "label": "B3-01",
+       "part": "cave front face with the arch (small parts are printed inside the arch: cut them out too)",
+       "w": "52",
+       "h": "40",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/B3-01.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "B3-02",
+       "part": "face back layer: left and right leg (glue behind the face)",
+       "w": "8",
+       "h": "40",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/B3-02.jpg",
+       "boards": [
+        "T4-1",
+        "T4-2"
+       ]
+      },
+      {
+       "label": "B3-03",
+       "part": "face back layer: top piece over the arch",
+       "w": "36",
+       "h": "10",
+       "qty": 1,
+       "printed": false,
+       "thumb": "preview/parts/B3-03.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "B3-04",
+       "part": "cave inside back wall",
+       "w": "46",
+       "h": "30",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/B3-04.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      },
+      {
+       "label": "B3-05",
+       "part": "cave inside side wall",
+       "w": "29",
+       "h": "30",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/B3-05.jpg",
+       "boards": [
+        "S1",
+        "T4-1"
+       ]
+      },
+      {
+       "label": "B3-06",
+       "part": "cave floor (earth and straw)",
+       "w": "46",
+       "h": "29",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/B3-06.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "B4",
+     "name": "Manger",
+     "steps": [
+      "A stone feeding trough. Glue the 2 sides and 2 ends round the bottom.",
+      "Fill with straw; lay baby Jesus on top."
+     ],
+     "check": [
+      "1 ft × 6 in, 6 in high, stands level"
+     ],
+     "parts": [
+      {
+       "label": "B4-01",
+       "part": "manger side",
+       "w": "12",
+       "h": "6",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/B4-01.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "B4-02",
+       "part": "manger end",
+       "w": "5¾",
+       "h": "6",
+       "qty": 2,
+       "printed": true,
+       "thumb": "preview/parts/B4-02.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      },
+      {
+       "label": "B4-03",
+       "part": "manger bottom (hidden)",
+       "w": "11¾",
+       "h": "5¾",
+       "qty": 1,
+       "printed": false,
+       "thumb": "preview/parts/B4-03.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "K2",
+     "name": "Far village ×20 houses",
+     "steps": [
+      "Each house is one strip plus a roof.",
+      "Cut HALFWAY through along each blue line (one light pass on the printed side).",
+      "Fold the strip into a box so the cuts open on the outside corners and the print stays outside. Glue the ½ in end flap inside.",
+      "Glue the roof on. Group the 20 houses on the ridge, biggest at the front."
+     ],
+     "check": [
+      "20 houses, 2½–4¾ in high",
+      "Folds clean, print outside"
+     ],
+     "parts": [
+      {
+       "label": "K2-01",
+       "part": "house 1: walls in one strip (fold on the 4 lines)",
+       "w": "10",
+       "h": "4",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-01.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-02",
+       "part": "house 1: roof",
+       "w": "2¾",
+       "h": "2½",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-02.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-03",
+       "part": "house 2: walls in one strip (fold on the 4 lines)",
+       "w": "9½",
+       "h": "3¼",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-03.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      },
+      {
+       "label": "K2-04",
+       "part": "house 2: roof",
+       "w": "2¼",
+       "h": "2¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-04.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-05",
+       "part": "house 3: walls in one strip (fold on the 4 lines)",
+       "w": "9½",
+       "h": "2½",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-05.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      },
+      {
+       "label": "K2-06",
+       "part": "house 3: roof",
+       "w": "2¼",
+       "h": "2¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-06.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-07",
+       "part": "house 4: walls in one strip (fold on the 4 lines)",
+       "w": "10",
+       "h": "2¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-07.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      },
+      {
+       "label": "K2-08",
+       "part": "house 4: roof",
+       "w": "3",
+       "h": "2¼",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-08.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-09",
+       "part": "house 5: walls in one strip (fold on the 4 lines)",
+       "w": "11½",
+       "h": "2¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-09.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      },
+      {
+       "label": "K2-10",
+       "part": "house 5: roof",
+       "w": "3",
+       "h": "3",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-10.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-11",
+       "part": "house 6: walls in one strip (fold on the 4 lines)",
+       "w": "10½",
+       "h": "4¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-11.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-12",
+       "part": "house 6: roof",
+       "w": "2½",
+       "h": "3",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-12.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-13",
+       "part": "house 7: walls in one strip (fold on the 4 lines)",
+       "w": "11",
+       "h": "4¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-13.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-14",
+       "part": "house 7: roof",
+       "w": "3",
+       "h": "2¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-14.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      },
+      {
+       "label": "K2-15",
+       "part": "house 8: walls in one strip (fold on the 4 lines)",
+       "w": "10",
+       "h": "3¼",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-15.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-16",
+       "part": "house 8: roof",
+       "w": "2¼",
+       "h": "3",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-16.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-17",
+       "part": "house 9: walls in one strip (fold on the 4 lines)",
+       "w": "9",
+       "h": "3¼",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-17.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-18",
+       "part": "house 9: roof",
+       "w": "2½",
+       "h": "2¼",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-18.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-19",
+       "part": "house 10: walls in one strip (fold on the 4 lines)",
+       "w": "11½",
+       "h": "3¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-19.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-20",
+       "part": "house 10: roof",
+       "w": "3½",
+       "h": "2½",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-20.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-21",
+       "part": "house 11: walls in one strip (fold on the 4 lines)",
+       "w": "11",
+       "h": "3¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-21.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-22",
+       "part": "house 11: roof",
+       "w": "3¼",
+       "h": "2½",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-22.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-23",
+       "part": "house 12: walls in one strip (fold on the 4 lines)",
+       "w": "8½",
+       "h": "3",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-23.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      },
+      {
+       "label": "K2-24",
+       "part": "house 12: roof",
+       "w": "2¼",
+       "h": "2¼",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-24.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-25",
+       "part": "house 13: walls in one strip (fold on the 4 lines)",
+       "w": "11½",
+       "h": "3¼",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-25.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      },
+      {
+       "label": "K2-26",
+       "part": "house 13: roof",
+       "w": "3¼",
+       "h": "2¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-26.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-27",
+       "part": "house 14: walls in one strip (fold on the 4 lines)",
+       "w": "11½",
+       "h": "3¼",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-27.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      },
+      {
+       "label": "K2-28",
+       "part": "house 14: roof",
+       "w": "3¼",
+       "h": "2¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-28.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-29",
+       "part": "house 15: walls in one strip (fold on the 4 lines)",
+       "w": "12½",
+       "h": "3",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-29.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      },
+      {
+       "label": "K2-30",
+       "part": "house 15: roof",
+       "w": "3½",
+       "h": "3",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-30.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-31",
+       "part": "house 16: walls in one strip (fold on the 4 lines)",
+       "w": "11",
+       "h": "4½",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-31.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-32",
+       "part": "house 16: roof",
+       "w": "3",
+       "h": "2¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-32.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      },
+      {
+       "label": "K2-33",
+       "part": "house 17: walls in one strip (fold on the 4 lines)",
+       "w": "11",
+       "h": "4¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-33.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-34",
+       "part": "house 17: roof",
+       "w": "3¼",
+       "h": "2½",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-34.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-35",
+       "part": "house 18: walls in one strip (fold on the 4 lines)",
+       "w": "10",
+       "h": "4¼",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-35.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-36",
+       "part": "house 18: roof",
+       "w": "2½",
+       "h": "2¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-36.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-37",
+       "part": "house 19: walls in one strip (fold on the 4 lines)",
+       "w": "10",
+       "h": "2½",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-37.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      },
+      {
+       "label": "K2-38",
+       "part": "house 19: roof",
+       "w": "2½",
+       "h": "2¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-38.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-39",
+       "part": "house 20: walls in one strip (fold on the 4 lines)",
+       "w": "12",
+       "h": "3¾",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-39.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K2-40",
+       "part": "house 20: roof",
+       "w": "3¼",
+       "h": "3",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K2-40.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "K3",
+     "name": "Magi shelf",
+     "steps": [
+      "Glue the 3 shelf layers together, press flat for 1 hour.",
+      "Glue the lip along the front edge.",
+      "Make 3 brackets (2 triangles glued together). Fix the shelf to the right wall with 2 small L-brackets and screws, the triangles underneath.",
+      "Only the light Magi caravan goes on it."
+     ],
+     "check": [
+      "3 ft long, level",
+      "Firm when pressed lightly"
+     ],
+     "parts": [
+      {
+       "label": "K3-01",
+       "part": "shelf, top layer",
+       "w": "36",
+       "h": "3½",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K3-01.jpg",
+       "boards": [
+        "T4-1"
+       ]
+      },
+      {
+       "label": "K3-02",
+       "part": "shelf, lower layers (glue under the top)",
+       "w": "36",
+       "h": "3½",
+       "qty": 2,
+       "printed": false,
+       "thumb": "preview/parts/K3-02.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      },
+      {
+       "label": "K3-03",
+       "part": "shelf front lip",
+       "w": "36",
+       "h": "1",
+       "qty": 1,
+       "printed": true,
+       "thumb": "preview/parts/K3-03.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      },
+      {
+       "label": "K3-04",
+       "part": "brackets: 2 triangles in a square, cut on the diagonal (glue 2 together, make 3)",
+       "w": "3",
+       "h": "3",
+       "qty": 3,
+       "printed": false,
+       "thumb": "preview/parts/K3-04.jpg",
+       "boards": [
+        "T4-2"
+       ]
+      }
+     ]
+    }
+   ],
+   "count": 60,
+   "own": 2
+  }
+ ],
+ "boards": [
+  {
+   "id": "T5-1",
+   "kind": "own",
+   "teams": [
+    "Team 5"
+   ],
+   "file": "print/T5/T5-Team-5-board-1.pdf",
+   "preview": "preview/T5-1.jpg",
+   "used": 87
+  },
+  {
+   "id": "T5-2",
+   "kind": "own",
+   "teams": [
+    "Team 5"
+   ],
+   "file": "print/T5/T5-Team-5-board-2.pdf",
+   "preview": "preview/T5-2.jpg",
+   "used": 86
+  },
+  {
+   "id": "T5-3",
+   "kind": "own",
+   "teams": [
+    "Team 5"
+   ],
+   "file": "print/T5/T5-Team-5-board-3.pdf",
+   "preview": "preview/T5-3.jpg",
+   "used": 84
+  },
+  {
+   "id": "T2-1",
+   "kind": "own",
+   "teams": [
+    "Team 2"
+   ],
+   "file": "print/T2/T2-Team-2-board-1.pdf",
+   "preview": "preview/T2-1.jpg",
+   "used": 86
+  },
+  {
+   "id": "T2-2",
+   "kind": "own",
+   "teams": [
+    "Team 2"
+   ],
+   "file": "print/T2/T2-Team-2-board-2.pdf",
+   "preview": "preview/T2-2.jpg",
+   "used": 83
+  },
+  {
+   "id": "T1-1",
+   "kind": "own",
+   "teams": [
+    "Team 1"
+   ],
+   "file": "print/T1/T1-Team-1-board-1.pdf",
+   "preview": "preview/T1-1.jpg",
+   "used": 85
+  },
+  {
+   "id": "T4-1",
+   "kind": "own",
+   "teams": [
+    "Team 4"
+   ],
+   "file": "print/T4/T4-Team-4-board-1.pdf",
+   "preview": "preview/T4-1.jpg",
+   "used": 99
+  },
+  {
+   "id": "T4-2",
+   "kind": "own",
+   "teams": [
+    "Team 4"
+   ],
+   "file": "print/T4/T4-Team-4-board-2.pdf",
+   "preview": "preview/T4-2.jpg",
+   "used": 80
+  },
+  {
+   "id": "S1",
+   "kind": "shared",
+   "teams": [
+    "Team 5",
+    "Team 2",
+    "Team 1",
+    "Team 4"
+   ],
+   "file": "print/shared/shared-board-S1.pdf",
+   "preview": "preview/S1.jpg",
+   "used": 88
+  },
+  {
+   "id": "S2",
+   "kind": "shared",
+   "teams": [
+    "Team 5",
+    "Team 2",
+    "Team 1"
+   ],
+   "file": "print/shared/shared-board-S2.pdf",
+   "preview": "preview/S2.jpg",
+   "used": 64
+  }
+ ],
+ "total": 10,
+ "area_used": 84
+}

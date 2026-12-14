@@ -1,3 +1,4 @@
+"""SUPERSEDED on 14 Dec 2026 by make_boards.py (2 mm printed foam-board kit for every team). Kept for reference only; do not run."""
 """House kits: every house and the guest room are cut from 5 mm PVC foam board (Sunboard) 8 x 4 ft.
 Panels are nested on sheets and drawn at FULL SIZE (page = one sheet, 96 x 48 in) so a print shop can print or the crew can lay it out and cut along the lines.
 Run: python source/make_housekits.py -> 2026/crews/house-sheets-fullsize.pdf + 2026/crews/house-kits.pdf (cut list, window and door places, steps)."""

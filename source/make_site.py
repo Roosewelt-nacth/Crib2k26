@@ -126,7 +126,7 @@ svg.top{width:100%;height:auto;background:var(--panel);border:1px solid var(--li
 .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}@media(max-width:560px){.legend{grid-template-columns:1fr}}
 .legend a{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--fg);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.legend i{width:16px;height:16px;border-radius:4px;border:1px solid #0004;flex:none}.legend small{color:var(--mute)}
 .blk{display:grid;grid-template-columns:340px 1fr;gap:16px}
-.menu{display:flex;flex-direction:column;gap:6px}details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}.mi{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer}.mi:hover,.mi.on{outline:2px solid var(--acc)}.mi img{width:54px;height:40px;object-fit:cover;border-radius:6px;background:var(--chip)}.mi .ph{width:54px;height:40px;border-radius:6px;background:var(--chip);flex:none}.mi b{display:block;font-size:14px;line-height:1.25}.mi small{color:var(--mute)}
+.menu{display:flex;flex-direction:column;gap:6px}details>summary{list-style:none}.fbt td,.fbt th{font-size:14px;padding:4px 6px}details>summary::-webkit-details-marker{display:none}.mi{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer}.mi:hover,.mi.on{outline:2px solid var(--acc)}.mi img{width:54px;height:40px;object-fit:cover;border-radius:6px;background:var(--chip)}.mi .ph{width:54px;height:40px;border-radius:6px;background:var(--chip);flex:none}.mi b{display:block;font-size:14px;line-height:1.25}.mi small{color:var(--mute)}
 .det h2{margin:.1em 0 .2em;font-size:24px}.pic{width:100%;max-height:430px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#fff}
 .have{background:#e7f3df;border:1px solid #5b8a3c;color:#25401a;border-radius:10px;padding:8px 12px;font-weight:700;margin:8px 0}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}td:first-child{font-weight:700;width:150px}
@@ -138,8 +138,8 @@ h3{margin:16px 0 4px;font-size:13px;letter-spacing:.07em;text-transform:uppercas
 .chip,button.chip{padding:9px 14px;font-size:15px;min-height:40px;display:inline-flex;align-items:center}.legend a{padding:10px}.mi{padding:10px}.mi img,.mi .ph{width:64px;height:48px}.mi b{font-size:16px}
 .blk>div:first-child .mini{display:none}.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mi{flex-direction:column;align-items:flex-start}.mi img,.mi .ph{width:100%;height:84px}
 td:first-child{width:105px}.det h2{font-size:22px}ol.st li{font-size:17px}.det .mini{max-width:280px}.mini{max-width:none}.card{padding:12px}#qres .card{left:12px!important;right:12px!important;top:104px!important;min-width:0!important}}
-</style></head><body>
-<header><h1>Crib 2026 · That Night in Bethlehem</h1><a href="#">Top view</a><a href="#gallery">All pictures</a><span class="sp"></span><input type="search" id="q" placeholder="Search a piece (cave, house, angel...)"><div id="qres"></div></header>
+@media(max-width:700px){.fbt td:first-child{width:52px}.fbt img{max-width:48px!important;max-height:40px!important}.fbt td:nth-child(2),.fbt td:nth-child(4){white-space:nowrap}.fbt td,.fbt th{font-size:13px;padding:3px 4px}}</style></head><body>
+<header><h1>Crib 2026 · That Night in Bethlehem</h1><a href="#">Top view</a><a href="#gallery">All pictures</a><a href="#boards">Foam boards</a><span class="sp"></span><input type="search" id="q" placeholder="Search a piece (cave, house, angel...)"><div id="qres"></div></header>
 <main id="app"></main><div id="tip"></div>
 <script>
 const D=__DATA__;
@@ -189,6 +189,21 @@ function home(){
   <div><div class="card"><h2 style="margin:0 0 6px">Pick your block</h2><div class="legend">${leg}</div></div>
   <div class="card" style="margin-top:12px"><h3 style="margin-top:0">The finished crib</h3><img class="pic" src="img/final-3q.jpg" onerror="this.style.display='none'"><p class="empty" style="padding:6px 0 0">Back wall at the top of the plan. The step (dashed line) is 11.5 ft from the front; the back 4.5 ft is raised 1.5 ft.</p></div></div></div>`;
   wireTop(app,true)}
+const FB=D.boards||null,BPK={};if(FB)FB.teams.forEach(t=>t.pieces.forEach(pc=>BPK[pc.key]={team:t,pc}));
+function partsTable(pc){return `<div style="overflow-x:auto"><table class="fbt"><tr><th></th><th>Label</th><th>Part</th><th>Size (in)</th><th>Make</th><th>Board</th></tr>${pc.parts.map(x=>`<tr><td><img src="${x.thumb}" style="max-width:90px;max-height:60px" loading="lazy"></td><td><b>${x.label}</b></td><td>${esc(x.part)}</td><td>${x.w} × ${x.h}</td><td>${x.qty}</td><td>${x.boards.join(', ')}</td></tr>`).join('')}</table></div>`}
+function boardsPage(team){if(!FB){app.innerHTML='<p>No foam-board kit yet.</p>';return}
+  const dl=`<div class="chips"><a class="chip" href="${FB.base}foam-board-print-files.zip">All ${FB.total} print files (zip, for the print shop)</a><a class="chip" href="${FB.base}print-shop-order.pdf">Print-shop order (1 page)</a><a class="chip" href="${FB.base}foam-board-pack.pdf">Full kit pack (PDF)</a>${FB.teams.map(t=>`<a class="chip" href="${FB.base}${t.code}-${t.name.replace(' ','-')}-pack.pdf">${esc(t.name)} pack</a>`).join('')}</div>`;
+  const bl=FB.boards.map(b=>`<a class="card" href="${FB.base}${b.file}" style="text-decoration:none;color:inherit"><img src="${b.preview}" style="width:100%;border-radius:6px" loading="lazy"><b>${b.id}</b> · ${b.kind==='shared'?'shared: ':''}${esc(b.teams.join(', '))}<br><small style="color:var(--mute)">${b.used} % of the board becomes parts · tap to open the full-size print file</small></a>`).join('');
+  const ts=FB.teams.map(t=>`<section id="fb-${t.code}" style="margin-top:26px"><h2 style="margin:0 0 6px"><span class="chip" style="background:${t.colour};color:#fff">${esc(t.name)}</span> ${esc(t.people)} <small style="color:var(--mute)">blocks ${esc(t.blocks)} · ${t.count} parts on ${t.boards.length} board${t.boards.length>1?'s':''}</small></h2>
+   ${t.boards.filter(b=>b.shared).map(b=>`<p class="empty" style="padding:0">Board ${b.id}: ${esc(b.note)}</p>`).join('')}
+   ${t.pieces.map(pc=>`<details class="card" style="margin:8px 0"><summary style="cursor:pointer"><b>${pc.key} · ${esc(pc.name)}</b> <small style="color:var(--mute)">${pc.parts.reduce((a,x)=>a+x.qty,0)} parts · boards ${[...new Set(pc.parts.flatMap(x=>x.boards))].join(', ')}</small></summary>${partsTable(pc)}<h3>Steps</h3><ol class="st">${pc.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><h3>Check</h3><ul class="ck">${pc.check.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</section>`).join('');
+  app.innerHTML=`<h1 style="margin:.2em 0">Foam-board kit: print, cut, glue</h1>
+  <div class="card"><p style="margin-top:0"><b>${FB.total} boards</b> of ${esc(FB.board)}, printed full size with the stone, plaster, wood and water already on them. ${FB.area} % of the board area becomes parts: hidden backs are left open, thin strips share their cut lines, stair sides and triangles are cut in pairs, small parts sit inside the cave arch.</p>
+  <p><b>Lines:</b> solid black = cut · dashed black = cut out (windows, arch) · blue = cut halfway and fold. Write each label on the back in pencil before cutting. White parts are hidden inside.</p>
+  <p style="margin-bottom:0"><b>Shared boards (S):</b> cut them with the teams together; each part's label starts with its team name and has a square in the team colour. Hatch lids, plaque, mirror, signs, star and lights are not on foam board.</p>${dl}</div>
+  <h2 style="margin:22px 0 8px">The ${FB.total} boards</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px">${bl}</div>${ts}`;
+  if(team){const e=document.getElementById('fb-'+team);if(e)setTimeout(()=>e.scrollIntoView(),50)}}
+function fbCard(key){const r=BPK[key];if(!r)return '';return `<h3>Foam-board parts (${esc(r.team.name)})</h3><p>Cut from board ${[...new Set(r.pc.parts.flatMap(x=>x.boards))].join(', ')}. <a href="#boards/${r.team.code}" style="color:var(--acc)">Open the foam-board kit</a></p>${partsTable(r.pc)}<ol class="st">${r.pc.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`}
 function pieceDetail(p){
   const crew=`<span class="crew" style="background:${CREWC[p.crew]}">${p.crew}</span>`;
   let h=`<div class="det"><div>${crew} <span class="chip">${p.key}</span> <span class="chip">made by ${esc(p.due)}</span> ${p.lit?'<span class="chip">has a light</span>':''}</div><h2>${esc(p.name)}</h2>`;
@@ -199,11 +214,12 @@ function pieceDetail(p){
   if(p.dims)h+=`<h3>Exact size</h3><table>${p.dims.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
   h+=`<h3>Where it goes (x from the left edge, y from the back wall, feet)</h3><p>${esc(p.where)}</p>`;
   h+=`<h3>Materials</h3><p>${esc(p.mats)}</p><h3>Save money</h3><p>${esc(p.reuse)}</p>`;
+  h+=fbCard(p.key);
   h+=`<h3>Steps: do these in order</h3><ol class="st">${p.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
   h+=`<h3>Check before you tick MADE</h3><ul class="ck">${p.checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`;return h}
 function block(k,pin){
   const b=D.blocks[k];if(!b){home();return}const ps=byBlock[k]||[];let pinned=pin&&ps.find(p=>p.key===pin)?pin:(ps[0]&&ps[0].key);let shown=pinned;
-  app.innerHTML=`<p><a href="#" style="color:var(--acc)">← Top view</a></p><div class="chips"><span class="chip" style="background:${b.color};color:#fff">${k}</span><span class="chip">${esc(b.team)}</span><span class="chip">build ${esc(b.window)}</span></div><h1 style="margin:.1em 0">${esc(b.name)}</h1>
+  app.innerHTML=`<p><a href="#" style="color:var(--acc)">← Top view</a></p><div class="chips"><span class="chip" style="background:${b.color};color:#fff">${k}</span><span class="chip">${esc(b.team)}</span><span class="chip">build ${esc(b.window)}</span>${FB&&FB.teams.some(t=>t.pieces.some(pc=>pc.key[0]===k))?`<a class="chip" href="#boards/${FB.teams.find(t=>t.pieces.some(pc=>pc.key[0]===k)).code}" style="text-decoration:none">Foam-board parts</a>`:''}</div><h1 style="margin:.1em 0">${esc(b.name)}</h1>
   <p>${esc(b.where)}</p>${lightsCard(k)}<div class="blk"><div><div class="menu" id="menu">${ps.map(p=>`<div class="mi" data-k="${p.key}">${p.img?`<img src="${p.img}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(p.name)}</b><small>${p.crew}${p.have?' · have it':''}${p.lit?' · light':''}</small></div></div>`).join('')}</div>
   <div class="mini" style="margin-top:14px"><div class="chips">${piecesBtn()}${lightsBtn()}</div>${topSVG(k,false)}</div></div><div class="card" id="det"></div></div>`;
   const det=document.getElementById('det');
@@ -211,7 +227,7 @@ function block(k,pin){
   show(pinned);
   document.querySelectorAll('.mi').forEach(m=>{m.addEventListener('mouseenter',()=>show(m.dataset.k));m.addEventListener('click',()=>{pinned=m.dataset.k;history.replaceState(null,'','#'+k+'/'+pinned);show(pinned);if(innerWidth<860)det.scrollIntoView({behavior:'smooth'})})});
   document.getElementById('menu').addEventListener('mouseleave',()=>show(pinned))}
-function route(){const h=location.hash.slice(1);window.scrollTo(0,0);if(!h)return home();if(h==='gallery')return gallery();const [k,p]=h.split('/');block(k,p)}
+function route(){const h=location.hash.slice(1);window.scrollTo(0,0);if(!h)return home();if(h==='gallery')return gallery();if(h.startsWith('boards'))return boardsPage(h.split('/')[1]);const [k,p]=h.split('/');block(k,p)}
 addEventListener('hashchange',route);route();
 const q=document.getElementById('q'),qr=document.getElementById('qres');
 q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();if(t.length<2){qr.innerHTML='';return}
@@ -219,10 +235,25 @@ q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();if(t.length
   qr.innerHTML=`<div class="card" style="position:absolute;right:18px;top:60px;z-index:5;min-width:260px">${r.map(p=>`<div><a href="#${p.block}/${p.key}" style="color:var(--acc)" onclick="q.value='';qr.innerHTML=''">${p.key} · ${esc(p.name)}</a></div>`).join('')||'No match'}</div>`});
 </script></body></html>'''
 
+def board_data():
+    """Foam-board kit from make_boards.py: previews copied into the site, print files linked from ../boards/."""
+    src = os.path.join(mb.ROOT, '2026', 'boards'); jf = os.path.join(src, 'boards.json')
+    if not os.path.exists(jf): return None
+    import shutil
+    b = json.load(open(jf, encoding='utf8')); dst = os.path.join(OUT, 'boards')
+    shutil.rmtree(dst, ignore_errors=True); shutil.copytree(os.path.join(src, 'preview'), dst)
+    fix = lambda pth: 'boards/' + pth[len('preview/'):] if pth.startswith('preview/') else pth
+    for bd in b['boards']: bd['preview'] = fix(bd['preview'])
+    for t in b['teams']:
+        for bd in t['boards']: bd['preview'] = fix(bd['preview'])
+        for pc in t['pieces']:
+            for x in pc['parts']: x['thumb'] = fix(x['thumb'])
+    return dict(base='../boards/', total=b['total'], area=b['area_used'], board=b['board'], boards=b['boards'], teams=b['teams'])
+
 def main():
     if os.path.exists(os.path.join(mb.ROOT, '2026', 'images', 'generated', 'crib-final-lit.jpg')):
         im = Image.open(os.path.join(mb.ROOT, '2026', 'images', 'generated', 'crib-final-lit.jpg')).convert('RGB'); im.thumbnail((1200, 1200)); im.save(os.path.join(IMG, 'final-3q.jpg'), quality=82)
-    data = dict(lights=light_data(), pieces=piece_data(), els=elements(), labels=labels(), blocks=blocks())
+    data = dict(lights=light_data(), pieces=piece_data(), els=elements(), labels=labels(), blocks=blocks(), boards=board_data())
     js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf8').write(PAGE.replace('__DATA__', js))
     print('site', len(data['pieces']), 'pieces,', len(os.listdir(IMG)), 'images')
