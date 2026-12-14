@@ -357,17 +357,18 @@ def m_K2():
     return [Scene(S1, [1, 2, 3]), Scene(S2, [4])]
 
 def m_K3():
-    tp, un, lp, br = [part('K3', s) for s in ('shelf, top', 'shelf, under', 'shelf front lip', 'bracket pair')]; ppi = ppi_for(36); D, L = 3.5, 36; Z = 8
-    F = [wall(solid(tx.mix(tx.LIME, tx.MIST, .3)), -2, D + .05, 3, L + 4, 9, 'x', [(4, 'fade')], shade=1, bias=-30)]
+    """Close-up of one 13 in section of the 3 ft shelf (one bracket), so the layers, lip and bracket read clearly."""
+    tp, un, lp, br = [part('K3', s) for s in ('shelf, top', 'shelf, under', 'shelf front lip', 'bracket pair')]; ppi = 60; D, L = 3.5, 13; Z = 8
+    top = tex(tp, ppi, crop=(0, L)); lip = tex(lp, ppi, crop=(0, L))
+    F = [wall(solid(tx.mix(tx.LIME, tx.MIST, .3)), -1, D + .05, 3.5, L + 2, 6.5, 'x', [(4, 'fade')], shade=1, bias=-30)]
     for j in range(2):
         f = box((240, 240, 240), 0, 0, Z + j * .25, L, D, .25, [(1, 'drop')]); [ff.__setitem__('seq', j) for ff in f]; F += f
-    f = flat(tex(tp, ppi), 0, 0, Z + .5, L, D, [(1, 'drop')]); f['seq'] = 3; F.append(f)
-    F.append(wall(tex(lp, ppi), 0, -.05, Z - .25, L, 1, 'x', [(2, 'rise')]))
+    f = flat(top, 0, 0, Z + .5, L, D, [(1, 'drop')]); f['seq'] = 3; F.append(f)
+    F.append(wall(lip, 0, -.05, Z - .25, L, 1, 'x', [(2, 'rise')]))
     tri = lambda d, w, h, s: d.polygon([(w, 0), (w, h), (0, 0)], fill=255)
-    for x in (3, 17, 31):
-        F.append(face(tex(br, ppi, mask=tri), (x, 0, Z), (0, D, 0), (0, 0, -3), [(3, 'slide', (0, 0, -4))], shade=.85))
-    for x in (8, 26):
-        F += box(GREY, x, D - .4, Z - 2.2, .6, .4, 2.2, [(4, 'drop')])
+    F.append(face(tex(br, ppi, mask=tri), (6, 0, Z), (0, D, 0), (0, 0, -3), [(3, 'slide', (0, 0, -3))], shade=.85))
+    for x in (2.5, 10):
+        F += box(GREY, x, D - .35, Z - 2.2, .5, .35, 2.2, [(4, 'drop')])
     return [Scene(F, [1, 2, 3, 4])]
 
 MODELS = {'G6': m_G6, 'G7': m_G7, 'G10': m_G10, 'C1': m_C1, 'C2': m_C2, 'C4': m_C4, 'C6': m_C6,
