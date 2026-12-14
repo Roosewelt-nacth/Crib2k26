@@ -35,18 +35,19 @@ def rings_and_corners(piece, W, D, H, tag=''):
     add(piece, f'{tag}corner strip (glue 2 into an L in each inside corner)', 0.75, H - 1.25, qty=8)
 
 def windows(W, H, n, door, s, upper=False):
-    """Openings for a wall W x H. Windows (cut out) w x h, door printed at the bottom."""
-    out = []
-    ww, wh = 3.6 * s, 4.8 * s
-    if door:
-        dw, dh = min(5.4 * s, W * 0.3), min(10.8 * s, H * 0.48)
-        out.append(('door', W * 0.12, H - dh, dw, dh))
-    if n:
-        x0 = W * 0.12 + (min(5.4 * s, W * 0.3) + 1.2 if door else 0)
-        span = W * 0.88 - x0
-        for i in range(n):
-            cx = x0 + span * (i + 0.5) / n
-            out.append(('win', cx - ww / 2, H * 0.32 - wh / 2, ww, wh))
+    """Openings for a wall W x H: windows (cut out) in rows with room for shutters; door printed at the bottom left."""
+    out = []; ww, wh = 3.6 * s, 4.8 * s; dw, dh = min(5.4 * s, W * 0.3), min(10.8 * s, H * 0.48)
+    if door: out.append(('door', W * 0.12, H - dh, dw, dh))
+    cell = ww * 2.0                                   # window + two shutters + gap
+    left = n; row = 0
+    while left > 0 and row < 3:
+        x0 = (W * 0.12 + dw + 1.0) if (row and door) else W * 0.08          # lower rows stay right of the door
+        cap = max(1, int((W * 0.92 - x0) / cell)); k = min(cap, left)
+        y = H * (0.28 + row * 0.27) - wh / 2
+        span = W * 0.92 - x0
+        for i in range(k):
+            cx = x0 + span * (i + 0.5) / k; out.append(('win', cx - ww / 2, y, ww, wh))
+        left -= k; row += 1
     return out
 
 # ---------------- TEAM 5 · G houses, street, well, stall ----------------
@@ -289,3 +290,68 @@ CHECK.update({'G1': ['3 ft 6 in tall, square'], 'G2': ['3 ft tall, square'], 'G3
   'G6': ['Lies flat'], 'G7': ['Round, posts upright'], 'G10': ['Stands steady'], 'C1': ['Flat, rim all round'], 'C2': ['Both upright'], 'C3': ['4 × 2 ft box, windows open'],
   'C4': ['Roof flat'], 'C5': [], 'C6': ['Every step level'], 'N3': ['No gaps'], 'N4': ['No real water'], 'E1': ['Whole step covered'], 'E2': ['Gate 4 in'],
   'E3': ['1 ft 6 in tall, upright'], 'E6': ['No gaps'], 'E8': ['Stands level'], 'B3': ['Arch 3 ft wide, 2 ft 6 in high'], 'B4': ['Stands level'], 'K2': ['20 houses'], 'K3': ['Level, firm']})
+
+# ---------------- DRESS-UP, PRINTED IN (14 Dec, user: jars, pots, household things printed into the design with a 3D look; nothing to cut or paste) ----------------
+def _part(piece, start):
+    for p in P:
+        if p['piece'] == piece and p['part'].startswith(start): return p
+    raise SystemExit(f'no part {piece} {start}')
+def mark(piece, start, mk): _part(piece, start)['marks'].append(mk)
+def row(piece, start, items, x=None, gap=0.5, base=0.25):
+    """Objects standing at the foot of a wall, left to right; starts just right of the printed door."""
+    p = _part(piece, start)
+    if x is None:
+        dr = [m for m in p['marks'] if m[0] == 'door']
+        x = dr[0][1] + dr[0][3] + 0.9 if dr else 0.8
+    for it in items:
+        kind, w, h = it[:3]; extra = it[3] if len(it) > 3 else None; yb = it[4] if len(it) > 4 else p['h'] - base
+        if x + w > p['w'] - 0.4: raise SystemExit(f'row overflow {piece} {start} {kind}')
+        p['marks'].append(('paint', kind, x, yb, w, h, extra)); x += w + gap
+def top(piece, start, kind, cx, cy, s, extra=None): _part(piece, start)['marks'].append(('top', kind, cx, cy, s, extra))
+
+# House 1 (nearest, biggest)
+row('G1', 'front wall', [('amphorae', 5, 4.4), ('basket', 2.6, 2.2, 'grain')])
+row('G1', 'side wall, front', [('bench', 7, 3.4), ('plant', 3.6, 5.4)], x=8)
+mark('G1', 'side wall, front', ('paint', 'basket', 10.2, 42 - 0.25 - 2.55, 2.4, 2.1, 'bread'))   # bread basket on the bench
+row('G1', 'side wall, back', [('ladder', 3.2, 16)], x=17)
+mark('G1', 'side wall, front', ('vine', 'left')); mark('G1', 'flat roof', ('rug', 3, 6, 9, 6))
+top('G1', 'flat roof', 'plant', 16.5, 4, 4.2); top('G1', 'flat roof', 'firewood', 16, 18.5, 6); top('G1', 'flat roof', 'basket', 6, 18, 3.5, 'grain')
+# House 2 (outside stair on the side)
+row('G2', 'front wall', [('jar', 2.8, 4.8), ('plant', 3.2, 4.6), ('sack', 2.6, 3)])
+row('G2', 'side wall, back', [('ladder', 3, 13)], x=12.5)
+mark('G2', 'flat roof', ('rug', 2, 3, 9, 6)); mark('G2', 'front wall', ('niche', 8.2, 24.5, 2.2, 3.2))
+top('G2', 'flat roof', 'amphorae', 14.5, 5, 4.5); top('G2', 'flat roof', 'plant', 4, 15, 3.4)
+# House 3
+row('G3', 'front wall', [('sack', 2.6, 3.1), ('sack', 2.4, 2.8), ('pot', 3, 2.6)])
+row('G3', 'side wall, front', [('oven', 5.5, 4)], x=2.5)
+mark('G3', 'front wall', ('vine', 'right')); mark('G3', 'flat roof', ('rug', 2, 2, 8, 5))
+top('G3', 'flat roof', 'basket', 13.5, 4, 3, 'grain'); top('G3', 'flat roof', 'jar', 13.5, 12.5, 2.8)
+# Houses 4 and 5 (far: smaller)
+row('G4', 'front wall', [('jar', 2.2, 3.9), ('stool', 2.2, 2)])
+mark('G4', 'side wall, front', ('niche', 2, 14, 1.8, 2.6)); row('G4', 'side wall, front', [('plant', 2.6, 3.6)], x=6.5)
+top('G4', 'flat roof', 'plant', 3, 3, 2.8); top('G4', 'flat roof', 'basket', 12, 9.5, 2.4, 'olives')
+row('G5', 'front wall', [('jar', 1.9, 3.3)]); top('G5', 'flat roof', 'basket', 9.5, 6.5, 2, 'olives')
+# Well and stall
+row('G7', 'well wall', [('bucket', 2.6, 2.9)], x=4); row('G7', 'well wall', [('jar', 2.6, 4.6)], x=20)
+row('G10', 'counter front', [('sack', 2.4, 3), ('amphorae', 3.6, 3.2)], x=0.6, gap=0.4)
+for i, f in enumerate(('fruit', 'olives', 'bread')): top('G10', 'counter top', 'basket', 1.4 + i * 2.5, 2.1, 2.2, f)
+# Guest room (hero size)
+row('C3', 'front wall', [('amphorae', 6, 5.5), ('plant', 4.4, 6)], x=2)
+row('C3', 'front wall', [('basket', 3.6, 3, 'grain'), ('sack', 3.4, 4)], x=37)
+row('C3', 'side wall, plain', [('firewood', 7, 5)], x=8); mark('C3', 'front wall', ('vine', 'right'))
+mark('C4', 'roof, top layer', ('rug', 6, 6, 16, 11)); top('C4', 'roof, top layer', 'amphorae', 34, 8, 7); top('C4', 'roof, top layer', 'firewood', 42, 18, 7)
+top('C4', 'roof, top layer', 'plant', 30, 19, 5)
+mark('C1', 'floor', ('rug', 4, 4, 16, 10)); mark('C1', 'floor', ('rug', 26, 8, 16, 10))
+top('C1', 'floor', 'jar', 44, 4, 4); top('C1', 'floor', 'basket', 22, 18, 4, 'bread'); top('C1', 'floor', 'pot', 44, 19, 4)
+# Cave (hero size)
+row('B3', 'inside back wall', [('hay', 10, 6.5), ('pot', 5.5, 4.5), ('jar', 4.2, 7.5)], x=2)
+row('B3', 'inside side wall', [('bucket', 4.5, 5), ('hay', 8, 5.5)], x=3)
+mark('B3', 'inside back wall', ('niche', 34, 6, 5, 7))
+top('B3', 'cave floor', 'hay', 8, 6, 9); top('B3', 'cave floor', 'bucket', 38, 22, 4.5); top('B3', 'cave floor', 'jar', 41, 6, 4)
+# Field
+row('E2', 'inner back', [('hay', 3.2, 2.1)], x=4, base=0.15); row('E2', 'inner side', [('bucket', 1.5, 1.7)], x=9, base=0.15)
+row('E3', 'tower front', [('ladder', 2.6, 13)], x=8.6); row('E3', 'tower side', [('jar', 1.8, 3)], x=2)
+top('E3', 'top platform', 'jar', 3, 3, 2.4); top('E3', 'top platform', 'basket', 10, 10, 2.2, 'grain')
+CHECK.setdefault('G1', [])
+for _k in ('G1', 'G2', 'G3', 'G4', 'G5', 'C3', 'C4', 'B3'):
+    CHECK[_k] = CHECK.get(_k, []) + ['Printed jars and pots face the visitors']

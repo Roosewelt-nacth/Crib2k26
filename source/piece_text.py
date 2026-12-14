@@ -330,3 +330,64 @@ try:
     S['C5'] = ['Nothing to paint: stone and whitewash are printed on the foam-board walls and roof (C3, C4).', 'Only touch up a white cut edge with a cream paint pen.']
 except ImportError:
     pass
+
+# ---------------- SHORT steps for every other piece (14 Dec, user: few words, max 4 steps) ----------------
+S.update({
+ 'A1': ['Make 2 square pine frames, 4 ft 6 in a side (top and bottom).', 'Screw 9 legs between them, 1 ft 5½ in long.', 'Screw 12 mm plywood on top. Screw every 6 in.', 'Make 2. Write U1, U2. Stand on it: no wobble.'],
+ 'A2': ['Screw an 8 ft × 1 ft 6 in plywood strip on the box fronts.', 'Screw a 1 ft strip at the right end.', 'Screw a 4 ft 6 in panel on the left side of U1.'],
+ 'A3': ['Cut holes: A 14½ × 9½ in, B 12 × 9½ in, C 12 × 12 in.', 'Cut each lid ⅛ in smaller. Add a 1 in finger hole.', 'Screw a strip under each hole edge. Lid sits flat.', 'Write A, B, C on the lids.'],
+ 'A4': ['Stick hook tape along the front and left deck edge (25 ft).', 'Press the black skirt on. It just touches the floor.'],
+ 'A5': ['Tape the 9 × 16 ft outline on the deck.', 'Mark every 1 ft on the left and front edges.', 'Tape the step line 11.5 ft from the front.'],
+ 'B1': ['Draw the hill shape on plywood (see top view).', 'Cut in 2–3 pieces, none wider than 4 ft. Number them.', 'Cut out 4 ft × 2 ft 6 in for the cave floor.'],
+ 'B2': ['Glue thermocol layers to 3 ft 4 in high.', 'Cut a rough rock shape. Back stays flat.', 'Spread putty + sand. Press pebbles in.', 'Paint sand, then ochre, dark olive in the cracks.'],
+ 'B5': ['Roll clay 3 in long. Press a dip on top.', 'Dry 1 day. Paint brown. Put a small orange bead in the dip.'],
+ 'B6': ['Wipe the Holy Family statue.', 'Stand in the cave by the manger, facing the public. Glue the base.'],
+ 'B7': ['Wipe the ox and donkey.', 'Stand behind the manger. Glue the bases.'],
+ 'C7': ['Lay mats on the room floor.', 'Lay the sleeping travellers close together. Jars in corners, cat on the roof.'],
+ 'E4': ['Spread glue on bare field.', 'Sprinkle sand and soil. Press grass and moss. No wood showing.'],
+ 'E5': ['Make a 4 in ring of pebbles.', 'Cross twigs inside. Paint tips orange. Leave a light hole.'],
+ 'E7': ['Make a stick frame: 8 in front, 6 in back.', 'Cover with dark brown cloth. Open side to the field.'],
+ 'E9': ['Twist wire into a 1 ft 7 in trunk. Wrap brown paper.', 'Glue olive-green leaves, 7 in round. Fix on a small board.'],
+ 'E10': ['Wipe the 3 shepherds.', 'Stand near the campfire. Glue the bases.'],
+ 'E11': ['Count 14 sheep.', '6 by the fire, 3 by the wall, 5 on the upper level. Glue.'],
+ 'F1': ['Twist a white pipe cleaner: body + 2 arms. Bead head.', 'Glue a 3 in tulle skirt. Add wire wings with tulle.', 'Add a silver halo and a 8–12 in wire stake.', 'Check it, then make 8 more.'],
+ 'F2': ['Make like F1 but 2 ft tall, on 3 mm wire.', 'Tulle robe, wings 12 in wide, 3 in halo.', 'Wind a battery light inside. Stand on a 1 ft pole.'],
+ 'F3': ['Big angel in the middle of the upper level.', 'Push 9 small angels round it, 8–24 in high.', 'Check from the public spot.'],
+ 'G8': ['Wipe the table, scribe and soldier.', 'Stand by the well. Glue the bases.'],
+ 'G9': ['Wipe the donkeys and travellers.', 'Stand beside the street. Glue the bases.'],
+ 'G11': ['Twist wire into a 3 ft trunk. Wrap jute.', 'Glue 12 olive-green paper fronds on top. Fix on a board.'],
+ 'G12': ['Tie a string 2 ft 6 in high, houses 2 to 3. Hang small cloths.', 'Hang 2 small lamps on houses 1 and 3.', 'Make 3 clay chickens for the street.'],
+ 'H1': ['Screw 3 switch boards on a 1 ft 6 in × 10 in tray.', 'Label: Lamps, Night sky, Glory. Plug in the 12 V adapters.', 'Plug the safety plug in the church socket. Press test: it must cut off.', 'Electrician checks it. Close the lid.'],
+ 'H2': ['Cut each 12 V lead 1 ft longer than the list.', 'Label both ends with its group.', 'Run along the left edge, back wall, right wall. Tape flat.', 'Leave a 1 ft loop at each hatch.'],
+ 'H3': ['Test each warm light 10 seconds.', 'Push into its hole. Plug into its lead.', 'Aim the cave light: baby is the brightest spot.'],
+ 'H4': ['Blue gel on the 2 wash lights. Aim up at the banners.', 'Hide 2 field lights behind rocks. Aim at the shepherds.', 'Clip the cool lamp on the fold post. Aim at the angels.'],
+ 'I1': ['Cut two 2 ft stars from card. Cover in gold foil.', 'Glue together with a small light inside.', 'Hang by 2 strings from the ceiling hook.'],
+ 'I2': ['Bend thick wire into a 1 ft 10 in ring.', 'Tie 30 bead strands, 6 ft each.', 'Hang under the star.'],
+ 'I3': ['Bend thick wire into a 2 ft 6 in spiral, 3 turns.', 'Glue thin cotton wool on it. Spray fire spray.'],
+ 'I4': ['Make 30 small angels like F1, 4–6 in tall.', 'Glue along the spiral. Work in 3s: twist, cut, glue.'],
+ 'I5': ['Cut 5 gold threads, 10 ft each.', 'Tie under the star and near the cave roof, 6 in apart. Pull tight.'],
+ 'I6': ['Church ladder + 2 people always.', 'Fix 3 ceiling hooks. 2 lines per hook.', 'Hang the star, then the spiral. Check it hangs level.'],
+ 'J1': ['Mark a level line 7 ft above the deck, back and right walls.', 'Fix a rope or batten on it. Hook every 2 ft.', 'Ladder + 2 people.'],
+ 'J2': ['Cable-tie the banner through its holes.', 'Hang on the 7 ft rope. Smooth wrinkles.'],
+ 'J3': ['Cable-tie the banner through its holes.', 'Hang next to the back banner. Stars meet in the corner.'],
+ 'K1': ['Glue thermocol: 3 ft 9½ in long, 10 in wide, 3 ft high.', 'Putty + sand. Paint pale sand and grey. Along the right wall.'],
+ 'K4': ['Put the kings, camels and servant on the shelf in a line.', 'Glue the bases. Do this after the shelf is fixed.'],
+ 'L1': ['Twist wire: trunk and branches. Wrap paper and jute.', 'Glue olive-green leaves.', 'Olive 1: 2 ft 7 in. Olive 2: 1 ft 10 in.'],
+ 'L2': ['Board 2 ft × 5 in. Glue 12 small printed pictures, 2 rows.', 'Add 2 legs (10 in high). Put at the front edge.'],
+ 'L3': ['Tape spot V: 3 ft left, 3 ft in front of the stage corner.', 'Set 4 posts in a curve 5 ft from the stage. Tie the rope.', 'Keep a 4 ft aisle behind.'],
+ 'M1': ['Mirror 2 × 5 ft, or mirror film on 6 mm plywood.', 'Pine frame round all edges.', 'Screw on a heavy base 2 ft 6 in × 1 ft 6 in.', 'Stand at the mark, turned 23° to the crib.'],
+ 'M2': ['Print the sign on A4, big letters. Glue on a board.', 'Fix on a stand. Stick a floor mark.'],
+ 'N1': ['Glue thermocol rock: 1 ft 8 in × 2 ft 5 in, 1 ft high.', 'Cut a corner out so hatch C opens.', 'Putty + pebbles. Paint grey-brown. Add moss.'],
+ 'N2': ['Wipe the shepherd boy.', 'Sit on the rock, facing the cave. Glue the base.'],
+ 'N5': ['Make a 5 in sleeping clay dog. Paint brown and white.', 'Add a 5 in clay jar. Glue herbs and reeds along the front.'],
+})
+
+def checks(key, has_size, lit):
+    """Short check list for any piece."""
+    c = (['Size right (tape)'] if has_size else []) + ['In its place', 'Looks like the picture']
+    try:
+        import board_parts as _b
+        c = (_b.CHECK.get(key) or []) + c
+    except ImportError:
+        pass
+    return c + (['Light works'] if lit else [])

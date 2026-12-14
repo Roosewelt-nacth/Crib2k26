@@ -28,10 +28,7 @@ def piece_data():
         if box and not (key in pt.AVAIL):
             w, d, h = box; dims = [['Across (W)', mp.ftin(w)], ['Front to back (D)', mp.ftin(d)]] + ([['Height (H)', mp.ftin(h)]] if h else [])
             svg = tp.box_svg(box, rgb(k)) if any(box) else ''
-        checks = ['Measure with a tape: each size within ¼ in (6 mm), or ½ in (12 mm) for rock and plaster.' if dims else None,
-                  'Place: its position matches x and y in the "Where" line (x from the left edge, y from the back wall).',
-                  'Look: it matches the picture and the "Final piece looks like" text. Show it to your crew lead.']
-        if p['lit']: checks.append('Light: a hole and a 1 ft cable tail are left where the Lights crew says; the light works on its switch.')
+        checks = pt.checks(key, bool(dims), p['lit'])
         out.append(dict(key=key, no=p['no'], name=p['name'], crew=p['crew'], block=k, due=mcr.fd(p['due']), lit=p['lit'], have=key in pt.AVAIL,
                         look=pt.simple(mp.LOOK.get(key, '')), where=pt.simple(o[1]), mats=('None: you already have it.' if key in pt.AVAIL else pt.simple(o[2])),
                         reuse=('Nothing to buy. Check it is clean and not broken.' if key in pt.AVAIL else pt.simple(o[3])),
@@ -199,7 +196,7 @@ function boardsPage(team){if(!FB){app.innerHTML='<p>No foam-board kit yet.</p>';
   const ts=FB.teams.map(t=>`<section id="fb-${t.code}" style="margin-top:24px"><h2 style="margin:0 0 6px"><span class="chip" style="background:${t.colour};color:#fff">${esc(t.name)}</span> <small style="color:var(--mute)">${esc(t.people)}</small></h2>
    ${t.pieces.map(pc=>`<div class="card" style="margin:8px 0"><b>${pc.key} · ${esc(pc.name)}</b><br><small style="color:var(--mute)">Parts ${rng(pc)} · boards ${bds(pc)}</small><ol class="st">${pc.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><details><summary style="cursor:pointer;color:var(--acc)">Parts list</summary>${partsTable(pc)}</details></div>`).join('')}</section>`).join('');
   app.innerHTML=`<h1 style="margin:.2em 0">Foam boards</h1>
-  <div class="card"><ol class="st" style="margin:0"><li>Print shop prints the ${FB.total} boards (2 mm, 8 × 4 ft).</li><li>Each team cuts its parts and glues them.</li><li>Black line = cut. Dashes = cut out. Blue = cut halfway, fold.</li><li>Boards S1, S2 are shared: take parts with your team name.</li></ol>${dl}</div>
+  <div class="card"><ol class="st" style="margin:0"><li>Print shop prints the ${FB.total} boards (2 mm, 8 × 4 ft).</li><li>Each team cuts its parts and glues them.</li><li>Black line = cut. Dashes = cut out. Blue = cut halfway, fold.</li><li>Boards ${FB.boards.filter(b=>b.kind==='shared').map(b=>b.id).join(', ')} are shared: cut them together on one day, then each team takes the parts with its name.</li></ol>${dl}</div>
   <h2 style="margin:20px 0 8px">The ${FB.total} boards (tap to open the print file)</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">${bl}</div>${ts}`;
   if(team){const e=document.getElementById('fb-'+team);if(e)setTimeout(()=>e.scrollIntoView(),50)}}
 function fbCard(key){const r=BPK[key];if(!r)return '';return `<div class="card" style="margin:10px 0"><b>Foam board:</b> parts ${rng(r.pc)} · boards ${bds(r.pc)} · <a href="#boards/${r.team.code}" style="color:var(--acc)">open</a></div>`}

@@ -5,16 +5,17 @@ Out: 2026/boards/print/<team>/<team>-board-<n>.pdf (full size, for the print sho
      2026/boards/foam-board-pack.pdf (everything), <team>-pack.pdf (one per team), print-shop-order.pdf
      2026/boards/foam-board-print-files.zip, boards.json (read by make_site.py), preview/ (small pictures)"""
 import os, sys, json, math, html, shutil, zipfile
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_blocks as mb
 import board_parts as bp
 import board_tex as tx
+import board_props as pr
 
 DPI = int(os.environ.get('BOARD_DPI', 100))
 SW, SH = 96.0, 48.0
 MX, MTOP, MBOT = 0.4, 2.4, 0.4        # margins: sides, header band, bottom
-GAP, TAG = 0.25, 0.5                  # cutting gap between parts, label band above each part
+GAP, TAG = 0.2, 0.45                  # cutting gap between parts, label band above each part
 OUT = os.path.join(mb.ROOT, '2026', 'boards'); PRINT = os.path.join(OUT, 'print'); PREV = os.path.join(OUT, 'preview')
 for d in (OUT, PRINT, PREV, os.path.join(PREV, 'parts')): os.makedirs(d, exist_ok=True)
 TEAM_KEY = {'T5': 'G', 'T2': 'C', 'T1': 'E', 'T4': 'B'}
@@ -51,11 +52,27 @@ def dashed_line(d, a, b, col, wd, dash):
 
 def part_image(p, dpi):
     k = dpi; w, h = max(2, round(p['w'] * k)), max(2, round(p['h'] * k))
-    img = tx.render(p, w, h, dpi); d = ImageDraw.Draw(img)
+    if p['tex'].startswith('prop:'):      # stand-up prop: picture + foot tab, cut along its outline
+        bits = p['tex'].split(':'); rgb, m, ph = pr.render(bits[1], w, h, dpi, bits[2] if len(bits) > 2 else None)
+        out = Image.new('RGBA', (w, h), (255, 255, 255, 0)); out.paste(rgb, (0, 0), m)
+        edge = m.filter(ImageFilter.FIND_EDGES).filter(ImageFilter.MaxFilter(3))
+        out.paste((0, 0, 0, 255), (0, 0), edge); od = ImageDraw.Draw(out)
+        fw = int(w * .6); dashed_line(od, ((w - fw) / 2, ph), ((w + fw) / 2, ph), (0, 90, 220, 255), max(2, dpi // 25), max(3, dpi // 10))
+        return out
+    img = tx.render(p, w, h, dpi)
+    nm = p['part']
+    if p['tex'] in ('house', 'stone') and p['h'] >= 6 and not any(x in nm for x in ('roof', 'top', 'step', 'riser', 'rim', 'edge', 'parapet', 'platform')):
+        img = pr.base_dirt(img)
+    d = ImageDraw.Draw(img)
     lw = max(2, dpi // 25); dash = max(4, dpi // 6); blue = (0, 90, 220)
     for mk in p['marks']:
         kind, x = mk[0], (mk[1] if len(mk) > 1 else None)
         if kind == 'diag': d.line([(0, h), (w, 0)], fill=(0, 0, 0), width=lw); continue
+        if kind == 'vine': pr.vine(img, mk[1], dpi, p['seed']); d = ImageDraw.Draw(img); continue
+        if kind == 'paint':
+            _, kd, x, yb, mw, mh, ex = mk; pr.paint_front(img, kd, x * k, yb * k, mw * k, mh * k, dpi, ex); d = ImageDraw.Draw(img); continue
+        if kind == 'top':
+            _, kd, cx, cy, sz, ex = mk; pr.paint_top(img, kd, cx * k, cy * k, sz * k, dpi, ex); d = ImageDraw.Draw(img); continue
         if kind == 'gline':
             ax, step, n = mk[1], mk[2], mk[3]
             for j in range(1, n):
@@ -63,7 +80,12 @@ def part_image(p, dpi):
                 else: d.line([(j * step * k, 0), (j * step * k, h)], fill=(0, 0, 0), width=lw)
             continue
         if kind != 'stairs': _, x, y, mw, mh = mk; X0, Y0, X1, Y1 = x * k, y * k, (x + mw) * k, (y + mh) * k
-        if kind == 'door': tx.door(img, X0, Y0, mw * k, mh * k, dpi, p['seed'])
+        if kind == 'door': pr.door_frame(img, X0, Y0, mw * k, mh * k, dpi); tx.door(img, X0, Y0, mw * k, mh * k, dpi, p['seed']); d = ImageDraw.Draw(img)
+        elif kind == 'niche': pr.niche(img, X0, Y0, mw * k, mh * k, dpi)
+        elif kind == 'rug': pr.rug(img, X0, Y0, mw * k, mh * k, dpi, p['seed'])
+        elif kind == 'win' and p['tex'] == 'house':
+            pr.shutters(img, X0, Y0, X1, Y1, dpi, blue=p['piece'] in ('G1', 'G3', 'G5', 'C3')); d = ImageDraw.Draw(img)
+            d.rectangle([X0, Y0, X1, Y1], fill=(235, 235, 235)); dashed_rect(d, X0, Y0, X1, Y1, (0, 0, 0), lw, dash)
         elif kind == 'win':
             b = max(2, int(.35 * k * min(1, mw / 3)))
             d.rectangle([X0 - b, Y0 - b, X1 + b, Y1 + b], fill=tx.mix(tx.SAND, tx.OCHRE, .4))
@@ -168,7 +190,7 @@ KEYS = (lambda it: -max(it['p']['w'], it['p']['h']), lambda it: -it['p']['w'] * 
 def gang(p):
     """Identical thin strips are printed side by side as one panel with shared cut lines (no gap wasted between them)."""
     m = min(p['w'], p['h'])
-    if p['qty'] < 2 or m > 3 or p['shape']: return None
+    if p['qty'] < 2 or m > 3 or p['shape'] or max(p['w'], p['h']) > 30: return None
     n = p['qty']
     while n * m > 44: n -= 1
     if n < 2: return None
@@ -240,29 +262,29 @@ def rebuild(bd):
     return b
 
 def squeeze(boards):
-    """Empty the emptiest board into the free space of the others, while that works."""
-    import copy
+    """Empty the emptiest board into the free space of the others, while that works (several orders, best-fit bin)."""
     while len(boards) > 1:
-        UW, UH = UWH()
         fill = lambda bd: sum(i['w'] * i['h'] for i in bd['items'])
-        victim = min(boards, key=fill); others = [bd for bd in boards if bd is not victim]
-        trial = copy.copy(others); bins = [rebuild(bd) for bd in others]; moved = []
-        ok = True
-        for it in sorted(victim['items'], key=lambda i: -i['w'] * i['h']):
-            placed = False
-            for bd, b in zip(others, bins):
+        sh = [bd for bd in boards if bd['kind'] == 'shared']
+        if len(sh) < 2: return
+        victim = min(sh, key=fill); others = [bd for bd in sh if bd is not victim]   # own team boards stay pure
+        done = None
+        for order in (lambda i: -i['p']['w'] * i['p']['h'], lambda i: -max(i['p']['w'], i['p']['h']), lambda i: -min(i['p']['w'], i['p']['h'])):
+            bins = [rebuild(bd) for bd in others]; moved = []; ok = True
+            for it in sorted(victim['items'], key=order):
                 best = None
-                for rot, w, h in orients(it):
-                    f = b.find(w + GAP, h + tag(it['p']) + GAP)
-                    if f and (best is None or f[0] < best[0][0]): best = (f, rot, w, h)
-                if best:
-                    (sc, x, y), rot, w, h = best; b.place(x, y, w + GAP, h + tag(it['p']) + GAP)
-                    moved.append((bd, dict(it, x=MX + x, y=MTOP + y, rot=rot, w=w, h=h))); placed = True; break
-            if not placed: ok = False; break
-        if not ok: return
-        for bd, it in moved: bd['items'].append(it)
+                for bi, b in enumerate(bins):
+                    for rot, w, h in orients(it):
+                        f = b.find(w + GAP, h + tag(it['p']) + GAP)
+                        if f and (best is None or f[0] < best[0][0]): best = (f, rot, w, h, bi)
+                if not best: ok = False; break
+                (sc, x, y), rot, w, h, bi = best; bins[bi].place(x, y, w + GAP, h + tag(it['p']) + GAP)
+                moved.append((others[bi], dict(it, x=MX + x, y=MTOP + y, rot=rot, w=w, h=h)))
+            if ok: done = moved; break
+        if not done: return
+        for bd, it in done: bd['items'].append(it)
         for bd in others:
-            bd['teams'] = sorted(set(bd['teams']) | {i['team'] for i in bd['items']}, key=lambda c: [t[0] for t in bp.TEAMS].index(c)) if bd['kind'] == 'shared' else bd['teams']
+            if bd['kind'] == 'shared': bd['teams'] = sorted(set(bd['teams']) | {i['team'] for i in bd['items']}, key=lambda c: [t[0] for t in bp.TEAMS].index(c))
         boards.remove(victim)
 
 TEAMD = {c: dict(code=c, name=n, blocks=b, colour=col) for c, n, b, col in bp.TEAMS}
@@ -326,11 +348,12 @@ def main():
         print(f"{title}: {len(bd['items'])} parts, {bd['used']}% of the board used")
     for code, name, blocks, colour in bp.TEAMS:
         parts = [p for p in bp.P if p['team'] == code]
-        mine = [bd for bd in boards if code in bd['teams']]
+        mine = [bd for bd in boards if any(i['team'] == code for i in bd['items'])]
         blist = []
         for bd in mine:
-            note = '' if bd['kind'] == 'own' else ('Shared with ' + ', '.join(TEAMD[c]['name'] for c in bd['teams'] if c != code) + f': cut this board together; take the parts whose label says {name} (coloured square in your team colour).')
-            blist.append(dict(id=bd['id'], shared=bd['kind'] == 'shared', note=note, file=bd['file'], preview=bd['preview'], used=bd['used'],
+            mineown = bd['kind'] == 'own' and bd['teams'][0] == code
+            note = '' if mineown else f'Take only the parts marked {name}.'
+            blist.append(dict(id=bd['id'], shared=not mineown, note=note, file=bd['file'], preview=bd['preview'], used=bd['used'],
                               parts=sorted({i['p']['label'] for i in bd['items'] if i['team'] == code})))
         pieces = []
         for key in [k for k in bp.ORDER if bp.PIECE_TEAM[k[0]] == code]:
@@ -371,7 +394,7 @@ def how_box():
 def team_sheet(t):
     own = [b for b in t['boards'] if not b['shared']]; sh = [b for b in t['boards'] if b['shared']]
     out = [f'<div class="bar" style="background:{t["colour"]}"><h1>{esc(t["name"])} · foam boards</h1><div>{esc(t["people"])}</div></div>',
-           f'<p class="big"><b>Your boards:</b> {", ".join(b["id"] for b in own)}' + (f' + shared {", ".join(b["id"] for b in sh)} (take only parts marked {esc(t["name"])})' if sh else '') + '</p>', how_box()]
+           f'<p class="big"><b>Your boards:</b> {", ".join(b["id"] for b in own)}' + (f' · shared {", ".join(b["id"] for b in sh)}: cut together with the other teams, take the parts marked {esc(t["name"])}' if sh else '') + '</p>', how_box()]
     for pc in t['pieces']:
         labs = [x['label'] for x in pc['parts']]; bds = sorted({b for x in pc['parts'] for b in x['boards']})
         img = os.path.join(PIC, pc['key'] + '.jpg')

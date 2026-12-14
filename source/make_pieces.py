@@ -116,16 +116,8 @@ def page(p):
         rows = f'<tr><td>Across (W)</td><td>{ftin(w)} &nbsp;<span class="small">({w:g} ft)</span></td></tr><tr><td>Front to back (D)</td><td>{ftin(dd)} &nbsp;<span class="small">({dd:g} ft)</span></td></tr>' + (f'<tr><td>Height (H)</td><td>{ftin(h)} &nbsp;<span class="small">({h:g} ft)</span></td></tr>' if h else '')
     else:
         rows = '<tr><td>Size</td><td>See the place and size line below; no single box.</td></tr>'
-    checks = []
     if key in pt.AVAIL: box = None
-    if box and box[0] >= 0.5 and box[1] >= 0.5 and not (box[0] > 8 or box[1] > 8): checks.append('Measure across, front to back and height with a tape: each within ¼ in (6 mm) of the table.')
-    elif box: checks.append('Measure each size in the table with a tape: within ¼ in (6 mm), or ½ in (12 mm) for rock and plaster.')
-    soft = any(w in p['name'].lower() for w in ('rock', 'hill', 'outcrop', 'ground', 'tree', 'pond', 'mary', 'ox and', 'shepherd', 'sheep', 'angel', 'donkey', 'census', 'cave', 'sheepfold', 'tent', 'boulder'))
-    if box and not soft and box[0] >= 1.5 and box[1] >= 1.5 and box[2] and box[2] <= 4: checks.append('Square: the two diagonals of the base are equal within ¼ in.')
-    if box and box[2] and box[2] >= 1.5: checks.append('Upright: a spirit level on each side shows it is vertical, no lean.')
-    checks += ['Place: its position matches x and y in the Place and size box (x from the left edge, y from the back wall).',
-               'Look: it matches the "Final piece" description above; show it to your crew lead.']
-    if p['lit']: checks.append('Light: a hole and a 1 ft cable tail are left where the Lights crew says; the light works on its switch.')
+    checks = pt.checks(key, bool(box), p['lit'])
     steps = ''.join(f'<li>{html.escape(pt.simple(s))}</li>' for s in pt.S[key])
     have = key in pt.AVAIL
     mat_txt = 'None: you already have it.' if have else html.escape(pt.simple(o[2]))
