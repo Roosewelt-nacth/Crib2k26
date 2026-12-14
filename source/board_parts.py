@@ -241,3 +241,51 @@ def label_parts():
         n[p['piece']] = n.get(p['piece'], 0) + 1
         p['label'] = f"{p['piece']}-{n[p['piece']]:02d}"
 label_parts()
+
+# ---------------- SHORT VERSION (14 Dec, user: few words, clear steps) ----------------
+import re as _re
+_SHORT = [('stiffener ring, long side', 'ring, long'), ('stiffener ring, short side', 'ring, short'), ('stair sides: printed outer side + plain inner side', 'stair sides'),
+          ('outside stair sides: printed outer + plain inner', 'stair sides'), ('cave front face with the arch', 'cave front'), ('face back layer: left and right leg', 'arch back leg'),
+          ('face back layer: top piece over the arch', 'arch back top'), ('front wall with 3 windows', 'front wall'), ('side wall with the door', 'side wall, door'),
+          ('side wall toward the visitors', 'side wall, front'), ('side wall toward the back', 'side wall, back'), ('front wall', 'front wall'),
+          ('step-wall face', 'step-wall panel'), ('left end face of the upper level', 'end panel'), ('tower front with door and slit window', 'tower front'),
+          ('brackets: 2 triangles in a square, cut on the diagonal', 'bracket pair'), ('walls in one strip', 'walls'), ('tray floor', 'floor'), ('tray rim', 'rim'),
+          ('post face, wide', 'post face, wide'), ('cave inside', 'inside'), ('cave floor', 'cave floor'), ('pond water', 'pond water'), ('well wall', 'well wall'),
+          ('water inside the well', 'well water'), ('well post', 'post strip'), ('back post', 'post strip'), ('street', 'street'), ('shelf, lower layers', 'shelf, under'),
+          ('shelf, top layer', 'shelf, top'), ('cross brace inside the stair', 'stair brace'), ('roof rib', 'roof rib'), ('outside stair step', 'step'), ('outside stair riser', 'riser')]
+for _p in P:
+    n = _re.sub(r'\s*\([^)]*\)', '', _p['part']).strip()
+    for a, b in _SHORT:
+        if n.startswith(a): n = b + n[len(a):]; break
+    _p['part'] = n.split(':')[0] if n.startswith('house ') else n
+
+STEPS = {
+ 'G1': ['Make 4 corner Ls: glue 2 corner strips into an L.', 'Glue front + 2 side walls. L in each corner. Back stays open.', 'Glue 2 back braces (top, bottom) and the rings inside.', 'Glue roof on top, then 4 roof edges. Fix on plywood base.'],
+ 'G6': ['Lay flat between the houses. Wide end at the front.', 'Fix with double-sided tape.'],
+ 'G7': ['Warm the well wall with a hair dryer. Roll round a bucket. Glue the overlap.', 'Glue the water disc inside, 1 in below the top.', 'Glue 2 post strips into an L. Make 2 posts. Glue opposite.', 'Glue the 2 beam strips together, across the post tops.'],
+ 'G10': ['Glue counter: front, 2 sides, top.', 'Glue 2 post strips into an L. Make 2. Glue at the back.', 'Glue the awning on the posts, sloping to the front.'],
+ 'C1': ['Glue the floor on the plywood base. Books on top, 1 hour.', 'Glue the 4 rim strips standing round the edge.'],
+ 'C2': ['Core: a wooden batten 1½ × 1½ in, 3 ft 3½ in long.', 'Glue 4 faces round each batten.'],
+ 'C3': ['Make 4 corner Ls (2 strips each).', 'Glue 4 walls into a box on the floor tray. L in each corner.', 'Glue the rings inside, 1 in below the top.'],
+ 'C4': ['Glue 5 ribs under the roof, 8 in apart.', 'Glue 4 low edges round the top.', 'Rest the roof on the walls. No glue (lifts off).'],
+ 'C5': ['Nothing to do. Stone and white are printed.'],
+ 'C6': ['Cut the big piece in 2 along the step line.', 'Printed side faces out. White side against the hill.', 'Stand them 12 in apart. Glue 4 braces between.', 'Glue risers and steps, bottom to top.'],
+ 'N3': ['Glue front, back, 2 ends into a box.', 'Fill with crumpled paper. Glue the top on.'],
+ 'N4': ['Lay the water flat (x 0.35–1.95 ft, y 10.3–13.3 ft). Tape it.', 'Lay the clear sheet on top.', 'Glue the 4 rim strips round it. Hide with stones and reeds.'],
+ 'E1': ['Stick 3 panels across the front of the upper level (9 ft).', 'Stick 2 panels on its open left end.', 'Use double-sided foam tape. Rub sand in the joints.'],
+ 'E2': ['Each wall: outer strip, inner strip 1 in inside, top strip on both.', 'Make a U: back, 2 sides, 2 front pieces. Leave a 4 in gate.', 'Close the gate ends. Set on the upper level.'],
+ 'E3': ['Make 4 corner Ls (2 strips each).', 'Glue front + 2 sides. L in each corner. Back stays open.', 'Glue 2 back braces and the ring inside.', 'Glue platform on top, then 4 parapets.'],
+ 'E6': ['Glue front, back, 2 ends into a box.', 'Fill with paper. Glue the top on.'],
+ 'E8': ['Glue 2 sides + 2 ends on the bottom. Add straw.'],
+ 'B3': ['Glue arch legs and top behind the cave front.', 'Lay the floor. Glue back wall + 2 side walls on it.', 'Fix the front to the hill frame, arch over the mouth.', 'Paint the hill frame underside dark brown.'],
+ 'B4': ['Glue 2 sides + 2 ends round the bottom. Fill with straw.'],
+ 'K2': ['Cut halfway along each blue line.', 'Fold into a box, print outside. Glue the flap.', 'Glue the roof on. Make all 20.', 'Group on the ridge, big ones in front.'],
+ 'K3': ['Glue 3 shelf layers. Books on top, 1 hour.', 'Glue the lip on the front edge.', 'Cut each bracket pair on the diagonal. Glue 2 together. Make 3.', 'Screw to the right wall with 2 L-brackets.'],
+}
+for _k in ('G2', 'G3', 'G4', 'G5'): STEPS[_k] = list(STEPS['G1'])
+STEPS['G2'] = STEPS['G1'] + ['Stair: cut the stair piece in 2 on the step line. Glue 6 steps + 6 risers between. Put against the side wall.']
+CHECK = {k: [] for k in STEPS}
+CHECK.update({'G1': ['3 ft 6 in tall, square'], 'G2': ['3 ft tall, square'], 'G3': ['2 ft 6 in tall, square'], 'G4': ['2 ft tall, square'], 'G5': ['1 ft 6 in tall, square'],
+  'G6': ['Lies flat'], 'G7': ['Round, posts upright'], 'G10': ['Stands steady'], 'C1': ['Flat, rim all round'], 'C2': ['Both upright'], 'C3': ['4 × 2 ft box, windows open'],
+  'C4': ['Roof flat'], 'C5': [], 'C6': ['Every step level'], 'N3': ['No gaps'], 'N4': ['No real water'], 'E1': ['Whole step covered'], 'E2': ['Gate 4 in'],
+  'E3': ['1 ft 6 in tall, upright'], 'E6': ['No gaps'], 'E8': ['Stands level'], 'B3': ['Arch 3 ft wide, 2 ft 6 in high'], 'B4': ['Stands level'], 'K2': ['20 houses'], 'K3': ['Level, firm']})

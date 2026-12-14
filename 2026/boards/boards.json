@@ -131,22 +131,18 @@
      "key": "G1",
      "name": "House 1",
      "steps": [
-      "Find the parts marked G1 on your boards. Before cutting, write each label on the BACK in pencil.",
-      "Cut every window marked with a dashed line first (light lamps shine through them). Then cut the outline: 3 light passes with a sharp blade along a steel ruler.",
-      "Glue the corner strips into L shapes (2 strips each). Glue the two side walls to the front wall, with an L in each corner. The back stays open (it stands against the wall): glue the 2 back braces across the back, one at the top and one at the bottom.",
-      "Glue the stiffener ring inside, 1 in below the top edge and one more at half height.",
-      "Glue the roof on top (it overhangs ½ in all round), then the four roof edges standing up on the roof.",
-      "Stand the house on its plywood base and fix it with 4 small screws through the corner strips, or glue."
+      "Make 4 corner Ls: glue 2 corner strips into an L.",
+      "Glue front + 2 side walls. L in each corner. Back stays open.",
+      "Glue 2 back braces (top, bottom) and the rings inside.",
+      "Glue roof on top, then 4 roof edges. Fix on plywood base."
      ],
      "check": [
-      "Height 3.5 ft, walls straight and square",
-      "All windows open (light passes through)",
-      "Roof flat, edges glued, no gaps at the corners"
+      "3 ft 6 in tall, square"
      ],
      "parts": [
       {
        "label": "G1-01",
-       "part": "front wall (faces the street)",
+       "part": "front wall",
        "w": "19¾",
        "h": "42",
        "qty": 1,
@@ -158,7 +154,7 @@
       },
       {
        "label": "G1-02",
-       "part": "side wall toward the visitors",
+       "part": "side wall, front",
        "w": "23¾",
        "h": "42",
        "qty": 1,
@@ -170,7 +166,7 @@
       },
       {
        "label": "G1-03",
-       "part": "side wall toward the back",
+       "part": "side wall, back",
        "w": "23¾",
        "h": "42",
        "qty": 1,
@@ -182,7 +178,7 @@
       },
       {
        "label": "G1-04",
-       "part": "back brace (top and bottom; the back stays open against the wall)",
+       "part": "back brace",
        "w": "19¾",
        "h": "2",
        "qty": 2,
@@ -230,7 +226,7 @@
       },
       {
        "label": "G1-08",
-       "part": "stiffener ring, long side (under the roof and at half height)",
+       "part": "ring, long",
        "w": "19½",
        "h": "1",
        "qty": 4,
@@ -242,7 +238,7 @@
       },
       {
        "label": "G1-09",
-       "part": "stiffener ring, short side",
+       "part": "ring, short",
        "w": "23½",
        "h": "1",
        "qty": 4,
@@ -254,7 +250,7 @@
       },
       {
        "label": "G1-10",
-       "part": "corner strip (glue 2 into an L in each inside corner)",
+       "part": "corner strip",
        "w": "¾",
        "h": "40¾",
        "qty": 8,
@@ -270,23 +266,19 @@
      "key": "G2",
      "name": "House 2 (outside stair)",
      "steps": [
-      "Find the parts marked G2 on your boards. Before cutting, write each label on the BACK in pencil.",
-      "Cut every window marked with a dashed line first (light lamps shine through them). Then cut the outline: 3 light passes with a sharp blade along a steel ruler.",
-      "Glue the corner strips into L shapes (2 strips each). Glue the two side walls to the front wall, with an L in each corner. The back stays open (it stands against the wall): glue the 2 back braces across the back, one at the top and one at the bottom.",
-      "Glue the stiffener ring inside, 1 in below the top edge and one more at half height.",
-      "Glue the roof on top (it overhangs ½ in all round), then the four roof edges standing up on the roof.",
-      "Build the outside stair: cut the stair rectangle in two along the stepped line (printed side faces out, plain side against the house), glue the 6 steps and 6 risers between them, then glue the stair against the side wall up to the upper door.",
-      "Stand the house on its plywood base and fix it with 4 small screws through the corner strips, or glue."
+      "Make 4 corner Ls: glue 2 corner strips into an L.",
+      "Glue front + 2 side walls. L in each corner. Back stays open.",
+      "Glue 2 back braces (top, bottom) and the rings inside.",
+      "Glue roof on top, then 4 roof edges. Fix on plywood base.",
+      "Stair: cut the stair piece in 2 on the step line. Glue 6 steps + 6 risers between. Put against the side wall."
      ],
      "check": [
-      "Height 3.0 ft, walls straight and square",
-      "All windows open (light passes through)",
-      "Roof flat, edges glued, no gaps at the corners"
+      "3 ft tall, square"
      ],
      "parts": [
       {
        "label": "G2-01",
-       "part": "front wall (faces the street)",
+       "part": "front wall",
        "w": "18",
        "h": "36",
        "qty": 1,
@@ -298,7 +290,7 @@
       },
       {
        "label": "G2-02",
-       "part": "side wall toward the visitors",
+       "part": "side wall, front",
        "w": "17¾",
        "h": "36",
        "qty": 1,
@@ -310,7 +302,7 @@
       },
       {
        "label": "G2-03",
-       "part": "side wall toward the back",
+       "part": "side wall, back",
        "w": "17¾",
        "h": "36",
        "qty": 1,
@@ -322,7 +314,7 @@
       },
       {
        "label": "G2-04",
-       "part": "back brace (top and bottom; the back stays open against the wall)",
+       "part": "back brace",
        "w": "18",
        "h": "2",
        "qty": 2,
@@ -370,7 +362,7 @@
       },
       {
        "label": "G2-08",
-       "part": "stiffener ring, long side (under the roof and at half height)",
+       "part": "ring, long",
        "w": "17¾",
        "h": "1",
        "qty": 4,
@@ -382,7 +374,7 @@
       },
       {
        "label": "G2-09",
-       "part": "stiffener ring, short side",
+       "part": "ring, short",
        "w": "17½",
        "h": "1",
        "qty": 4,
@@ -394,7 +386,7 @@
       },
       {
        "label": "G2-10",
-       "part": "corner strip (glue 2 into an L in each inside corner)",
+       "part": "corner strip",
        "w": "¾",
        "h": "34¾",
        "qty": 8,
@@ -406,7 +398,7 @@
       },
       {
        "label": "G2-11",
-       "part": "outside stair sides: printed outer + plain inner (cut apart along the steps)",
+       "part": "stair sides",
        "w": "21",
        "h": "18",
        "qty": 1,
@@ -418,7 +410,7 @@
       },
       {
        "label": "G2-12",
-       "part": "outside stair step",
+       "part": "step",
        "w": "5",
        "h": "3¼",
        "qty": 6,
@@ -432,7 +424,7 @@
       },
       {
        "label": "G2-13",
-       "part": "outside stair riser",
+       "part": "riser",
        "w": "5",
        "h": "3",
        "qty": 6,
@@ -448,22 +440,18 @@
      "key": "G3",
      "name": "House 3",
      "steps": [
-      "Find the parts marked G3 on your boards. Before cutting, write each label on the BACK in pencil.",
-      "Cut every window marked with a dashed line first (light lamps shine through them). Then cut the outline: 3 light passes with a sharp blade along a steel ruler.",
-      "Glue the corner strips into L shapes (2 strips each). Glue the two side walls to the front wall, with an L in each corner. The back stays open (it stands against the wall): glue the 2 back braces across the back, one at the top and one at the bottom.",
-      "Glue the stiffener ring inside, 1 in below the top edge and one more at half height.",
-      "Glue the roof on top (it overhangs ½ in all round), then the four roof edges standing up on the roof.",
-      "Stand the house on its plywood base and fix it with 4 small screws through the corner strips, or glue."
+      "Make 4 corner Ls: glue 2 corner strips into an L.",
+      "Glue front + 2 side walls. L in each corner. Back stays open.",
+      "Glue 2 back braces (top, bottom) and the rings inside.",
+      "Glue roof on top, then 4 roof edges. Fix on plywood base."
      ],
      "check": [
-      "Height 2.5 ft, walls straight and square",
-      "All windows open (light passes through)",
-      "Roof flat, edges glued, no gaps at the corners"
+      "2 ft 6 in tall, square"
      ],
      "parts": [
       {
        "label": "G3-01",
-       "part": "front wall (faces the street)",
+       "part": "front wall",
        "w": "16¾",
        "h": "30",
        "qty": 1,
@@ -475,7 +463,7 @@
       },
       {
        "label": "G3-02",
-       "part": "side wall toward the visitors",
+       "part": "side wall, front",
        "w": "15¼",
        "h": "30",
        "qty": 1,
@@ -487,7 +475,7 @@
       },
       {
        "label": "G3-03",
-       "part": "side wall toward the back",
+       "part": "side wall, back",
        "w": "15¼",
        "h": "30",
        "qty": 1,
@@ -499,7 +487,7 @@
       },
       {
        "label": "G3-04",
-       "part": "back brace (top and bottom; the back stays open against the wall)",
+       "part": "back brace",
        "w": "16¾",
        "h": "2",
        "qty": 2,
@@ -547,7 +535,7 @@
       },
       {
        "label": "G3-08",
-       "part": "stiffener ring, long side (under the roof and at half height)",
+       "part": "ring, long",
        "w": "16½",
        "h": "1",
        "qty": 4,
@@ -559,7 +547,7 @@
       },
       {
        "label": "G3-09",
-       "part": "stiffener ring, short side",
+       "part": "ring, short",
        "w": "15",
        "h": "1",
        "qty": 4,
@@ -571,7 +559,7 @@
       },
       {
        "label": "G3-10",
-       "part": "corner strip (glue 2 into an L in each inside corner)",
+       "part": "corner strip",
        "w": "¾",
        "h": "28¾",
        "qty": 8,
@@ -587,22 +575,18 @@
      "key": "G4",
      "name": "House 4",
      "steps": [
-      "Find the parts marked G4 on your boards. Before cutting, write each label on the BACK in pencil.",
-      "Cut every window marked with a dashed line first (light lamps shine through them). Then cut the outline: 3 light passes with a sharp blade along a steel ruler.",
-      "Glue the corner strips into L shapes (2 strips each). Glue the two side walls to the front wall, with an L in each corner. The back stays open (it stands against the wall): glue the 2 back braces across the back, one at the top and one at the bottom.",
-      "Glue the stiffener ring inside, 1 in below the top edge.",
-      "Glue the roof on top (it overhangs ½ in all round), then the four roof edges standing up on the roof.",
-      "Stand the house on its plywood base and fix it with 4 small screws through the corner strips, or glue."
+      "Make 4 corner Ls: glue 2 corner strips into an L.",
+      "Glue front + 2 side walls. L in each corner. Back stays open.",
+      "Glue 2 back braces (top, bottom) and the rings inside.",
+      "Glue roof on top, then 4 roof edges. Fix on plywood base."
      ],
      "check": [
-      "Height 2.0 ft, walls straight and square",
-      "All windows open (light passes through)",
-      "Roof flat, edges glued, no gaps at the corners"
+      "2 ft tall, square"
      ],
      "parts": [
       {
        "label": "G4-01",
-       "part": "front wall (faces the street)",
+       "part": "front wall",
        "w": "14½",
        "h": "24",
        "qty": 1,
@@ -614,7 +598,7 @@
       },
       {
        "label": "G4-02",
-       "part": "side wall toward the visitors",
+       "part": "side wall, front",
        "w": "11¾",
        "h": "24",
        "qty": 1,
@@ -626,7 +610,7 @@
       },
       {
        "label": "G4-03",
-       "part": "side wall toward the back",
+       "part": "side wall, back",
        "w": "11¾",
        "h": "24",
        "qty": 1,
@@ -638,7 +622,7 @@
       },
       {
        "label": "G4-04",
-       "part": "back brace (top and bottom; the back stays open against the wall)",
+       "part": "back brace",
        "w": "14½",
        "h": "2",
        "qty": 2,
@@ -686,7 +670,7 @@
       },
       {
        "label": "G4-08",
-       "part": "stiffener ring, long side (under the roof)",
+       "part": "ring, long",
        "w": "14¼",
        "h": "1",
        "qty": 2,
@@ -698,7 +682,7 @@
       },
       {
        "label": "G4-09",
-       "part": "stiffener ring, short side",
+       "part": "ring, short",
        "w": "11½",
        "h": "1",
        "qty": 2,
@@ -710,7 +694,7 @@
       },
       {
        "label": "G4-10",
-       "part": "corner strip (glue 2 into an L in each inside corner)",
+       "part": "corner strip",
        "w": "¾",
        "h": "22¾",
        "qty": 8,
@@ -726,22 +710,18 @@
      "key": "G5",
      "name": "House 5",
      "steps": [
-      "Find the parts marked G5 on your boards. Before cutting, write each label on the BACK in pencil.",
-      "Cut every window marked with a dashed line first (light lamps shine through them). Then cut the outline: 3 light passes with a sharp blade along a steel ruler.",
-      "Glue the corner strips into L shapes (2 strips each). Glue the two side walls to the front wall, with an L in each corner. The back stays open (it stands against the wall): glue the 2 back braces across the back, one at the top and one at the bottom.",
-      "Glue the stiffener ring inside, 1 in below the top edge.",
-      "Glue the roof on top (it overhangs ½ in all round), then the four roof edges standing up on the roof.",
-      "Stand the house on its plywood base and fix it with 4 small screws through the corner strips, or glue."
+      "Make 4 corner Ls: glue 2 corner strips into an L.",
+      "Glue front + 2 side walls. L in each corner. Back stays open.",
+      "Glue 2 back braces (top, bottom) and the rings inside.",
+      "Glue roof on top, then 4 roof edges. Fix on plywood base."
      ],
      "check": [
-      "Height 1.5 ft, walls straight and square",
-      "All windows open (light passes through)",
-      "Roof flat, edges glued, no gaps at the corners"
+      "1 ft 6 in tall, square"
      ],
      "parts": [
       {
        "label": "G5-01",
-       "part": "front wall (faces the street)",
+       "part": "front wall",
        "w": "12",
        "h": "18",
        "qty": 1,
@@ -753,7 +733,7 @@
       },
       {
        "label": "G5-02",
-       "part": "side wall toward the visitors",
+       "part": "side wall, front",
        "w": "8¼",
        "h": "18",
        "qty": 1,
@@ -765,7 +745,7 @@
       },
       {
        "label": "G5-03",
-       "part": "side wall toward the back",
+       "part": "side wall, back",
        "w": "8¼",
        "h": "18",
        "qty": 1,
@@ -777,7 +757,7 @@
       },
       {
        "label": "G5-04",
-       "part": "back brace (top and bottom; the back stays open against the wall)",
+       "part": "back brace",
        "w": "12",
        "h": "2",
        "qty": 2,
@@ -825,7 +805,7 @@
       },
       {
        "label": "G5-08",
-       "part": "stiffener ring, long side (under the roof)",
+       "part": "ring, long",
        "w": "11¾",
        "h": "1",
        "qty": 2,
@@ -837,7 +817,7 @@
       },
       {
        "label": "G5-09",
-       "part": "stiffener ring, short side",
+       "part": "ring, short",
        "w": "8",
        "h": "1",
        "qty": 2,
@@ -849,7 +829,7 @@
       },
       {
        "label": "G5-10",
-       "part": "corner strip (glue 2 into an L in each inside corner)",
+       "part": "corner strip",
        "w": "¾",
        "h": "16¾",
        "qty": 8,
@@ -865,18 +845,16 @@
      "key": "G6",
      "name": "Cobbled street",
      "steps": [
-      "Cut the street along its outline (it is narrow at one end).",
-      "Lay it flat on the deck between the houses: WIDE end at the front (y 16), narrow end at the back.",
-      "Fix it with double-sided tape. The cobbles already get smaller toward the back, so the street looks long."
+      "Lay flat between the houses. Wide end at the front.",
+      "Fix with double-sided tape."
      ],
      "check": [
-      "Wide end 15 in at the front, narrow end 6½ in at the back",
-      "Lies flat, no lifted corners"
+      "Lies flat"
      ],
      "parts": [
       {
        "label": "G6-01",
-       "part": "street (one piece, wide end at the front)",
+       "part": "street",
        "w": "15",
        "h": "81½",
        "qty": 1,
@@ -892,19 +870,18 @@
      "key": "G7",
      "name": "Well",
      "steps": [
-      "Warm the well wall with a hair dryer and roll it slowly round a bucket about 10½ in wide. Glue the 1 in overlap.",
-      "Glue the round water piece inside, 1 in below the top.",
-      "Glue 2 post strips into an L to make each post; glue the posts outside the ring, opposite each other.",
-      "Glue the 2 beam strips together and glue them across the post tops."
+      "Warm the well wall with a hair dryer. Roll round a bucket. Glue the overlap.",
+      "Glue the water disc inside, 1 in below the top.",
+      "Glue 2 post strips into an L. Make 2 posts. Glue opposite.",
+      "Glue the 2 beam strips together, across the post tops."
      ],
      "check": [
-      "Ring round, about 10¾ in across",
-      "Posts upright, beam level"
+      "Round, posts upright"
      ],
      "parts": [
       {
        "label": "G7-01",
-       "part": "well wall (roll into a ring)",
+       "part": "well wall",
        "w": "34¾",
        "h": "7¼",
        "qty": 1,
@@ -916,7 +893,7 @@
       },
       {
        "label": "G7-02",
-       "part": "water inside the well",
+       "part": "well water",
        "w": "10½",
        "h": "10½",
        "qty": 1,
@@ -928,7 +905,7 @@
       },
       {
        "label": "G7-03",
-       "part": "well post (glue 2 into an L, make 2 posts)",
+       "part": "post strip",
        "w": "¾",
        "h": "13",
        "qty": 4,
@@ -956,13 +933,12 @@
      "key": "G10",
      "name": "Market stall",
      "steps": [
-      "Glue the counter: front, 2 sides, then the top.",
-      "Make 2 posts (2 strips glued into an L). Glue them to the back corners of the counter.",
-      "Glue the awning on the post tops, sloping down to the front."
+      "Glue counter: front, 2 sides, top.",
+      "Glue 2 post strips into an L. Make 2. Glue at the back.",
+      "Glue the awning on the posts, sloping to the front."
      ],
      "check": [
-      "Stands without wobbling",
-      "About 1 ft 6 in tall with the awning"
+      "Stands steady"
      ],
      "parts": [
       {
@@ -1004,7 +980,7 @@
       },
       {
        "label": "G10-04",
-       "part": "back post (glue 2 into an L, make 2 posts)",
+       "part": "post strip",
        "w": "¾",
        "h": "13",
        "qty": 4,
@@ -1113,17 +1089,16 @@
      "key": "C1",
      "name": "Floor tray",
      "steps": [
-      "Glue the tray floor onto the plywood base (Fevicol SR, press flat with books for 1 hour).",
-      "Glue the 4 rim strips standing up round the edge."
+      "Glue the floor on the plywood base. Books on top, 1 hour.",
+      "Glue the 4 rim strips standing round the edge."
      ],
      "check": [
-      "Floor flat, no bubbles",
-      "Rim 1¼ in high all round"
+      "Flat, rim all round"
      ],
      "parts": [
       {
        "label": "C1-01",
-       "part": "tray floor (glue on the plywood base)",
+       "part": "floor",
        "w": "47¾",
        "h": "23¾",
        "qty": 1,
@@ -1135,7 +1110,7 @@
       },
       {
        "label": "C1-02",
-       "part": "tray rim, long",
+       "part": "rim, long",
        "w": "48",
        "h": "1¼",
        "qty": 2,
@@ -1147,7 +1122,7 @@
       },
       {
        "label": "C1-03",
-       "part": "tray rim, short",
+       "part": "rim, short",
        "w": "23¾",
        "h": "1¼",
        "qty": 2,
@@ -1163,17 +1138,16 @@
      "key": "C2",
      "name": "Two posts",
      "steps": [
-      "Each post has a wooden core: a 1½ × 1½ in batten 3 ft 3½ in long (reuse scrap wood). The core carries the weight.",
-      "Glue 2 narrow and 2 wide faces round each batten."
+      "Core: a wooden batten 1½ × 1½ in, 3 ft 3½ in long.",
+      "Glue 4 faces round each batten."
      ],
      "check": [
-      "Both posts 3 ft 3½ in, upright",
-      "Faces glued flat, no gaps"
+      "Both upright"
      ],
      "parts": [
       {
        "label": "C2-01",
-       "part": "post face, wide (2 per post)",
+       "part": "post face, wide",
        "w": "1¾",
        "h": "39½",
        "qty": 4,
@@ -1185,7 +1159,7 @@
       },
       {
        "label": "C2-02",
-       "part": "post face, narrow (2 per post)",
+       "part": "post face, narrow",
        "w": "1½",
        "h": "39½",
        "qty": 4,
@@ -1201,20 +1175,17 @@
      "key": "C3",
      "name": "Back wall and side walls",
      "steps": [
-      "Cut the 3 windows first (dashed), then the outlines.",
-      "Glue corner strips into L shapes. Glue front, back and both side walls into a box on the floor tray (sides between front and back).",
-      "Glue the stiffener ring 1 in below the top edge.",
-      "Wall texture is already printed: no painting needed (piece C5 is done by the print)."
+      "Make 4 corner Ls (2 strips each).",
+      "Glue 4 walls into a box on the floor tray. L in each corner.",
+      "Glue the rings inside, 1 in below the top."
      ],
      "check": [
-      "Box 4 ft × 2 ft, 1 ft 6 in high, square",
-      "Windows open",
-      "Whole room under 12 kg"
+      "4 × 2 ft box, windows open"
      ],
      "parts": [
       {
        "label": "C3-01",
-       "part": "front wall with 3 windows (faces the visitors)",
+       "part": "front wall",
        "w": "48",
        "h": "18",
        "qty": 1,
@@ -1226,7 +1197,7 @@
       },
       {
        "label": "C3-02",
-       "part": "back wall (hidden)",
+       "part": "back wall",
        "w": "48",
        "h": "18",
        "qty": 1,
@@ -1238,7 +1209,7 @@
       },
       {
        "label": "C3-03",
-       "part": "side wall with the door (stair side)",
+       "part": "side wall, door",
        "w": "23¾",
        "h": "18",
        "qty": 1,
@@ -1262,7 +1233,7 @@
       },
       {
        "label": "C3-05",
-       "part": "stiffener ring, long side (under the roof)",
+       "part": "ring, long",
        "w": "47¾",
        "h": "1",
        "qty": 2,
@@ -1274,7 +1245,7 @@
       },
       {
        "label": "C3-06",
-       "part": "stiffener ring, short side",
+       "part": "ring, short",
        "w": "23½",
        "h": "1",
        "qty": 2,
@@ -1286,7 +1257,7 @@
       },
       {
        "label": "C3-07",
-       "part": "corner strip (glue 2 into an L in each inside corner)",
+       "part": "corner strip",
        "w": "¾",
        "h": "16¾",
        "qty": 8,
@@ -1302,13 +1273,12 @@
      "key": "C4",
      "name": "Roof with a low edge",
      "steps": [
-      "Glue the 5 ribs underneath, front to back, about 8 in apart (they keep the roof flat).",
-      "Glue the 4 low-edge strips standing up round the roof.",
-      "Glue the roof on the walls. Top of the roof is 4 ft 9½ in above the deck."
+      "Glue 5 ribs under the roof, 8 in apart.",
+      "Glue 4 low edges round the top.",
+      "Rest the roof on the walls. No glue (lifts off)."
      ],
      "check": [
-      "Roof does not sag",
-      "Low edge 3 in all round"
+      "Roof flat"
      ],
      "parts": [
       {
@@ -1325,7 +1295,7 @@
       },
       {
        "label": "C4-02",
-       "part": "roof rib (glue under the roof)",
+       "part": "roof rib",
        "w": "23½",
        "h": "1½",
        "qty": 5,
@@ -1365,19 +1335,18 @@
      "key": "C6",
      "name": "Outside stair",
      "steps": [
-      "Cut the big rectangle, then cut it in two along the stepped line: you get 2 stair sides. The printed one faces the visitors, the white one goes against the hill.",
-      "Stand the 2 sides 12 in apart and glue the 4 cross braces between them.",
-      "Glue the 11 risers (upright) and 11 steps (flat) from the bottom up.",
-      "Place the stair against the hill and house, top step at the guest room door."
+      "Cut the big piece in 2 along the step line.",
+      "Printed side faces out. White side against the hill.",
+      "Stand them 12 in apart. Glue 4 braces between.",
+      "Glue risers and steps, bottom to top."
      ],
      "check": [
-      "1 ft wide, 4 ft long, 3 ft 3½ in high",
       "Every step level"
      ],
      "parts": [
       {
        "label": "C6-01",
-       "part": "stair sides: printed outer side + plain inner side (cut apart along the steps)",
+       "part": "stair sides",
        "w": "52¼",
        "h": "39½",
        "qty": 1,
@@ -1389,7 +1358,7 @@
       },
       {
        "label": "C6-02",
-       "part": "cross brace inside the stair",
+       "part": "stair brace",
        "w": "11¾",
        "h": "3",
        "qty": 4,
@@ -1430,13 +1399,11 @@
      "key": "N3",
      "name": "Front stacked-stone wall",
      "steps": [
-      "Glue front, back and the 2 ends into a long box.",
-      "Stuff crumpled newspaper inside for strength.",
-      "Glue the top on. Place it at the front-left."
+      "Glue front, back, 2 ends into a box.",
+      "Fill with crumpled paper. Glue the top on."
      ],
      "check": [
-      "22¼ × 3½ in, 7¼ in high",
-      "No gaps at the corners"
+      "No gaps"
      ],
      "parts": [
       {
@@ -1493,19 +1460,17 @@
      "key": "N4",
      "name": "Pond",
      "steps": [
-      "Lay the printed water flat at x 0.35–1.95 ft, y 10.3–13.3 ft (long side front to back). Tape it down.",
+      "Lay the water flat (x 0.35–1.95 ft, y 10.3–13.3 ft). Tape it.",
       "Lay the clear sheet on top.",
-      "Glue the 4 rim strips standing up round the edge, holding the clear sheet.",
-      "Hide the rim with small stones and reeds (N5)."
+      "Glue the 4 rim strips round it. Hide with stones and reeds."
      ],
      "check": [
-      "1 ft 7¼ in × 3 ft, flat",
-      "No real water anywhere"
+      "No real water"
      ],
      "parts": [
       {
        "label": "N4-01",
-       "part": "pond water (lies on the deck, under the clear sheet)",
+       "part": "pond water",
        "w": "19¼",
        "h": "36",
        "qty": 1,
@@ -1617,19 +1582,17 @@
      "key": "E1",
      "name": "Stacked-stone step wall",
      "steps": [
-      "Cut the 5 panels.",
-      "Stick the 3 face panels side by side on the front of the upper level (the step), 9 ft in all. Use double-sided foam tape or Fevicol SR on the plywood.",
-      "Stick the 2 end panels side by side on the open left end of the upper level.",
-      "Rub dust or a little sand into the joints so they do not show."
+      "Stick 3 panels across the front of the upper level (9 ft).",
+      "Stick 2 panels on its open left end.",
+      "Use double-sided foam tape. Rub sand in the joints."
      ],
      "check": [
-      "Covers the whole 9 ft × 1 ft 6 in step",
-      "Joints lined up, no bubbles"
+      "Whole step covered"
      ],
      "parts": [
       {
        "label": "E1-01",
-       "part": "step-wall face (3 side by side = 9 ft)",
+       "part": "step-wall panel",
        "w": "36",
        "h": "18",
        "qty": 3,
@@ -1641,7 +1604,7 @@
       },
       {
        "label": "E1-02",
-       "part": "left end face of the upper level (2 side by side = 4 ft 6 in)",
+       "part": "end panel",
        "w": "27",
        "h": "18",
        "qty": 2,
@@ -1657,13 +1620,12 @@
      "key": "E2",
      "name": "Sheepfold",
      "steps": [
-      "Each wall is a thin box: outer strip, inner strip 1 in inside it, top strip on both.",
-      "Glue the back, the 2 sides and the 2 front pieces into a U, leaving a 4 in gate in the front.",
-      "Close the 2 gate ends. Set it on the upper level."
+      "Each wall: outer strip, inner strip 1 in inside, top strip on both.",
+      "Make a U: back, 2 sides, 2 front pieces. Leave a 4 in gate.",
+      "Close the gate ends. Set on the upper level."
      ],
      "check": [
-      "2 ft × 1 ft 3½ in, walls 3 in high",
-      "Gate gap 4 in"
+      "Gate 4 in"
      ],
      "parts": [
       {
@@ -1740,7 +1702,7 @@
       },
       {
        "label": "E2-07",
-       "part": "outer front piece (gate gap 4 in between)",
+       "part": "outer front piece",
        "w": "10",
        "h": "3",
        "qty": 2,
@@ -1752,7 +1714,7 @@
       },
       {
        "label": "E2-08",
-       "part": "inner front piece (gate gap 4 in between)",
+       "part": "inner front piece",
        "w": "8",
        "h": "3",
        "qty": 2,
@@ -1764,7 +1726,7 @@
       },
       {
        "label": "E2-09",
-       "part": "top of the front piece (gate gap 4 in between)",
+       "part": "top of the front piece",
        "w": "10",
        "h": "1",
        "qty": 2,
@@ -1792,18 +1754,18 @@
      "key": "E3",
      "name": "Watchtower",
      "steps": [
-      "Cut the slit windows (dashed) first.",
-      "Glue the front and 2 side walls with L corner strips inside; the back is open against the wall: glue the 2 back braces across it.",
-      "Glue the ring inside, 1 in below the top, then the platform on top and the 4 parapet strips round it."
+      "Make 4 corner Ls (2 strips each).",
+      "Glue front + 2 sides. L in each corner. Back stays open.",
+      "Glue 2 back braces and the ring inside.",
+      "Glue platform on top, then 4 parapets."
      ],
      "check": [
-      "1 × 1 ft, 1 ft 6 in high, upright",
-      "Slits open"
+      "1 ft 6 in tall, upright"
      ],
      "parts": [
       {
        "label": "E3-01",
-       "part": "tower front with door and slit window",
+       "part": "tower front",
        "w": "12",
        "h": "18",
        "qty": 1,
@@ -1828,7 +1790,7 @@
       },
       {
        "label": "E3-03",
-       "part": "tower back brace (top and bottom; back is open against the wall)",
+       "part": "tower back brace",
        "w": "12",
        "h": "2",
        "qty": 2,
@@ -1876,7 +1838,7 @@
       },
       {
        "label": "E3-07",
-       "part": "stiffener ring, long side (under the roof)",
+       "part": "ring, long",
        "w": "11¾",
        "h": "1",
        "qty": 2,
@@ -1888,7 +1850,7 @@
       },
       {
        "label": "E3-08",
-       "part": "stiffener ring, short side",
+       "part": "ring, short",
        "w": "11½",
        "h": "1",
        "qty": 2,
@@ -1900,7 +1862,7 @@
       },
       {
        "label": "E3-09",
-       "part": "corner strip (glue 2 into an L in each inside corner)",
+       "part": "corner strip",
        "w": "¾",
        "h": "16¾",
        "qty": 8,
@@ -1916,10 +1878,11 @@
      "key": "E6",
      "name": "Terrace wall",
      "steps": [
-      "Glue front, back and ends into a box, stuff with newspaper, glue the top on."
+      "Glue front, back, 2 ends into a box.",
+      "Fill with paper. Glue the top on."
      ],
      "check": [
-      "18½ × 3 in, 6 in high"
+      "No gaps"
      ],
      "parts": [
       {
@@ -1976,10 +1939,10 @@
      "key": "E8",
      "name": "Trough",
      "steps": [
-      "Glue the 2 sides and 2 ends on the bottom. Put a little straw inside."
+      "Glue 2 sides + 2 ends on the bottom. Add straw."
      ],
      "check": [
-      "6 × 2½ in, 2 in high"
+      "Stands level"
      ],
      "parts": [
       {
@@ -2122,21 +2085,18 @@
      "key": "B3",
      "name": "Cave",
      "steps": [
-      "The rock hill and its wooden frame stay as planned: they carry the weight. The board only gives the cave its faces.",
-      "Cut the arch out of the face (dashed). Glue the 2 legs and the top piece behind it, round the arch, to make it stiff.",
-      "Lay the floor on the deck. Glue the back wall and the 2 side walls standing on it.",
-      "No board ceiling: visitors look down into the cave, so paint the underside of the hill frame dark brown.",
-      "Fix the front face to the hill frame, arch over the cave mouth. Blend the edges into the hill with plaster cloth."
+      "Glue arch legs and top behind the cave front.",
+      "Lay the floor. Glue back wall + 2 side walls on it.",
+      "Fix the front to the hill frame, arch over the mouth.",
+      "Paint the hill frame underside dark brown."
      ],
      "check": [
-      "Arch 3 ft wide, 2 ft 6 in high",
-      "Front face upright and turned toward the public spot",
-      "Hill frame underside painted dark"
+      "Arch 3 ft wide, 2 ft 6 in high"
      ],
      "parts": [
       {
        "label": "B3-01",
-       "part": "cave front face with the arch (small parts are printed inside the arch: cut them out too)",
+       "part": "cave front",
        "w": "52",
        "h": "40",
        "qty": 1,
@@ -2148,7 +2108,7 @@
       },
       {
        "label": "B3-02",
-       "part": "face back layer: left and right leg (glue behind the face)",
+       "part": "arch back leg",
        "w": "8",
        "h": "40",
        "qty": 2,
@@ -2161,7 +2121,7 @@
       },
       {
        "label": "B3-03",
-       "part": "face back layer: top piece over the arch",
+       "part": "arch back top",
        "w": "36",
        "h": "10",
        "qty": 1,
@@ -2173,7 +2133,7 @@
       },
       {
        "label": "B3-04",
-       "part": "cave inside back wall",
+       "part": "inside back wall",
        "w": "46",
        "h": "30",
        "qty": 1,
@@ -2185,7 +2145,7 @@
       },
       {
        "label": "B3-05",
-       "part": "cave inside side wall",
+       "part": "inside side wall",
        "w": "29",
        "h": "30",
        "qty": 2,
@@ -2198,7 +2158,7 @@
       },
       {
        "label": "B3-06",
-       "part": "cave floor (earth and straw)",
+       "part": "cave floor",
        "w": "46",
        "h": "29",
        "qty": 1,
@@ -2214,11 +2174,10 @@
      "key": "B4",
      "name": "Manger",
      "steps": [
-      "A stone feeding trough. Glue the 2 sides and 2 ends round the bottom.",
-      "Fill with straw; lay baby Jesus on top."
+      "Glue 2 sides + 2 ends round the bottom. Fill with straw."
      ],
      "check": [
-      "1 ft × 6 in, 6 in high, stands level"
+      "Stands level"
      ],
      "parts": [
       {
@@ -2247,7 +2206,7 @@
       },
       {
        "label": "B4-03",
-       "part": "manger bottom (hidden)",
+       "part": "manger bottom",
        "w": "11¾",
        "h": "5¾",
        "qty": 1,
@@ -2263,19 +2222,18 @@
      "key": "K2",
      "name": "Far village ×20 houses",
      "steps": [
-      "Each house is one strip plus a roof.",
-      "Cut HALFWAY through along each blue line (one light pass on the printed side).",
-      "Fold the strip into a box so the cuts open on the outside corners and the print stays outside. Glue the ½ in end flap inside.",
-      "Glue the roof on. Group the 20 houses on the ridge, biggest at the front."
+      "Cut halfway along each blue line.",
+      "Fold into a box, print outside. Glue the flap.",
+      "Glue the roof on. Make all 20.",
+      "Group on the ridge, big ones in front."
      ],
      "check": [
-      "20 houses, 2½–4¾ in high",
-      "Folds clean, print outside"
+      "20 houses"
      ],
      "parts": [
       {
        "label": "K2-01",
-       "part": "house 1: walls in one strip (fold on the 4 lines)",
+       "part": "house 1",
        "w": "10",
        "h": "4",
        "qty": 1,
@@ -2287,7 +2245,7 @@
       },
       {
        "label": "K2-02",
-       "part": "house 1: roof",
+       "part": "house 1",
        "w": "2¾",
        "h": "2½",
        "qty": 1,
@@ -2299,7 +2257,7 @@
       },
       {
        "label": "K2-03",
-       "part": "house 2: walls in one strip (fold on the 4 lines)",
+       "part": "house 2",
        "w": "9½",
        "h": "3¼",
        "qty": 1,
@@ -2311,7 +2269,7 @@
       },
       {
        "label": "K2-04",
-       "part": "house 2: roof",
+       "part": "house 2",
        "w": "2¼",
        "h": "2¾",
        "qty": 1,
@@ -2323,7 +2281,7 @@
       },
       {
        "label": "K2-05",
-       "part": "house 3: walls in one strip (fold on the 4 lines)",
+       "part": "house 3",
        "w": "9½",
        "h": "2½",
        "qty": 1,
@@ -2335,7 +2293,7 @@
       },
       {
        "label": "K2-06",
-       "part": "house 3: roof",
+       "part": "house 3",
        "w": "2¼",
        "h": "2¾",
        "qty": 1,
@@ -2347,7 +2305,7 @@
       },
       {
        "label": "K2-07",
-       "part": "house 4: walls in one strip (fold on the 4 lines)",
+       "part": "house 4",
        "w": "10",
        "h": "2¾",
        "qty": 1,
@@ -2359,7 +2317,7 @@
       },
       {
        "label": "K2-08",
-       "part": "house 4: roof",
+       "part": "house 4",
        "w": "3",
        "h": "2¼",
        "qty": 1,
@@ -2371,7 +2329,7 @@
       },
       {
        "label": "K2-09",
-       "part": "house 5: walls in one strip (fold on the 4 lines)",
+       "part": "house 5",
        "w": "11½",
        "h": "2¾",
        "qty": 1,
@@ -2383,7 +2341,7 @@
       },
       {
        "label": "K2-10",
-       "part": "house 5: roof",
+       "part": "house 5",
        "w": "3",
        "h": "3",
        "qty": 1,
@@ -2395,7 +2353,7 @@
       },
       {
        "label": "K2-11",
-       "part": "house 6: walls in one strip (fold on the 4 lines)",
+       "part": "house 6",
        "w": "10½",
        "h": "4¾",
        "qty": 1,
@@ -2407,7 +2365,7 @@
       },
       {
        "label": "K2-12",
-       "part": "house 6: roof",
+       "part": "house 6",
        "w": "2½",
        "h": "3",
        "qty": 1,
@@ -2419,7 +2377,7 @@
       },
       {
        "label": "K2-13",
-       "part": "house 7: walls in one strip (fold on the 4 lines)",
+       "part": "house 7",
        "w": "11",
        "h": "4¾",
        "qty": 1,
@@ -2431,7 +2389,7 @@
       },
       {
        "label": "K2-14",
-       "part": "house 7: roof",
+       "part": "house 7",
        "w": "3",
        "h": "2¾",
        "qty": 1,
@@ -2443,7 +2401,7 @@
       },
       {
        "label": "K2-15",
-       "part": "house 8: walls in one strip (fold on the 4 lines)",
+       "part": "house 8",
        "w": "10",
        "h": "3¼",
        "qty": 1,
@@ -2455,7 +2413,7 @@
       },
       {
        "label": "K2-16",
-       "part": "house 8: roof",
+       "part": "house 8",
        "w": "2¼",
        "h": "3",
        "qty": 1,
@@ -2467,7 +2425,7 @@
       },
       {
        "label": "K2-17",
-       "part": "house 9: walls in one strip (fold on the 4 lines)",
+       "part": "house 9",
        "w": "9",
        "h": "3¼",
        "qty": 1,
@@ -2479,7 +2437,7 @@
       },
       {
        "label": "K2-18",
-       "part": "house 9: roof",
+       "part": "house 9",
        "w": "2½",
        "h": "2¼",
        "qty": 1,
@@ -2491,7 +2449,7 @@
       },
       {
        "label": "K2-19",
-       "part": "house 10: walls in one strip (fold on the 4 lines)",
+       "part": "house 10",
        "w": "11½",
        "h": "3¾",
        "qty": 1,
@@ -2503,7 +2461,7 @@
       },
       {
        "label": "K2-20",
-       "part": "house 10: roof",
+       "part": "house 10",
        "w": "3½",
        "h": "2½",
        "qty": 1,
@@ -2515,7 +2473,7 @@
       },
       {
        "label": "K2-21",
-       "part": "house 11: walls in one strip (fold on the 4 lines)",
+       "part": "house 11",
        "w": "11",
        "h": "3¾",
        "qty": 1,
@@ -2527,7 +2485,7 @@
       },
       {
        "label": "K2-22",
-       "part": "house 11: roof",
+       "part": "house 11",
        "w": "3¼",
        "h": "2½",
        "qty": 1,
@@ -2539,7 +2497,7 @@
       },
       {
        "label": "K2-23",
-       "part": "house 12: walls in one strip (fold on the 4 lines)",
+       "part": "house 12",
        "w": "8½",
        "h": "3",
        "qty": 1,
@@ -2551,7 +2509,7 @@
       },
       {
        "label": "K2-24",
-       "part": "house 12: roof",
+       "part": "house 12",
        "w": "2¼",
        "h": "2¼",
        "qty": 1,
@@ -2563,7 +2521,7 @@
       },
       {
        "label": "K2-25",
-       "part": "house 13: walls in one strip (fold on the 4 lines)",
+       "part": "house 13",
        "w": "11½",
        "h": "3¼",
        "qty": 1,
@@ -2575,7 +2533,7 @@
       },
       {
        "label": "K2-26",
-       "part": "house 13: roof",
+       "part": "house 13",
        "w": "3¼",
        "h": "2¾",
        "qty": 1,
@@ -2587,7 +2545,7 @@
       },
       {
        "label": "K2-27",
-       "part": "house 14: walls in one strip (fold on the 4 lines)",
+       "part": "house 14",
        "w": "11½",
        "h": "3¼",
        "qty": 1,
@@ -2599,7 +2557,7 @@
       },
       {
        "label": "K2-28",
-       "part": "house 14: roof",
+       "part": "house 14",
        "w": "3¼",
        "h": "2¾",
        "qty": 1,
@@ -2611,7 +2569,7 @@
       },
       {
        "label": "K2-29",
-       "part": "house 15: walls in one strip (fold on the 4 lines)",
+       "part": "house 15",
        "w": "12½",
        "h": "3",
        "qty": 1,
@@ -2623,7 +2581,7 @@
       },
       {
        "label": "K2-30",
-       "part": "house 15: roof",
+       "part": "house 15",
        "w": "3½",
        "h": "3",
        "qty": 1,
@@ -2635,7 +2593,7 @@
       },
       {
        "label": "K2-31",
-       "part": "house 16: walls in one strip (fold on the 4 lines)",
+       "part": "house 16",
        "w": "11",
        "h": "4½",
        "qty": 1,
@@ -2647,7 +2605,7 @@
       },
       {
        "label": "K2-32",
-       "part": "house 16: roof",
+       "part": "house 16",
        "w": "3",
        "h": "2¾",
        "qty": 1,
@@ -2659,7 +2617,7 @@
       },
       {
        "label": "K2-33",
-       "part": "house 17: walls in one strip (fold on the 4 lines)",
+       "part": "house 17",
        "w": "11",
        "h": "4¾",
        "qty": 1,
@@ -2671,7 +2629,7 @@
       },
       {
        "label": "K2-34",
-       "part": "house 17: roof",
+       "part": "house 17",
        "w": "3¼",
        "h": "2½",
        "qty": 1,
@@ -2683,7 +2641,7 @@
       },
       {
        "label": "K2-35",
-       "part": "house 18: walls in one strip (fold on the 4 lines)",
+       "part": "house 18",
        "w": "10",
        "h": "4¼",
        "qty": 1,
@@ -2695,7 +2653,7 @@
       },
       {
        "label": "K2-36",
-       "part": "house 18: roof",
+       "part": "house 18",
        "w": "2½",
        "h": "2¾",
        "qty": 1,
@@ -2707,7 +2665,7 @@
       },
       {
        "label": "K2-37",
-       "part": "house 19: walls in one strip (fold on the 4 lines)",
+       "part": "house 19",
        "w": "10",
        "h": "2½",
        "qty": 1,
@@ -2719,7 +2677,7 @@
       },
       {
        "label": "K2-38",
-       "part": "house 19: roof",
+       "part": "house 19",
        "w": "2½",
        "h": "2¾",
        "qty": 1,
@@ -2731,7 +2689,7 @@
       },
       {
        "label": "K2-39",
-       "part": "house 20: walls in one strip (fold on the 4 lines)",
+       "part": "house 20",
        "w": "12",
        "h": "3¾",
        "qty": 1,
@@ -2743,7 +2701,7 @@
       },
       {
        "label": "K2-40",
-       "part": "house 20: roof",
+       "part": "house 20",
        "w": "3¼",
        "h": "3",
        "qty": 1,
@@ -2759,19 +2717,18 @@
      "key": "K3",
      "name": "Magi shelf",
      "steps": [
-      "Glue the 3 shelf layers together, press flat for 1 hour.",
-      "Glue the lip along the front edge.",
-      "Make 3 brackets (2 triangles glued together). Fix the shelf to the right wall with 2 small L-brackets and screws, the triangles underneath.",
-      "Only the light Magi caravan goes on it."
+      "Glue 3 shelf layers. Books on top, 1 hour.",
+      "Glue the lip on the front edge.",
+      "Cut each bracket pair on the diagonal. Glue 2 together. Make 3.",
+      "Screw to the right wall with 2 L-brackets."
      ],
      "check": [
-      "3 ft long, level",
-      "Firm when pressed lightly"
+      "Level, firm"
      ],
      "parts": [
       {
        "label": "K3-01",
-       "part": "shelf, top layer",
+       "part": "shelf, top",
        "w": "36",
        "h": "3½",
        "qty": 1,
@@ -2783,7 +2740,7 @@
       },
       {
        "label": "K3-02",
-       "part": "shelf, lower layers (glue under the top)",
+       "part": "shelf, under",
        "w": "36",
        "h": "3½",
        "qty": 2,
@@ -2807,7 +2764,7 @@
       },
       {
        "label": "K3-04",
-       "part": "brackets: 2 triangles in a square, cut on the diagonal (glue 2 together, make 3)",
+       "part": "bracket pair",
        "w": "3",
        "h": "3",
        "qty": 3,

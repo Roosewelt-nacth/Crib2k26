@@ -191,32 +191,29 @@ function home(){
   wireTop(app,true)}
 const FB=D.boards||null,BPK={};if(FB)FB.teams.forEach(t=>t.pieces.forEach(pc=>BPK[pc.key]={team:t,pc}));
 function partsTable(pc){return `<div style="overflow-x:auto"><table class="fbt"><tr><th></th><th>Label</th><th>Part</th><th>Size (in)</th><th>Make</th><th>Board</th></tr>${pc.parts.map(x=>`<tr><td><img src="${x.thumb}" style="max-width:90px;max-height:60px" loading="lazy"></td><td><b>${x.label}</b></td><td>${esc(x.part)}</td><td>${x.w} × ${x.h}</td><td>${x.qty}</td><td>${x.boards.join(', ')}</td></tr>`).join('')}</table></div>`}
+function rng(pc){const l=pc.parts.map(x=>x.label);return l[0]+' to '+l[l.length-1]}
+function bds(pc){return [...new Set(pc.parts.flatMap(x=>x.boards))].join(', ')}
 function boardsPage(team){if(!FB){app.innerHTML='<p>No foam-board kit yet.</p>';return}
-  const dl=`<div class="chips"><a class="chip" href="${FB.base}foam-board-print-files.zip">All ${FB.total} print files (zip, for the print shop)</a><a class="chip" href="${FB.base}print-shop-order.pdf">Print-shop order (1 page)</a><a class="chip" href="${FB.base}foam-board-pack.pdf">Full kit pack (PDF)</a>${FB.teams.map(t=>`<a class="chip" href="${FB.base}${t.code}-${t.name.replace(' ','-')}-pack.pdf">${esc(t.name)} pack</a>`).join('')}</div>`;
-  const bl=FB.boards.map(b=>`<a class="card" href="${FB.base}${b.file}" style="text-decoration:none;color:inherit"><img src="${b.preview}" style="width:100%;border-radius:6px" loading="lazy"><b>${b.id}</b> · ${b.kind==='shared'?'shared: ':''}${esc(b.teams.join(', '))}<br><small style="color:var(--mute)">${b.used} % of the board becomes parts · tap to open the full-size print file</small></a>`).join('');
-  const ts=FB.teams.map(t=>`<section id="fb-${t.code}" style="margin-top:26px"><h2 style="margin:0 0 6px"><span class="chip" style="background:${t.colour};color:#fff">${esc(t.name)}</span> ${esc(t.people)} <small style="color:var(--mute)">blocks ${esc(t.blocks)} · ${t.count} parts on ${t.boards.length} board${t.boards.length>1?'s':''}</small></h2>
-   ${t.boards.filter(b=>b.shared).map(b=>`<p class="empty" style="padding:0">Board ${b.id}: ${esc(b.note)}</p>`).join('')}
-   ${t.pieces.map(pc=>`<details class="card" style="margin:8px 0"><summary style="cursor:pointer"><b>${pc.key} · ${esc(pc.name)}</b> <small style="color:var(--mute)">${pc.parts.reduce((a,x)=>a+x.qty,0)} parts · boards ${[...new Set(pc.parts.flatMap(x=>x.boards))].join(', ')}</small></summary>${partsTable(pc)}<h3>Steps</h3><ol class="st">${pc.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><h3>Check</h3><ul class="ck">${pc.check.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</section>`).join('');
-  app.innerHTML=`<h1 style="margin:.2em 0">Foam-board kit: print, cut, glue</h1>
-  <div class="card"><p style="margin-top:0"><b>${FB.total} boards</b> of ${esc(FB.board)}, printed full size with the stone, plaster, wood and water already on them. ${FB.area} % of the board area becomes parts: hidden backs are left open, thin strips share their cut lines, stair sides and triangles are cut in pairs, small parts sit inside the cave arch.</p>
-  <p><b>Lines:</b> solid black = cut · dashed black = cut out (windows, arch) · blue = cut halfway and fold. Write each label on the back in pencil before cutting. White parts are hidden inside.</p>
-  <p style="margin-bottom:0"><b>Shared boards (S):</b> cut them with the teams together; each part's label starts with its team name and has a square in the team colour. Hatch lids, plaque, mirror, signs, star and lights are not on foam board.</p>${dl}</div>
-  <h2 style="margin:22px 0 8px">The ${FB.total} boards</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px">${bl}</div>${ts}`;
+  const dl=`<div class="chips"><a class="chip" href="${FB.base}print-shop-order.pdf">Print-shop order</a>${FB.teams.map(t=>`<a class="chip" href="${FB.base}${t.code}-${t.name.replace(' ','-')}-sheet.pdf">${esc(t.name)} sheet</a>`).join('')}</div>`;
+  const bl=FB.boards.map(b=>`<a class="card" href="${FB.base}${b.file}" style="text-decoration:none;color:inherit"><img src="${b.preview}" style="width:100%;border-radius:6px" loading="lazy"><b>${b.id}</b> · ${esc(b.teams.join(', '))}</a>`).join('');
+  const ts=FB.teams.map(t=>`<section id="fb-${t.code}" style="margin-top:24px"><h2 style="margin:0 0 6px"><span class="chip" style="background:${t.colour};color:#fff">${esc(t.name)}</span> <small style="color:var(--mute)">${esc(t.people)}</small></h2>
+   ${t.pieces.map(pc=>`<div class="card" style="margin:8px 0"><b>${pc.key} · ${esc(pc.name)}</b><br><small style="color:var(--mute)">Parts ${rng(pc)} · boards ${bds(pc)}</small><ol class="st">${pc.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><details><summary style="cursor:pointer;color:var(--acc)">Parts list</summary>${partsTable(pc)}</details></div>`).join('')}</section>`).join('');
+  app.innerHTML=`<h1 style="margin:.2em 0">Foam boards</h1>
+  <div class="card"><ol class="st" style="margin:0"><li>Print shop prints the ${FB.total} boards (2 mm, 8 × 4 ft).</li><li>Each team cuts its parts and glues them.</li><li>Black line = cut. Dashes = cut out. Blue = cut halfway, fold.</li><li>Boards S1, S2 are shared: take parts with your team name.</li></ol>${dl}</div>
+  <h2 style="margin:20px 0 8px">The ${FB.total} boards (tap to open the print file)</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">${bl}</div>${ts}`;
   if(team){const e=document.getElementById('fb-'+team);if(e)setTimeout(()=>e.scrollIntoView(),50)}}
-function fbCard(key){const r=BPK[key];if(!r)return '';return `<h3>Foam-board parts (${esc(r.team.name)})</h3><p>Cut from board ${[...new Set(r.pc.parts.flatMap(x=>x.boards))].join(', ')}. <a href="#boards/${r.team.code}" style="color:var(--acc)">Open the foam-board kit</a></p>${partsTable(r.pc)}<ol class="st">${r.pc.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`}
+function fbCard(key){const r=BPK[key];if(!r)return '';return `<div class="card" style="margin:10px 0"><b>Foam board:</b> parts ${rng(r.pc)} · boards ${bds(r.pc)} · <a href="#boards/${r.team.code}" style="color:var(--acc)">open</a></div>`}
 function pieceDetail(p){
   const crew=`<span class="crew" style="background:${CREWC[p.crew]}">${p.crew}</span>`;
   let h=`<div class="det"><div>${crew} <span class="chip">${p.key}</span> <span class="chip">made by ${esc(p.due)}</span> ${p.lit?'<span class="chip">has a light</span>':''}</div><h2>${esc(p.name)}</h2>`;
   if(p.have)h+=`<div class="have">ALREADY AVAILABLE. Do not make it. Do not buy it. Only place it.</div>`;
-  h+=`<h3>Where it goes on the stage (red)</h3><div class="mini">${topSVG(p.block,false,p.pos)}</div>`;
+  h+=`<h3>Where (red)</h3><div class="mini">${topSVG(p.block,false,p.pos)}</div>`;
   h+=p.img?`<img class="pic" src="${p.img}" alt="${esc(p.name)}">`:(p.svg?`<div class="card" style="max-width:340px">${p.svg}</div>`:'');
-  h+=`<h3>The final piece looks like</h3><p>${esc(p.look)}</p>`;
-  if(p.dims)h+=`<h3>Exact size</h3><table>${p.dims.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
-  h+=`<h3>Where it goes (x from the left edge, y from the back wall, feet)</h3><p>${esc(p.where)}</p>`;
-  h+=`<h3>Materials</h3><p>${esc(p.mats)}</p><h3>Save money</h3><p>${esc(p.reuse)}</p>`;
   h+=fbCard(p.key);
-  h+=`<h3>Steps: do these in order</h3><ol class="st">${p.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
-  h+=`<h3>Check before you tick MADE</h3><ul class="ck">${p.checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`;return h}
+  if(p.dims)h+=`<h3>Size</h3><table>${p.dims.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
+  h+=`<h3>Steps</h3><ol class="st">${p.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
+  h+=`<details><summary style="cursor:pointer;color:var(--acc)">More: look, place, materials</summary><p>${esc(p.look)}</p><p><b>Place:</b> ${esc(p.where)}</p><p><b>You need:</b> ${esc(p.mats)}</p></details>`;
+  h+=`<h3>Check</h3><ul class="ck">${p.checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`;return h}
 function block(k,pin){
   const b=D.blocks[k];if(!b){home();return}const ps=byBlock[k]||[];let pinned=pin&&ps.find(p=>p.key===pin)?pin:(ps[0]&&ps[0].key);let shown=pinned;
   app.innerHTML=`<p><a href="#" style="color:var(--acc)">← Top view</a></p><div class="chips"><span class="chip" style="background:${b.color};color:#fff">${k}</span><span class="chip">${esc(b.team)}</span><span class="chip">build ${esc(b.window)}</span>${FB&&FB.teams.some(t=>t.pieces.some(pc=>pc.key[0]===k))?`<a class="chip" href="#boards/${FB.teams.find(t=>t.pieces.some(pc=>pc.key[0]===k)).code}" style="text-decoration:none">Foam-board parts</a>`:''}</div><h1 style="margin:.1em 0">${esc(b.name)}</h1>

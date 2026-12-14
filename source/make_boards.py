@@ -83,7 +83,7 @@ def part_image(p, dpi):
         elif kind == 'stairs':   # p['marks'] entry is ('stairs', pts): white out the upper-left piece, draw the stepped cut
             pts = [(a * k, b * k) for a, b in x]; poly = pts + [(0, h), (0, 0), (pts[0][0], 0)]
             d.polygon(poly, fill=(255, 255, 255)); d.line(pts, fill=(0, 0, 0), width=lw)
-            d.text((k * 2, k * 2), 'inner side (plain, against the hill)', font=tx.font(k * 1.1), fill=(170, 170, 170))
+            d.text((k * 2, k * 2), 'white side: goes against the wall', font=tx.font(k * 1.1), fill=(170, 170, 170))
         elif kind == 'pdoor':
             d.rectangle([X0, Y0, X1, Y1], fill=tx.mix(tx.OCHRE, tx.INK, .45))
     for fx in p['folds']:
@@ -175,7 +175,7 @@ def gang(p):
     g = dict(p); g['qty'] = 1; g['gang'] = n; g['orig'] = p
     if p['w'] >= p['h']: g['h'] = round(n * p['h'], 2); g['marks'] = p['marks'] + [('gline', 'y', p['h'], n)]
     else: g['w'] = round(n * p['w'], 2); g['marks'] = p['marks'] + [('gline', 'x', p['w'], n)]
-    g['part'] = f"{n} × {p['part']} (one panel: cut into {n} strips along the lines)"
+    g['part'] = f"{p['part']} ×{n}, cut on the lines"
     return g
 
 def expand(parts):
@@ -275,8 +275,8 @@ def board_image(bd, title, dpi):
     d.rectangle([0, 0, int(1.0 * dpi), int((MTOP - .3) * dpi)], fill=col)
     f1, f2 = tx.font(.6 * dpi, True), tx.font(.34 * dpi)
     d.text((1.3 * dpi, .15 * dpi), f'{title} · 2 mm foam board 8 × 4 ft · FULL SIZE: print at 100 %, no scaling', font=f1, fill=(0, 0, 0))
-    d.text((1.3 * dpi, .95 * dpi), 'Solid black = cut.  Dashed black = cut out (window, arch, ring centre).  Blue = cut HALFWAY and fold.  Write labels on the back in pencil BEFORE cutting.', font=f2, fill=(40, 40, 40))
-    d.text((1.3 * dpi, 1.38 * dpi), 'White parts are hidden inside (label printed on them). Small parts inside an arch or ring: cut them out too, they are not waste.', font=f2, fill=(40, 40, 40))
+    d.text((1.3 * dpi, .95 * dpi), 'Black line = cut.   Black dashes = cut out.   Blue = cut halfway, fold.   Write labels on the back first.', font=f2, fill=(40, 40, 40))
+    d.text((1.3 * dpi, 1.38 * dpi), 'White parts go inside. Parts inside the arch are parts too: keep them.', font=f2, fill=(40, 40, 40))
     x0, y0 = 84 * dpi, 1.2 * dpi
     d.line([(x0, y0), (x0 + 10 * dpi, y0)], fill=(0, 0, 0), width=max(2, dpi // 25))
     for i in range(11): d.line([(x0 + i * dpi, y0 - .2 * dpi * (1.6 if i % 5 == 0 else 1)), (x0 + i * dpi, y0)], fill=(0, 0, 0), width=max(1, dpi // 40))
@@ -292,7 +292,7 @@ def board_image(bd, title, dpi):
             c = TEAMD[it['team']]['colour']; d.rectangle([X, Y, X + int(.35 * dpi), Y + int(.35 * dpi)], fill=c)
         if not t: continue
         lab = (TEAMD[it['team']]['name'] + ' · ' if foreign else '') + p['label'] + (f" ({it['copy']}/{p['orig']['qty']})" if 'orig' in p else '')
-        txt = f"{lab}  {p['part']}  ·  {frac(p['w'])} × {frac(p['h'])} in" + ('  · sideways' if it['rot'] else '')
+        txt = f"{lab}  {p['part']}  {frac(p['w'])} × {frac(p['h'])} in"
         maxw = it['w'] * dpi
         for s, f in ((txt, fs), (f"{lab}  {frac(p['w'])} × {frac(p['h'])} in", fs), (lab, ft), (p['label'], fs)):
             if d.textlength(s, font=f) <= maxw + GAP * dpi * .6: break
@@ -315,9 +315,9 @@ def main():
     for bd in boards:
         if bd['kind'] == 'own':
             c = bd['teams'][0]; t = TEAMD[c]; tot = own_n[c]; n = int(bd['id'].split('-')[1])
-            title = f"{t['name'].upper()} · BOARD {n} of {tot}"; sub = c; fn = f"{c}-{t['name'].replace(' ', '-')}-board-{n}.pdf"
+            title = f"BOARD {c}-{n} · {t['name'].upper()}"; sub = c; fn = f"{c}-{t['name'].replace(' ', '-')}-board-{n}.pdf"
         else:
-            title = f"SHARED BOARD {bd['id']} · parts for " + ', '.join(TEAMD[c]['name'] for c in bd['teams']); sub = 'shared'; fn = f"shared-board-{bd['id']}.pdf"
+            title = f"BOARD {bd['id']} (SHARED: " + ', '.join(TEAMD[c]['name'] for c in bd['teams']) + ')'; sub = 'shared'; fn = f"shared-board-{bd['id']}.pdf"
         img = board_image(bd, title, DPI); os.makedirs(os.path.join(PRINT, sub), exist_ok=True)
         img.save(os.path.join(PRINT, sub, fn), resolution=DPI, quality=82); allfiles.append(os.path.join(PRINT, sub, fn))
         img.resize((1600, 800), Image.LANCZOS).save(os.path.join(PREV, bd['id'] + '.jpg'), quality=80)
@@ -347,56 +347,44 @@ def main():
     data['total'] = len(boards)
     data['area_used'] = round(100 * sum(p['w'] * p['h'] * p['qty'] for p in bp.P) / (len(boards) * SW * SH))
     with open(os.path.join(OUT, 'boards.json'), 'w', encoding='utf8') as f: json.dump(data, f, ensure_ascii=False, indent=1)
-    zp = os.path.join(OUT, 'foam-board-print-files.zip')
-    with zipfile.ZipFile(zp, 'w', zipfile.ZIP_STORED) as z:
-        for fpath in allfiles: z.write(fpath, os.path.relpath(fpath, PRINT))
     packs(data)
     print('boards total', len(boards), 'parts area', data['area_used'], '% of all boards')
 
-# ---------------- packs (A4) ----------------
-CSS = '''@page{size:A4;margin:12mm}body{font-family:'Segoe UI',Arial;font-size:11.5pt;color:#1a1a1a;margin:0}
-h1{font-size:24pt;margin:0 0 4mm}h2{font-size:17pt;margin:0 0 3mm}h3{font-size:13pt;margin:5mm 0 2mm}.pg{page-break-after:always}
-table{border-collapse:collapse;width:100%;margin:2mm 0}td,th{border:1px solid #bbb;padding:1.5mm 2mm;vertical-align:top;text-align:left;font-size:10.5pt}th{background:#eee}
-.bar{color:#fff;padding:4mm 6mm;border-radius:3mm;margin-bottom:4mm}.bar h1,.bar h2{margin:0}.muted{color:#555}
-img.bd{width:100%;border:1px solid #999;margin:1mm 0}img.th{max-width:34mm;max-height:22mm}ol li,ul li{margin:1mm 0}.pc{page-break-inside:avoid;margin-bottom:5mm}
-.big{font-size:14pt}.box{border:2px solid #333;padding:3mm 5mm;border-radius:2mm;margin:3mm 0}.legend span{display:inline-block;margin-right:6mm}'''
+# ---------------- packs (A4, short) ----------------
+CSS = """@page{size:A4;margin:11mm}body{font-family:'Segoe UI',Arial;font-size:12pt;color:#111;margin:0}
+h1{font-size:22pt;margin:0}h2{font-size:15pt;margin:0 0 2mm}.pg{page-break-after:always}
+.bar{color:#fff;padding:4mm 5mm;border-radius:3mm;margin-bottom:4mm}.bar div{font-size:12pt;margin-top:1mm}
+.pc{display:flex;gap:4mm;border:1px solid #bbb;border-radius:3mm;padding:3mm;margin:0 0 3mm;page-break-inside:avoid}
+.pc img{width:30mm;height:40mm;object-fit:cover;border-radius:2mm}.pc ol{margin:1mm 0 0 5mm;padding:0}.pc li{margin:.6mm 0}
+.where{font-size:11pt;color:#333}.ck{font-size:11pt;margin-top:1mm}.bd{width:100%;border:1px solid #999}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:2mm;text-align:left}.big{font-size:14pt}
+.leg td{border:none;padding:1mm 2mm}"""
 
 def esc(s): return html.escape(str(s))
+PIC = os.path.join(mb.ROOT, '2026', 'site', 'img')
 
-def rules_page():
-    return '''<div class="pg"><h2>How to cut and glue (every team)</h2>
-<div class="box legend"><b>Lines on the boards:</b><br><span>━━ solid black = cut the outline</span><span>┅┅ dashed black = cut out (window, arch, ring centre)</span><span style="color:#0050dc">┅┅ blue = cut halfway, then fold</span><br>
-White parts are hidden inside the model: nothing is printed on them. Each part has a label above it (like <b>G1-03</b>) and the label band is thrown away after cutting.</div>
-<h3>Tools for each team</h3><ul><li>Cutter with snap-off blades + 10 spare blades (change the blade when it starts to drag)</li><li>Steel ruler 1 m (or a straight aluminium strip) and a pencil</li>
-<li>Cutting surface: old plywood or a cutting mat. Never cut on the church floor or the deck.</li><li>Hot-glue gun + sticks (most joints), Fevicol SR (rubber glue) for gluing two layers flat</li><li>Masking tape, dressmaker pins, a few heavy books, a hair dryer (only Team 5, for the well)</li></ul>
-<h3>Eight rules</h3><ol><li>Check the print first: the 10 in bar at the top of each board must measure exactly 10 in.</li><li>Before cutting, write each part's label on the back in pencil.</li>
-<li>Cut windows and arches (dashed) first, then the outline.</li><li>Cut in 3 light passes along the steel ruler. Do not press hard in one go.</li><li>Hold the ruler on the part, so if the blade slips it goes into the waste.</li>
-<li>Glue walls at right angles with the L-shaped corner strips inside. Hold with pins or tape until the glue sets.</li><li>Big flat pieces glued in layers: spread Fevicol SR thin on both, wait 10 minutes, press together, put books on top for 1 hour.</li>
-<li>Keep finished pieces flat and dry. Do not paint the printed faces; only touch up a white cut edge with a matching paint pen if needed.</li></ol>
-<h3>What stays as planned (not foam board)</h3><p>All Stage team and Team 3 work (hatch lids, plaque, mirror, signs, star, bead ring, lights), all figures and angels, the rock hill and the rock ridge and outcrop (paper and plaster), the plywood upper box, the hill base and the house bases (they carry weight), banners, lights, skirting, rope barrier.</p></div>'''
+def how_box():
+    return """<table class="leg"><tr><td><b>━━ black</b></td><td>cut</td><td><b>┅┅ black dashes</b></td><td>cut out (windows, arch)</td><td><b style="color:#0050dc">┅┅ blue</b></td><td>cut halfway, fold</td></tr></table>
+<ol class="big"><li>Write the label (like G1-03) on the back in pencil.</li><li>Cut windows first, then the outline. 3 light cuts with a steel ruler.</li><li>Glue with a glue gun. Hold with tape till it sets.</li><li>White parts go inside. Do not paint the printed side.</li></ol>
+<p>You need: cutter + spare blades, steel ruler, old plywood to cut on, glue gun, Fevicol SR, tape.</p>"""
+
+def team_sheet(t):
+    own = [b for b in t['boards'] if not b['shared']]; sh = [b for b in t['boards'] if b['shared']]
+    out = [f'<div class="bar" style="background:{t["colour"]}"><h1>{esc(t["name"])} · foam boards</h1><div>{esc(t["people"])}</div></div>',
+           f'<p class="big"><b>Your boards:</b> {", ".join(b["id"] for b in own)}' + (f' + shared {", ".join(b["id"] for b in sh)} (take only parts marked {esc(t["name"])})' if sh else '') + '</p>', how_box()]
+    for pc in t['pieces']:
+        labs = [x['label'] for x in pc['parts']]; bds = sorted({b for x in pc['parts'] for b in x['boards']})
+        img = os.path.join(PIC, pc['key'] + '.jpg')
+        pic = f'<img src="file:///{img.replace(os.sep, "/")}">' if os.path.exists(img) else ''
+        out.append(f'<div class="pc">{pic}<div><h2>{pc["key"]} · {esc(pc["name"])}</h2><div class="where">Parts {labs[0]} to {labs[-1]} · boards {", ".join(bds)}</div>'
+                   f'<ol>' + ''.join(f'<li>{esc(x)}</li>' for x in pc['steps']) + '</ol>' + (f'<div class="ck">☐ ' + ' ☐ '.join(esc(c) for c in pc['check']) + '</div>' if pc['check'] else '') + '</div></div>')
+    return ''.join(out)
 
 def shop_page(data):
-    rows = ''.join(f'<tr><td><b>{b["id"]}</b></td><td>{esc(", ".join(b["teams"]))}</td><td>{esc(os.path.basename(b["file"]))}</td></tr>' for b in data['boards'])
-    tot = data['total']
-    return f'''<div class="pg"><h1>Print-shop order</h1><p class="big">Please UV-print <b>{tot} boards</b> of <b>2 mm white PVC foam board (Sunboard), 8 × 4 ft</b>, one file per board.</p>
-<div class="box"><ul><li>Each file is one full board: page size <b>96 × 48 in</b> (8 × 4 ft). Print at <b>100 %</b>: no scaling, no fit-to-page, no extra margin.</li>
-<li>Direct UV print on the face, colour (CMYK). One side only. The back stays blank.</li><li>Do <b>not</b> cut the boards: the teams cut them.</li>
-<li>Check one board: the 10 in bar at the top must measure exactly 10 in (25.4 cm).</li><li>Write the file name (team and board number) on the back of each board with a marker.</li>
-<li>Files: <b>foam-board-print-files.zip</b> (all {tot}) or one by one from the website (Foam boards page).</li><li>Ready first: Team 5 and Team 2 (houses and guest room).</li></ul></div>
-<table><tr><th>Board</th><th>For</th><th>File</th></tr>{rows}<tr><td><b>Total</b></td><td colspan="2"><b>{tot} boards</b></td></tr></table></div>'''
-
-def team_pages(t):
-    out = [f'<div class="pg"><div class="bar" style="background:{t["colour"]}"><h1>{esc(t["name"])}: foam-board kit</h1><div>{esc(t["people"])} · blocks {esc(t["blocks"])}</div></div>',
-           f'<p class="big">Your parts are on <b>{len(t["boards"])} board{"s" if len(t["boards"]) > 1 else ""}</b> ({t["count"]} parts). Your work: cut along the lines, then glue. No painting, no measuring.</p>']
-    for b in t['boards']:
-        out.append(f'<h3>Board {b["id"]}{" (shared)" if b["shared"] else ""} · {b["used"]} % of the board used</h3>' + (f'<p>{esc(b["note"])}</p>' if b['note'] else '') + f'<img class="bd" src="{b["preview"]}">')
-    out.append('</div>')
-    for pc in t['pieces']:
-        rows = ''.join(f'<tr><td><img class="th" src="{p["thumb"]}"></td><td><b>{p["label"]}</b></td><td>{esc(p["part"])}</td><td>{p["w"]} × {p["h"]} in</td><td>{p["qty"]}</td><td>{", ".join(map(str, p["boards"]))}</td></tr>' for p in pc['parts'])
-        out.append(f'<div class="pc"><h2>{pc["key"]} · {esc(pc["name"])}</h2><table><tr><th></th><th>Label</th><th>Part</th><th>Size</th><th>Make</th><th>Board</th></tr>{rows}</table>'
-                   f'<h3>Steps</h3><ol>' + ''.join(f'<li>{esc(s)}</li>' for s in pc['steps']) + '</ol><h3>Check</h3><ul>' + ''.join(f'<li>☐ {esc(s)}</li>' for s in pc['check']) + '</ul></div>')
-    out.append('<div class="pg"></div>')
-    return ''.join(out)
+    rows = ''.join(f'<tr><td><b>{b["id"]}</b></td><td>{esc(os.path.basename(b["file"]))}</td></tr>' for b in data['boards'])
+    return f"""<h1>Print-shop order</h1><p class="big"><b>{data['total']} boards</b> · 2 mm white PVC foam board (Sunboard) · 8 × 4 ft</p>
+<ol class="big"><li>UV print, colour, front side only.</li><li>Print at 100 %. One file = one full board (96 × 48 in).</li><li>Check: the 10 in bar on top = exactly 10 in.</li><li>Do not cut. Write the board name (like T5-1) on the back.</li></ol>
+<table><tr><th>Board</th><th>File</th></tr>{rows}</table>"""
 
 def write_pdf(name, body):
     hp = os.path.join(OUT, name + '.html')
@@ -404,20 +392,11 @@ def write_pdf(name, body):
     mb.pdf(hp, os.path.join(OUT, name + '.pdf')); os.remove(hp)
 
 def packs(data):
-    tot = data['total']
-    rows = ''.join(f'<tr><td><span style="display:inline-block;width:4mm;height:4mm;background:{t["colour"]}"></span> <b>{esc(t["name"])}</b></td><td>{esc(t["people"])}</td><td>{esc(t["blocks"])}</td><td>' +
-                   ', '.join(f'{p["key"]} {esc(p["name"])}' for p in t['pieces']) + f'</td><td>' + ', '.join(b['id'] for b in t['boards']) + '</td></tr>' for t in data['teams'])
-    cover = f'''<div class="pg"><h1>Foam-board kit · That Night in Bethlehem 2026</h1><p class="big">Every house, wall, stair, shelf and sign is cut from <b>2 mm PVC foam board, 8 × 4 ft</b>, printed full size with its stone, plaster, wood or water look already on it.
-Each team gets its own boards: <b>cut and glue only</b>.</p><table><tr><th>Team</th><th>People</th><th>Blocks</th><th>Pieces on foam board</th><th>Boards</th></tr>{rows}<tr><td colspan="4"><b>Total boards to print</b></td><td><b>{tot}</b></td></tr></table>
-<div class="box"><b>Nothing wasted:</b> {data['area_used']} % of the board area becomes parts. Hidden backs are left open, thin strips share their cut lines, triangles and stair sides are cut in pairs, and small parts are printed inside the cave arch and the bead ring.
-Boards marked S are <b>shared</b>: cut them in one sitting with the teams together; every part's label starts with its team name and has a square in the team colour.</div>
-<h3>Order of work</h3><ol><li>Send <b>foam-board-print-files.zip</b> and the print-shop page to the print shop (Team 5 and Team 2 first).</li><li>Give each team its pages from this pack (or its own team PDF).</li>
-<li>Teams cut and glue; the board pictures show where each part is.</li><li>Tick MADE on the board sheet, then place the pieces on the stage.</li></ol>
-<p class="muted">Same parts and steps on the website, Foam boards page. Board files are made by source/make_boards.py.</p></div>'''
-    write_pdf('foam-board-pack', cover + shop_page(data) + rules_page() + ''.join(team_pages(t) for t in data['teams']))
+    for f in os.listdir(OUT):
+        if f.endswith('.pdf') or f.endswith('.zip'): os.remove(os.path.join(OUT, f))
     write_pdf('print-shop-order', shop_page(data))
     for t in data['teams']:
-        write_pdf(f'{t["code"]}-{t["name"].replace(" ", "-")}-pack', team_pages(t).replace('<div class="pg"></div>', '') + rules_page())
+        write_pdf(f'{t["code"]}-{t["name"].replace(" ", "-")}-sheet', team_sheet(t))
 
 if __name__ == '__main__':
     main()
