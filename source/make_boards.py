@@ -366,7 +366,9 @@ def main():
             pieces.append(dict(key=key, name=bp.NAMES[key], steps=bp.STEPS[key], check=bp.CHECK[key], parts=pl))
         data['teams'].append(dict(code=code, name=name, people=people(code), blocks=blocks, colour='rgb(%d,%d,%d)' % colour, boards=blist, pieces=pieces,
                                   count=sum(p['qty'] for p in parts), own=sum(1 for b in blist if not b['shared'])))
-    data['boards'] = [dict(id=bd['id'], kind=bd['kind'], teams=[TEAMD[c]['name'] for c in bd['teams']], file=bd['file'], preview=bd['preview'], used=bd['used']) for bd in boards]
+    data['boards'] = [dict(id=bd['id'], kind=bd['kind'], teams=[TEAMD[c]['name'] for c in bd['teams']], file=bd['file'], preview=bd['preview'], used=bd['used'],
+                           items=[dict(label=i['p']['label'], piece=i['p'].get('piece', ''), team=i['team'], x=round(i['x'], 2), y=round(i['y'] + tag(i['p']), 2), w=round(i['w'], 2), h=round(i['h'], 2)) for i in bd['items']]) for bd in boards]
+    data['sheet'] = [SW, SH]
     data['total'] = len(boards)
     data['area_used'] = round(100 * sum(p['w'] * p['h'] * p['qty'] for p in bp.P) / (len(boards) * SW * SH))
     with open(os.path.join(OUT, 'boards.json'), 'w', encoding='utf8') as f: json.dump(data, f, ensure_ascii=False, indent=1)
