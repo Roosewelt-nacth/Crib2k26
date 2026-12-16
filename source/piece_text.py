@@ -195,7 +195,7 @@ S = {
  'I3': ['Bend thick wire into a spiral 2 ft 6 in wide with 3 turns.',
         'Stick thin layers of cotton wool on it with glue.',
         'Spray with fire spray and let it dry.'],
- 'I4': ['Make 30 small angels the same way as block F, each 4 to 6 in tall.',
+ 'I4': ['Make 12 small angels the same way as block F, each 4 to 6 in tall.',
         'Glue them along the spiral.',
         'Make them in a team of 3 people: one twists, one cuts tulle, one glues.'],
  'I5': ['Cut 5 gold threads, each 10 ft long.',
@@ -358,14 +358,14 @@ S.update({
  'I1': ['Cut two 2 ft stars from card. Cover in gold foil.', 'Glue together with a small light inside.', 'Hang by 2 strings from the ceiling hook.'],
  'I2': ['Bend thick wire into a 1 ft 10 in ring.', 'Tie 30 bead strands, 6 ft each.', 'Hang under the star.'],
  'I3': ['Bend thick wire into a 2 ft 6 in spiral, 3 turns.', 'Glue thin cotton wool on it. Spray fire spray.'],
- 'I4': ['Make 30 small angels like F1, 4–6 in tall.', 'Glue along the spiral. Work in 3s: twist, cut, glue.'],
+ 'I4': ['Make 12 small angels like F1, 4–6 in tall.', 'Glue along the spiral, spaced evenly. Work in 3s: twist, cut, glue.'],
  'I5': ['Cut 5 gold threads, 10 ft each.', 'Tie under the star and near the cave roof, 6 in apart. Pull tight.'],
  'I6': ['Church ladder + 2 people always.', 'Fix 3 ceiling hooks. 2 lines per hook.', 'Hang the star, then the spiral. Check it hangs level.'],
  'J1': ['Mark a level line 7 ft above the deck, back and right walls.', 'Fix a rope or batten on it. Hook every 2 ft.', 'Ladder + 2 people.'],
  'J2': ['Cable-tie the banner through its holes.', 'Hang on the 7 ft rope. Smooth wrinkles.'],
  'J3': ['Cable-tie the banner through its holes.', 'Hang next to the back banner. Stars meet in the corner.'],
  'K1': ['Glue thermocol: 3 ft 9½ in long, 10 in wide, 3 ft high.', 'Putty + sand. Paint pale sand and grey. Along the right wall.'],
- 'K4': ['Put the kings, camels and servant on the shelf in a line.', 'Glue the bases. Do this after the shelf is fixed.'],
+ 'K4': ['Put the kings, camels and servant on the middle of the ridge top, houses either side, in a line walking toward the star.', 'Glue the bases. Do this after the far houses are set.'],
  'L1': ['Twist wire: trunk and branches. Wrap paper and jute.', 'Glue olive-green leaves.', 'Olive 1: 2 ft 7 in. Olive 2: 1 ft 10 in.'],
  'L2': ['Board 2 ft × 5 in. Glue 12 small printed pictures, 2 rows.', 'Add 2 legs (10 in high). Put at the front edge.'],
  'L3': ['Tape spot V: 3 ft left, 3 ft in front of the stage corner.', 'Set 4 posts in a curve 5 ft from the stage. Tie the rope.', 'Keep a 4 ft aisle behind.'],
@@ -399,7 +399,14 @@ def _renum(d):
     if not isinstance(d, dict): return
     for k in ('L2', 'M1', 'M2'): d.pop(k, None)
     if 'L3' in d: d['L2'] = d.pop('L3')
+    d.pop('K3', None)
+    if 'K4' in d: d['K3'] = d.pop('K4')
+    d.pop('C5', None)
+    for a, b in (('C6', 'C5'), ('C7', 'C6')):
+        if a in d: d[b] = d.pop(a)
 _renum(S)
 S['A1'] = ['Ask the stage supplier for a riser 8 × 4 ft (or two 4 × 4 ft), 1 ft 6 in high.', 'Set it 6 in off the back wall. Its front edge is 11 ft 6 in from the stage front.', 'Strap it to the deck. Check it is level and does not move.']
 S['A2'] = ['Nothing to build: Team 1 covers the riser front and left end with the printed stone panels (E1).', 'Check the riser front is straight across the full 8 ft.']
 S['A3'] = ['A: a loose box 1 ft 3 in × 10 in, 6 in high (offcut or strong carton) over the power boards, riser top back-left.', 'B: a loose box 1 ft × 10 in, 4 in high, riser front-left, for the field wires.', 'C: a loose 1 × 1 ft lid at the stage front-left corner, under the rocks.', 'Paint them dark earth. Write A, B, C inside.']
+AVAIL = (AVAIL - {'C7', 'K4'}) | {'C6', 'K3'}
+S['C3'] = S['C3'][:3] + ['Touch up any white cut edge with a cream paint pen.']

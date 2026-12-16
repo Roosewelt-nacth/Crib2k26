@@ -237,7 +237,7 @@ def m_C4():
     return [Scene(F, [1, 2, 3])]
 
 def m_C6():
-    sd, br, stp, rs = part('C6', 'stair sides'), part('C6', 'stair brace'), part('C6', 'step'), part('C6', 'riser')
+    sd, br, stp, rs = part('C5', 'stair sides'), part('C5', 'stair brace'), part('C5', 'step'), part('C5', 'riser')
     n, run, rise, Wd = 11, 4.6, 3.6, 11.84; X0 = n * run; Ht = n * rise; ppi = ppi_for(52)
     prof = [(X0, 0), (0, 0)] + [pt for i in range(n) for pt in ((X0 - (n - i) * run, (n - i) * rise), (X0 - (n - i - 1) * run, (n - i) * rise))][:-1]
     prof = [(0, 0), (X0, 0), (X0, rise)]
@@ -391,8 +391,8 @@ def m_E7():
         F += box(tx.mix(tx.SAND, tx.OCHRE, .3), x, -.4, 0, .3, .3, 8.6, [(3, 'grow')], bias=1)
     return [Scene(F, [1, 2, 3])]
 
-MODELS = {'G6': m_G6, 'G7': m_G7, 'G10': m_G10, 'C1': m_C1, 'C2': m_C2, 'C4': m_C4, 'C6': m_C6,
+MODELS = {'G6': m_G6, 'G7': m_G7, 'G10': m_G10, 'C1': m_C1, 'C2': m_C2, 'C4': m_C4, 'C5': m_C6,
           'N3': lambda: m_boxwall('N3', 'wall front', 'wall back', 'wall end', 'wall top'),
           'E6': lambda: m_boxwall('E6', 'terrace front', 'terrace back', 'terrace end', 'terrace top'),
           'E8': lambda: m_boxwall('E8', 'trough long', 'trough long', 'trough end', 'trough bottom', straw=True),
-          'N4': m_N4, 'E1': m_E1, 'K1': m_K1, 'E7': m_E7, 'E2': m_E2, 'K2': m_K2, 'K3': m_K3}
+          'N4': m_N4, 'E1': m_E1, 'K1': m_K1, 'E7': m_E7, 'E2': m_E2, 'K2': m_K2}

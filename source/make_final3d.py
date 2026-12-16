@@ -294,13 +294,12 @@ def build(night=False, pr=None):
             prism(cv, pr, poly, z0, z1, lambda L: texture('cliffpale', L, 3, 1.4, 8), top=lambda w, h: texture('cliffpale', w, h, 1.4, 9), k=k)
         elif nm == 'far village':
             r = random.Random(3)
-            for i in range(10):
-                x, y = poly[0][0] + .05 + r.uniform(0, .45), 5.3 + i * .36; s = r.uniform(.2, .32)
+            for i in range(8):
+                x, y = poly[0][0] + .05 + r.uniform(0, .45), (5.3 + i * .3 if i < 3 else 7.2 + (i - 3) * .34); s = r.uniform(.2, .32)
                 prism(cv, pr, [(x, y), (x + s, y), (x + s, y + s * .8), (x, y + s * .8)], 3.0, 3.0 + s, lambda L: texture('farhouse', L, .3, .35, i), top=(225, 220, 205), k=k)
-        elif nm.startswith('Magi shelf'):
-            prism(cv, pr, poly, 3.6, 3.68, lambda L: texture('rock', L, .1, .8, 2), top=lambda w, h: texture('rock', w, h, .8, 2), k=k)
-            for i in range(5):
-                f = figure_sprite(pr, SW - .15, 5.6 + i * .55, 3.68, .28, 'camel' if i % 2 else 'king', night); f and cv.sprite(f[0], f[1])
+        elif nm == 'Magi caravan':
+            for i in range(4):
+                f = figure_sprite(pr, 7.6, 6.35 + i * .2, 3.0, .26, 'camel' if i % 2 else 'king', night); f and cv.sprite(f[0], f[1])
         elif nm.startswith('pond'):
             prism(cv, pr, poly, 0, .1, lambda L: texture('stone', L, .1, .6, 1), top=lambda w, h: texture('water', w, h, 1, 7), k=k)
         elif nm == 'rock outcrop':

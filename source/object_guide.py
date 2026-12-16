@@ -400,10 +400,10 @@ O['I'] = [
    'Brace with cross-wires every quarter turn.',
    'Tease polyfill and tie it on as clouds.',
    'Spray fire retardant; let dry.']),
- ('Spiral angels ×30', '4–6 in tall, the same method as block F (small angel).',
+ ('Spiral angels ×12', '4–6 in tall, the same method as block F (small angel).',
   'Chenille stems, small beads, tulle.',
   'Reuse every year.',
-  ['Make 30 small angels as block F, half size.',
+  ['Make 12 small angels as block F, half size.',
    'Tie them along the spiral, more at the top.']),
  ('Gold rays ×5', '5 threads, each about 10 ft, from under the star down to the cave roof (about x 4.2–5.2, y 6.0–7.0, +3.3 ft), 6 in apart at the bottom.',
   'Gold metallic thread 50 ft, 5 small screw eyes.',
@@ -470,13 +470,13 @@ O['K'] = [
   ['Stack and glue thermocol to 3 ft high.',
    'Carve rock faces; plaster; paint pale and cool (far away).']),
  ('Far village ×20 houses', '3–5 in tall each on the ridge top at +3.0 ft.',
-  'Balsa or ply offcuts 1 in, putty, pale paint.',
+  '2 mm printed foam board (fold-up houses on the shared boards), glue.',
   'Reusable.',
   ['Cut small cubes 2–4 in; stack a few.',
    'Paint pale limestone with mist-blue shadows.',
    'Drill tiny holes for micro-LEDs; glue on the ridge.']),
  ('Magi shelf', '3 ft × 0.3 ft at +3.6 ft on the right wall, x 7.7–8.0, y 5.4–8.4, above the back of the ridge.',
-  '12 mm ply offcut, 2 brackets.',
+  '2 mm printed foam board (3 layers + lip + 3 brackets), 2 small L-brackets.',
   'Reusable.',
   ['Cut the shelf; paint as a sand road.',
    'Fix with brackets (or clamp to the stage frame if no wall fixing).']),
@@ -591,3 +591,18 @@ O['A'][1] = ('Step face (covered by E1)', 'The riser front, 8 ft × 1.5 ft at y 
 O['A'][2] = ('Cover boxes A, B and hatch C', 'A: loose box 1 ft 3 in × 10 in × 6 in high over the power boards on the riser top, back-left (x 0–1.2, y 0.6–1.4) · B: loose box 1 ft × 10 in × 4 in at the riser front-left (x 1.0–2.0, y 3.6–4.4) for the field wires · C: loose 1 × 1 ft lid at the front-left corner (x 0–1, y 15–16) under the rocks.',
   'Plywood offcuts or strong cartons, dark earth paint.', 'Loose: they lift off and are kept for next year.', []) + tuple(O['A'][2][5:])
 BOX['A'][0] = (8.0, 4.0, 1.5)
+# 16 Dec (user): Magi shelf dropped; the caravan stands on the front end of the ridge top
+del O['K'][2]; del BOX['K'][2]
+O['K'][2] = ('Magi caravan', '1:24: 3 kings on camels, 1 servant, tiny gold bead lanterns, on the middle of the ridge top (x 7.3–7.9, y 6.3–7.1, at +3 ft), far houses either side.') + tuple(O['K'][2][2:4]) + (['Place on the ridge top walking toward the star.'],) + tuple(O['K'][2][5:])
+# 16 Dec (user): C5 (wall texture) merged into C3: it is printed
+del O['C'][4]; del BOX['C'][4]
+# 16 Dec: foam-board materials for block G (the old plywood / hardboard / PVC texts were stale)
+def _mats(i, m): O['G'][i] = O['G'][i][:2] + (m,) + tuple(O['G'][i][3:])
+for _i, _b in enumerate(('1.65 × 2.0', '1.5 × 1.5', '1.4 × 1.3', '1.2 × 1.0', '1.0 × 0.7')):
+    _mats(_i, f'2 mm printed foam board (walls, corner Ls, braces, roof; base {_b} ft = 3 layers glued flat), glue gun.')
+_mats(5, '2 mm printed foam board (cobbles), 2 pieces, double-sided tape.')
+_mats(6, '2 mm printed foam board (stone ring, water disc), a few pebbles round the foot.')
+_mats(9, '2 mm printed foam board (stall), 2 skewers, tiny baskets and clay goods.')
+# 16 Dec: foam-board materials for N3, N4 (old thermocol / ply texts were stale)
+O['N'][2] = O['N'][2][:2] + ('2 mm printed foam board (stacked stone), crumpled paper inside, glue gun.',) + tuple(O['N'][2][3:])
+O['N'][3] = O['N'][3][:2] + ('2 mm printed foam board (water and stone rim), clear 3 mm sheet 1.6 × 3 ft, pebbles and reeds at the edge.',) + tuple(O['N'][3][3:])

@@ -48,7 +48,7 @@ COLS = {'warm': ('#F2B84B', 'Lamp gold, warm 2200-2700 K'), 'wwhite': ('#FFF1CF'
 LB = [('cave glow', 'B', 'on the cave: above the arch 2.3 ft up and behind the manger 1.5 ft up; dimmer knob'), ('manger spot', 'B', '1.8 ft up, aimed at the baby'),
       ('cross-shadow', 'B', '0.8 ft up behind the Holy Family, always on'), ('house room', 'C', 'in the guest-room ceiling, about 4 ft up'),
       ('window lamps', 'G', 'behind each window of houses 1-5'), ('campfire', 'E', 'inside the campfire, 0.3 ft up'), ('far village', 'K', 'on the far-village houses and the three kings'),
-      ('field flood', 'E', 'small stand behind a rock, about 0.8 ft up, aimed at the shepherds'), ('angel lamp', 'F', 'clipped to the sheepfold post, about 2 ft up'), ('pond lights', 'N', 'under the clear sheet of the pond')]
+      ('field flood', 'E', 'small stand behind a rock, about 0.8 ft up, aimed at the shepherds'), ('angel lamp', 'F', 'clipped to the sheepfold post, about 2 ft up'), ('pond lights', 'N', 'hidden in the reeds at the pond edge, shining across the clear sheet')]
 def light_data():
     items = []
     for kind, lab, pts in ml.LIGHTS:
@@ -76,7 +76,7 @@ POS = {
  'I1': [[6.3, 0.7, 7.3, 1.7]], 'I2': [[6.0, 0.4, 7.6, 2.0]], 'I3': P((6.8, 1.2), (6.5, 2.2), (6.2, 3.2), (5.9, 4.2), (5.7, 4.8), r=0.45), 'I4': P((6.5, 2.2), (6.2, 3.2), (5.9, 4.2), (5.7, 4.8), r=0.45),
  'I5': P((6.8, 1.2), (6.0, 2.8), (5.2, 4.6), (4.6, 6.2), r=0.3), 'I6': P((6.8, 1.2), (6.3, 3.0), (5.7, 4.8), r=0.4),
  'J1': [[0, -0.1, 8, 0.1], [7.9, 0, 8.1, 16]], 'J2': [[0, -0.15, 8, 0.15]], 'J3': [[7.85, 0, 8.15, 16]],
- 'K1': [[7.2, 5.2, 8.0, 9.0]], 'K2': [[7.2, 5.2, 8.0, 9.0]], 'K3': [[7.7, 5.4, 8.0, 8.4]], 'K4': [[7.7, 5.4, 8.0, 8.4]],
+ 'K1': [[7.2, 5.2, 8.0, 9.0]], 'K2': [[7.2, 5.2, 8.0, 9.0]], 'K3': [[7.7, 5.4, 8.0, 8.4]], 'K4': [[7.3, 6.3, 7.9, 7.1]],
  'L1': [[0.4, 14.0, 1.0, 14.6], [3.25, 11.6, 3.85, 12.2]], 'L2': [[2.2, 15.5, 4.2, 15.9]], 'L3': [[-3.5, 18.5, -2.5, 19.5], [-1.3, 15.2, 0.7, 17.3]],
  'M1': [[-7.0, 18.5, -5.0, 19.5]], 'M2': [[-5.0, 19.6, -4.3, 20.4]],
  'N1': [[0, 13.6, 1.7, 16]], 'N2': [[2.5, 14.9, 3.1, 15.4]], 'N3': [[2.5, 14.55, 4.35, 14.85]], 'N4': [[0.35, 10.3, 1.95, 13.3]], 'N5': [[2.5, 14.9, 4.9, 16.0]],
@@ -88,6 +88,11 @@ def _renum(d):
     if not isinstance(d, dict): return
     for k in ('L2', 'M1', 'M2'): d.pop(k, None)
     if 'L3' in d: d['L2'] = d.pop('L3')
+    d.pop('K3', None)
+    if 'K4' in d: d['K3'] = d.pop('K4')
+    d.pop('C5', None)
+    for a, b in (('C6', 'C5'), ('C7', 'C6')):
+        if a in d: d[b] = d.pop(a)
 _renum(POS)
 
 def labels():

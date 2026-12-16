@@ -15,7 +15,7 @@ KEY = {'upper layer (second level)': 'A1', 'rock hill': 'B2', 'cave': 'B3', 'Hol
        'stone water trough': 'E8', 'fig tree': 'E9', 'campfire': 'E5', 'hero angel (pipe cleaner)': 'F2', 'small angel (pipe cleaner)': 'F1', 'street': 'G6',
        'house 1 (front, roof terrace)': 'G1', 'house 2 (outside stair)': 'G2', 'house 3': 'G3', 'house 4': 'G4', 'house 5 (back)': 'G5', 'well': 'G7',
        'census table + soldier': 'G8', 'donkeys': 'G9', 'market stall': 'G10', 'palm tree': 'G11', 'chickens': 'G12', 'far-village rock ridge': 'K1', 'far village': 'K2',
-       'Magi shelf + caravan': 'K3', 'path of light': 'H3', 'power boards (hatch A)': 'H1', 'night-sky wash flood (on a stand)': 'H4', 'field flood (on a stand)': 'H4',
+       'Magi caravan': 'K3', 'path of light': 'H3', 'power boards (hatch A)': 'H1', 'night-sky wash flood (on a stand)': 'H4', 'field flood (on a stand)': 'H4',
        'angel lamp (clip lamp)': 'H4', 'star burst': 'I1', 'olive tree (front left)': 'L1', 'olive tree (front right)': 'L1', 'plaque': 'L2', 'rock outcrop': 'N1',
        'shepherd boy with lamb (sitting)': 'N2', 'sleeping dog': 'N5', 'water jar': 'N5', 'front dry-stone wall': 'N3', 'herbs and reeds': 'N5', 'pond (part of the scene)': 'N4'}
 # what each non-foam piece is made of (short)
@@ -99,7 +99,7 @@ def drawing():
         labels.append((e, k, cx, cy, x1 - x0, y1 - y0))
     # C6 stair on the hill face, C2 posts on the guest-room front corners (not in E: drawn here)
     st = [(2.15, 5.75), (2.75, 5.75), (2.75, 6.85), (2.15, 6.85)]
-    o.append(f'<polygon points="{pts(st)}" fill="{tcol(FOAM["C6"])}" stroke="#15151a" stroke-width="1.4"/>'); labels.append((None, 'C6', 2.45, 6.3, .6, 1.1))
+    o.append(f'<polygon points="{pts(st)}" fill="{tcol(FOAM["C5"])}" stroke="#15151a" stroke-width="1.4"/>'); labels.append((None, 'C5', 2.45, 6.3, .6, 1.1))
     gr = [e for e in E if e['name'] == 'guest room'][0]['poly']
     for p in (gr[0], gr[1]): o.append(f'<rect x="{X(p[0])-5:.1f}" y="{Y(p[1])-5:.1f}" width="10" height="10" fill="{tcol(FOAM["C2"])}" stroke="#111"/>')
     # star and spiral (hang above)
@@ -172,7 +172,7 @@ def legend(x0, y0):
     for c, (col, nm, _) in CAT.items():
         o.append(f'<rect x="{x0}" y="{y}" width="30" height="20" fill="url(#h-{c})" stroke="{col}" stroke-width="2.2"/>'); o.append(T(x0 + 40, y + 15, nm, 13, '#222', 'start')); y += 28
     o.append(f'<rect x="{x0}" y="{y}" width="30" height="14" fill="#F2B84B"/>'); o.append(T(x0 + 40, y + 12, 'Path of light (H3, warm strip)', 13, '#222', 'start')); y += 26
-    o.append(f'<line x1="{x0}" y1="{y}" x2="{x0+30}" y2="{y}" stroke="#7a4fb0" stroke-width="2" stroke-dasharray="8 5"/>'); o.append(T(x0 + 40, y + 5, 'Dashed = hangs above (star, spiral, Magi shelf)', 13, '#222', 'start')); y += 30
+    o.append(f'<line x1="{x0}" y1="{y}" x2="{x0+30}" y2="{y}" stroke="#7a4fb0" stroke-width="2" stroke-dasharray="8 5"/>'); o.append(T(x0 + 40, y + 5, 'Dashed = hangs above (star, spiral)', 13, '#222', 'start')); y += 30
     o.append(T(x0, y, 'Grid = 1 ft. x from the open left edge, y from the back wall.', 12.5, '#555', 'start')); y += 20
     o.append(T(x0, y, 'Piece sizes unchanged; the 1 ft came out of the free back', 12.5, '#555', 'start')); y += 18
     o.append(T(x0, y, 'space and the gaps by the street and houses.', 12.5, '#555', 'start'))
@@ -188,8 +188,8 @@ def schedule_rows():
                 xs = [p[0] for e in els for p in e['poly']]; ys = [p[1] for e in els for p in e['poly']]
                 where = f"x {fi(min(xs))}–{fi(max(xs))}, y {fi(min(ys))}–{fi(max(ys))}"
             else: where = {'A': 'whole stage', 'C': 'in the guest room on the hill', 'H': 'see lights plan', 'I': 'hangs above the back-right', 'J': 'on the walls', 'L': 'outside the stage, at V'}.get(k, 'see piece page')
-            if key == 'C6': where = "on the hill face, x 2'2\"–2'9\", y 5'9\"–6'10\""
-            if key in ('C2', 'C3', 'C4', 'C5', 'C7'): where = 'guest room on the hill top (+3\'4")'
+            if key == 'C5': where = "on the hill face, x 2'2\"–2'9\", y 5'9\"–6'10\""
+            if key in ('C2', 'C3', 'C4', 'C6'): where = 'guest room on the hill top (+3\'4")'
             if key in ('A2', 'E1'): where = "along the step, y 4'6\", full 8'0\""
             if key == 'J2': box = (8.0, 0.02, 7.0)
             if key in ('A2', 'E1'): box = (8.0,) + tuple(box[1:])

@@ -160,18 +160,7 @@ Exact size: 4 ft  wide, 2 ft  deep, 3 in high.
 MATERIALS: 2 mm printed foam board 4 × 2 ft, 1 × 3 in pine strip 8 ft.
 ```
 
-### C5 · BUILD #15 · Wall texture and white paint
-
-```
-Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
-
-THE PIECE: Wall texture and white paint (part of: House with upper room).
-WHAT IT LOOKS LIKE: All outside walls and low edge covered in a thin putty and sand skin and painted warm white warm white, so they look like old stone and plaster. The roof top is plain flat.
-Exact size: 4 ft  wide, 2 ft  deep, 1 ft 6 in high.
-MATERIALS: Wall putty + fine sand (1 : 1), white paint or white emulsion, sand-colour paint, brushes.
-```
-
-### C6 · BUILD #16 · Outside stair
+### C5 · BUILD #15 · Outside stair
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -182,7 +171,7 @@ Exact size: 1 ft  wide, 4 ft  deep, 3 ft 3½ in high.
 MATERIALS: Wood offcuts 5 in thick (or stacked pieces), screws, the same putty texture.
 ```
 
-### E1 · BUILD #17 · Stacked-stone step wall
+### E1 · BUILD #16 · Stacked-stone step wall
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. This piece is long or is a set-up, so show it fully laid out on a plain light-grey workshop floor or hung on a plain wall, seen from a few steps back, whole piece visible, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -193,7 +182,7 @@ Exact size: 8 ft  wide, 2 in deep, 1 ft 6 in high.
 MATERIALS: Thermocol 2 in (1½ sheets), PVA, pebbles, tile filler, paint.
 ```
 
-### E2 · BUILD #18 · Sheepfold
+### E2 · BUILD #17 · Sheepfold
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -204,7 +193,7 @@ Exact size: 2 ft  wide, 1 ft 3½ in deep, 3 in high.
 MATERIALS: Thermocol 2 in base, pebbles, glue gun, dry thorny twigs.
 ```
 
-### E3 · BUILD #19 · Watchtower
+### E3 · BUILD #18 · Watchtower
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -215,7 +204,7 @@ Exact size: 1 ft  wide, 1 ft  deep, 1 ft 6 in high.
 MATERIALS: PVC pipe 4 in × 1.5 ft (or a cardboard tube), air-dry clay, pebbles.
 ```
 
-### E4 · BUILD #20 · Ground cover
+### E4 · BUILD #19 · Ground cover
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. This piece is long or is a set-up, so show it fully laid out on a plain light-grey workshop floor or hung on a plain wall, seen from a few steps back, whole piece visible, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -226,7 +215,7 @@ Exact size: 2 ft 3½ in wide, 9 ft  deep, 0½ in high.
 MATERIALS: Sand, soil, artificial grass pieces, moss, PVA.
 ```
 
-### E5 · BUILD #21 · Campfire
+### E5 · BUILD #20 · Campfire
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -237,7 +226,7 @@ Exact size: 4 in wide, 4 in deep, 4 in high.
 MATERIALS: Small twigs, pebbles, glue gun; orange flicker LED from block H.
 ```
 
-### E6 · BUILD #22 · Terrace wall
+### E6 · BUILD #21 · Terrace wall
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -248,7 +237,7 @@ Exact size: 1 ft 6½ in wide, 3 in deep, 6 in high.
 MATERIALS: Thermocol 2 in strip, pebbles, PVA, tile filler, paint.
 ```
 
-### E8 · BUILD #23 · Boulders, thorn bushes and trough
+### E8 · BUILD #22 · Boulders, thorn bushes and trough
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -259,7 +248,7 @@ Exact size: 3½ in wide, 3½ in deep, 3½ in high.
 MATERIALS: Real stones (collected), dry thorny twigs, a wood offcut + clay for the trough.
 ```
 
-### G1 · BUILD #24 · House 1
+### G1 · BUILD #23 · House 1
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -267,10 +256,10 @@ Create ONE real, clear studio photograph of a single handmade nativity-crib piec
 THE PIECE: House 1 (part of: Village street).
 WHAT IT LOOKS LIKE: The tallest village house, 3.5 ft, at the front against the right wall: a foam-board box with a flat roof terrace, 6 windows with warm lamps, a wooden door, printed stone and white walls.
 Exact size: 1 ft 7¾ in wide, 2 ft  deep, 3 ft 6 in high.
-MATERIALS: 2 mm printed foam board, 12 mm base 1.65 × 2.0 ft, 1 × 1 in pine corner strips, ¾ in screws, wood glue.
+MATERIALS: 2 mm printed foam board (walls, corner Ls, braces, roof; base 1.65 × 2.0 ft = 3 layers glued flat), glue gun.
 ```
 
-### G2 · BUILD #25 · House 2 (outside stair)
+### G2 · BUILD #24 · House 2 (outside stair)
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -278,10 +267,10 @@ Create ONE real, clear studio photograph of a single handmade nativity-crib piec
 THE PIECE: House 2 (outside stair) (part of: Village street).
 WHAT IT LOOKS LIKE: A 3 ft foam-board house with an outside stair, 5 windows, flat roof, white painted warm limestone walls.
 Exact size: 1 ft 6 in wide, 1 ft 6 in deep, 3 ft  high.
-MATERIALS: 2 mm printed foam board, 12 mm base 1.5 × 1.5 ft, 1 × 1 in pine corner strips, ¾ in screws, wood glue.
+MATERIALS: 2 mm printed foam board (walls, corner Ls, braces, roof; base 1.5 × 1.5 ft = 3 layers glued flat), glue gun.
 ```
 
-### G3 · BUILD #26 · House 3
+### G3 · BUILD #25 · House 3
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -289,10 +278,10 @@ Create ONE real, clear studio photograph of a single handmade nativity-crib piec
 THE PIECE: House 3 (part of: Village street).
 WHAT IT LOOKS LIKE: A 2.5 ft foam-board house, 4 windows, a wooden door, flat roof, white painted limestone walls.
 Exact size: 1 ft 4¾ in wide, 1 ft 3½ in deep, 2 ft 6 in high.
-MATERIALS: 2 mm printed foam board, 12 mm base 1.4 × 1.3 ft, 1 × 1 in pine corner strips, ¾ in screws, wood glue.
+MATERIALS: 2 mm printed foam board (walls, corner Ls, braces, roof; base 1.4 × 1.3 ft = 3 layers glued flat), glue gun.
 ```
 
-### G4 · BUILD #27 · House 4
+### G4 · BUILD #26 · House 4
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -300,10 +289,10 @@ Create ONE real, clear studio photograph of a single handmade nativity-crib piec
 THE PIECE: House 4 (part of: Village street).
 WHAT IT LOOKS LIKE: A 2 ft foam-board house, 3 windows, flat roof, white painted; paler than the houses in front of it.
 Exact size: 1 ft 2½ in wide, 1 ft  deep, 2 ft  high.
-MATERIALS: 2 mm printed foam board, 12 mm base 1.2 × 1.0 ft, 1 × 1 in pine corner strips, ¾ in screws, wood glue.
+MATERIALS: 2 mm printed foam board (walls, corner Ls, braces, roof; base 1.2 × 1.0 ft = 3 layers glued flat), glue gun.
 ```
 
-### G5 · BUILD #28 · House 5
+### G5 · BUILD #27 · House 5
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -311,10 +300,10 @@ Create ONE real, clear studio photograph of a single handmade nativity-crib piec
 THE PIECE: House 5 (part of: Village street).
 WHAT IT LOOKS LIKE: The smallest and farthest house, 1.5 ft tall, 2 windows, pale and cool in colour to look far away.
 Exact size: 1 ft  wide, 8½ in deep, 1 ft 6 in high.
-MATERIALS: 2 mm printed foam board, 12 mm base 1.0 × 0.7 ft, 1 × 1 in pine corner strips, ¾ in screws, wood glue.
+MATERIALS: 2 mm printed foam board (walls, corner Ls, braces, roof; base 1.0 × 0.7 ft = 3 layers glued flat), glue gun.
 ```
 
-### G6 · BUILD #29 · Cobbled street (narrows away from you)
+### G6 · BUILD #28 · Cobbled street (narrows away from you)
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. This piece is long or is a set-up, so show it fully laid out on a plain light-grey workshop floor or hung on a plain wall, seen from a few steps back, whole piece visible, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -322,10 +311,10 @@ Create ONE real, clear studio photograph of a single handmade nativity-crib piec
 THE PIECE: Cobbled street (narrows away from you) (part of: Village street).
 WHAT IT LOOKS LIKE: A flat cobbled street of grooved cork or clay in sand and grey, 1.24 ft wide at the front and narrowing to 0.55 ft at the back to look long, with a small drain channel.
 Exact size: 1 ft 3 in wide, 6 ft 9½ in deep, 0½ in high.
-MATERIALS: 3 mm hardboard or ply offcuts in 2 pieces, cork sheet or air-dry clay, sand paint.
+MATERIALS: 2 mm printed foam board (cobbles), 2 pieces, double-sided tape.
 ```
 
-### G7 · BUILD #30 · Well
+### G7 · BUILD #29 · Well
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -333,10 +322,10 @@ Create ONE real, clear studio photograph of a single handmade nativity-crib piec
 THE PIECE: Well (part of: Village street).
 WHAT IT LOOKS LIKE: A round stone well, 11 in across and 7 in high, with a pebble ring wall and a blue plastic-sheet surface for the water.
 Exact size: 10¾ in wide, 10¾ in deep, 7¼ in high.
-MATERIALS: PVC pipe 10 in (or a plastic tub) cut 7 in high, clay, pebbles, blue plastic sheet, a stick frame and string.
+MATERIALS: 2 mm printed foam board (stone ring, water disc), a few pebbles round the foot.
 ```
 
-### K1 · BUILD #31 · Rock ridge
+### K1 · BUILD #30 · Rock ridge
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -347,7 +336,7 @@ Exact size: 9½ in wide, 3 ft 9½ in deep, 3 ft  high.
 MATERIALS: 2 mm printed foam board (pale rock), 4 cardboard braces from old boxes.
 ```
 
-### K2 · BUILD #32 · Far village ×20 houses
+### K2 · BUILD #31 · Far village ×20 houses
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -355,21 +344,10 @@ Create ONE real, clear studio photograph of a single handmade nativity-crib piec
 THE PIECE: Far village ×20 houses (part of: Far village and Magi caravan).
 WHAT IT LOOKS LIKE: Twenty tiny cream-white flat-roofed houses, 3–5 in tall, packed along the ridge top with soft blue shadows. Paler and cooler than the houses nearby.
 Exact size: 3½ in wide, 3½ in deep, 4¾ in high.
-MATERIALS: Balsa or ply offcuts 1 in, putty, pale paint.
+MATERIALS: 2 mm printed foam board (fold-up houses on the shared boards), glue.
 ```
 
-### K3 · BUILD #33 · Magi shelf
-
-```
-Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
-
-THE PIECE: Magi shelf (part of: Far village and Magi caravan).
-WHAT IT LOOKS LIKE: A narrow plywood shelf 3 ft long and 0.3 ft wide on the right wall at 3.6 ft, painted like a sandy road.
-Exact size: 3½ in wide, 3 ft  deep, 0½ in high.
-MATERIALS: 12 mm ply offcut, 2 brackets.
-```
-
-### N1 · BUILD #34 · Rock outcrop
+### N1 · BUILD #32 · Rock outcrop
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -380,7 +358,7 @@ Exact size: 1 ft 8½ in wide, 2 ft 4¾ in deep, 1 ft  high.
 MATERIALS: Old boxes or bricks as the core, real rocks and pebbles (collected), tile filler, earth paint.
 ```
 
-### N3 · BUILD #35 · Front stacked-stone wall
+### N3 · BUILD #33 · Front stacked-stone wall
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -388,10 +366,10 @@ Create ONE real, clear studio photograph of a single handmade nativity-crib piec
 THE PIECE: Front stacked-stone wall (part of: Foreground: rocks, pond, shepherd boy, front wall).
 WHAT IT LOOKS LIKE: A short low stacked-stone wall 1.85 ft long and 7 in high, near the front, built from pebbles and plaster.
 Exact size: 1 ft 10¼ in wide, 3½ in deep, 7¼ in high.
-MATERIALS: Thermocol 2 in or real flat stones, tile filler, PVA.
+MATERIALS: 2 mm printed foam board (stacked stone), crumpled paper inside, glue gun.
 ```
 
-### N4 · BUILD #36 · Pond (part of the scene)
+### N4 · BUILD #34 · Pond (part of the scene)
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -399,7 +377,7 @@ Create ONE real, clear studio photograph of a single handmade nativity-crib piec
 THE PIECE: Pond (part of the scene) (part of: Foreground: rocks, pond, shepherd boy, front wall).
 WHAT IT LOOKS LIKE: A shallow pond 1.6 × 3 ft set into the field floor with a pebble and sand edge, a few reeds, and a clear sheet over blue cloth as water, glowing softly in cool white. Its long side runs front to back.
 Exact size: 1 ft 7¼ in wide, 3 ft  deep, 1½ in high.
-MATERIALS: 12 mm ply offcut, 1 × 1½ in strips, blue cloth, clear 3 mm acrylic sheet 1.6 × 3 ft.
+MATERIALS: 2 mm printed foam board (water and stone rim), clear 3 mm sheet 1.6 × 3 ft, pebbles and reeds at the edge.
 ```
 
 ## CRAFT crew
@@ -426,7 +404,7 @@ Exact size: 1 ft 6 in wide, 9½ in deep, 1 ft  high.
 MATERIALS: Reuse 2023 animals, or buy; earth colours only.
 ```
 
-### C7 · CRAFT #3 · Inside dressing and hidden details
+### C6 · CRAFT #3 · Inside dressing and hidden details
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
@@ -544,7 +522,7 @@ Create ONE real, clear studio photograph of a single handmade nativity-crib piec
 THE PIECE: Market stall (part of: Village street).
 WHAT IT LOOKS LIKE: A little market stall 1.5 ft high with sticks, a cloth awning and tiny baskets of fruit.
 Exact size: 7¾ in wide, 10¼ in deep, 1 ft 6 in high.
-MATERIALS: 4 sticks 1.5 ft, 6 mm ply counter 0.65 × 0.85 ft, ochre cloth 1 × 1 ft, tiny baskets, clay bread and fruit.
+MATERIALS: 2 mm printed foam board (stall), 2 skewers, tiny baskets and clay goods.
 ```
 
 ### G11 · CRAFT #14 · Palm tree
@@ -602,13 +580,13 @@ Exact size: 2 ft 6 in wide, 2 ft 6 in deep, 6 ft  high.
 MATERIALS: 3 mm galvanised wire 20 m, florist wire, polyfill 3 kg, fire-retardant spray.
 ```
 
-### I4 · CRAFT #19 · Spiral angels ×30
+### I4 · CRAFT #19 · Spiral angels ×12
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
 
-THE PIECE: Spiral angels ×30 (part of: Star and cloud spiral).
-WHAT IT LOOKS LIKE: Thirty tiny white pipe-cleaner angels, 4–6 in tall, scattered along the spiral like a procession.
+THE PIECE: Spiral angels ×12 (part of: Star and cloud spiral).
+WHAT IT LOOKS LIKE: Twelve tiny white pipe-cleaner angels, 4–6 in tall, scattered along the spiral like a procession.
 Exact size: 4¾ in wide, 2½ in deep, 6 in high.
 MATERIALS: Chenille stems, small beads, tulle.
 ```
@@ -657,13 +635,13 @@ Exact size: 16 ft  wide, 7 ft  high.
 MATERIALS: Printed matt flex or fabric from 2026/banners/right-banner-16x7ft.pdf, eyelets every 1 ft, cable ties.
 ```
 
-### K4 · CRAFT #24 · Magi caravan
+### K3 · CRAFT #24 · Magi caravan
 
 ```
 Create ONE real, clear studio photograph of a single handmade nativity-crib piece, made by volunteers from plywood, thermocol, plaster, cloth, wire, pipe cleaners and paint. Real physical object, NOT CGI, NOT an illustration. Shown on its own on a plain light-grey table or floor, soft even light, shot from the front-left at a three-quarter angle, slightly above, so the whole piece is visible. Put a yellow tape measure lying beside it so its size can be seen. No people, no text, no other props, no Christmas tree, no snow. Colours: limestone cream, sand, ochre, olive green, midnight blue, mist blue, dusk violet, warm white, with gold only for lamp light; no red, bright green or pink. 4:3.
 
 THE PIECE: Magi caravan (part of: Far village and Magi caravan).
-WHAT IT LOOKS LIKE: A tiny caravan on the shelf: three kings on camels and a servant, each king carrying a small gold bead lantern.
+WHAT IT LOOKS LIKE: A tiny caravan in the middle of the rock ridge top, beside the far village: three kings on camels and a servant, each king carrying a small gold bead lantern.
 Exact size: 2½ in wide, 1¼ in deep, 3 in high.
 MATERIALS: Small figures or clay, gold beads.
 ```

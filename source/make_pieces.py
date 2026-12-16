@@ -63,7 +63,7 @@ LOOK = {
  'I1': 'A 2 ft star of foil on card, silver edges, hanging about 1 ft below the ceiling in the back-right corner, with a warm light inside it.',
  'I2': 'A ring 1.8 ft across with 30 clear bead strands hanging 6 ft down like a curtain of light under the star.',
  'I3': 'A 2.5 ft wide spiral of white cotton cloud, three turns, curling down from the star to 4.5 ft above the deck near the hill.',
- 'I4': 'Thirty tiny white pipe-cleaner angels, 4–6 in tall, scattered along the spiral like a procession.',
+ 'I4': 'Twelve tiny white pipe-cleaner angels, 4–6 in tall, scattered along the spiral like a procession.',
  'I5': 'Five thin gold threads about 10 ft long running from under the star down to the cave roof, 6 in apart at the bottom, like rays pointing at the cave.',
  'I6': 'Three strong hang points on the ceiling with two lines each; the whole piece hangs level and steady, and does not touch the banner or drape.',
  'J1': 'A straight rope or wooden batten 24 ft long at 7 ft above the deck along the back wall and the right wall, level and strong, with a hook every 2 ft.',
@@ -76,7 +76,7 @@ LOOK = {
  'K1': 'A pale rock ridge 3.8 ft long, 0.8 ft wide and 3 ft high along the right wall: printed pale rock with a broken top edge, the 20 far houses on top.',
  'K2': 'Twenty tiny cream-white flat-roofed houses, 3–5 in tall, packed along the ridge top with soft blue shadows. Paler and cooler than the houses nearby.',
  'K3': 'A narrow plywood shelf 3 ft long and 0.3 ft wide on the right wall at 3.6 ft, painted like a sandy road.',
- 'K4': 'A tiny caravan on the shelf: three kings on camels and a servant, each king carrying a small gold bead lantern.',
+ 'K4': 'A tiny caravan in the middle of the rock ridge top, beside the far village: three kings on camels and a servant, each king carrying a small gold bead lantern.',
  'L1': 'Two gnarled olive trees with twisted dark umber trunks and dull olive-green crowns of dried leaves: one 2.6 ft growing out of the front-left rocks, one 1.8 ft beside the path. Darker than the field behind.',
  'L2': 'A small wooden plaque 2 ft wide with 12 tiny printed icons in rows, set on legs at the front edge, inviting visitors to find 12 details.',
  'L3': 'A jute rope hung on four brass or wooden posts, curved 5 ft from the stage front, with a floor marker for the public viewing spot and a 4 ft clear aisle.',
@@ -95,6 +95,11 @@ def _renum(d):
     if not isinstance(d, dict): return
     for k in ('L2', 'M1', 'M2'): d.pop(k, None)
     if 'L3' in d: d['L2'] = d.pop('L3')
+    d.pop('K3', None)
+    if 'K4' in d: d['K3'] = d.pop('K4')
+    d.pop('C5', None)
+    for a, b in (('C6', 'C5'), ('C7', 'C6')):
+        if a in d: d[b] = d.pop(a)
 _renum(LOOK)
 LOOK.update({'A1': 'A plain rented stage riser, 8 ft wide, 4 ft deep and 1 ft 6 in high, standing level 6 in in front of the back wall. Its top is the upper level of the crib.', 'A2': 'No plywood face: the front of the riser is hidden behind the printed stacked-stone wall of block E.', 'A3': 'Two small loose boxes painted dark earth on the riser top, and one loose square lid in the front-left corner, all lifting off by hand.'})
 

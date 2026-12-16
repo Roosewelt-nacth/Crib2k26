@@ -59,26 +59,50 @@
      "note": "",
      "file": "print/T5/T5-Team-5-board-3.pdf",
      "preview": "preview/T5-3.jpg",
-     "used": 86,
+     "used": 87,
      "parts": [
-      "G1-06",
+      "G1-10",
+      "G1-11",
       "G10-03",
+      "G10-04",
       "G2-05",
-      "G2-13",
+      "G2-09",
       "G3-01",
       "G3-02",
       "G3-03",
+      "G3-04",
+      "G3-08",
+      "G4-05",
+      "G5-02",
+      "G5-04",
+      "G5-06",
+      "G7-03"
+     ]
+    },
+    {
+     "id": "T5-4",
+     "shared": false,
+     "note": "",
+     "file": "print/T5/T5-Team-5-board-4.pdf",
+     "preview": "preview/T5-4.jpg",
+     "used": 86,
+     "parts": [
+      "G1-06",
+      "G1-10",
+      "G2-12",
+      "G2-14",
       "G3-05",
+      "G3-11",
       "G4-01",
       "G4-02",
       "G4-03",
-      "G4-04",
-      "G4-05",
       "G4-09",
-      "G4-10",
+      "G4-11",
       "G5-01",
-      "G5-02",
-      "G5-09"
+      "G5-03",
+      "G5-05",
+      "G5-09",
+      "G7-04"
      ]
     },
     {
@@ -87,11 +111,16 @@
      "note": "Take only the parts marked Team 5.",
      "file": "print/shared/shared-board-S1.pdf",
      "preview": "preview/S1.jpg",
-     "used": 84,
+     "used": 86,
      "parts": [
-      "G5-03",
-      "G5-05",
+      "G1-10",
+      "G10-02",
+      "G2-10",
+      "G2-12",
+      "G4-10",
+      "G4-11",
       "G5-10",
+      "G5-11",
       "G7-02"
      ]
     },
@@ -101,27 +130,19 @@
      "note": "Take only the parts marked Team 5.",
      "file": "print/shared/shared-board-S2.pdf",
      "preview": "preview/S2.jpg",
-     "used": 61,
+     "used": 50,
      "parts": [
-      "G1-10",
-      "G10-02",
-      "G10-04",
       "G2-07",
-      "G2-09",
       "G2-10",
       "G2-12",
-      "G3-04",
+      "G2-13",
       "G3-06",
       "G3-07",
-      "G3-08",
       "G3-09",
+      "G4-04",
       "G4-06",
       "G4-07",
-      "G5-04",
-      "G5-06",
-      "G5-07",
-      "G7-03",
-      "G7-04"
+      "G5-07"
      ]
     }
    ],
@@ -133,7 +154,7 @@
       "Make 4 corner Ls: glue 2 corner strips into an L.",
       "Glue front + 2 side walls. L in each corner. Back stays open.",
       "Glue 2 back braces (top, bottom) and the rings inside.",
-      "Glue roof on top, then 4 roof edges. Fix on plywood base."
+      "Glue roof on top, then 4 roof edges. Glue on the 3-layer foam base."
      ],
      "check": [
       "3 ft 6 in tall, square",
@@ -209,7 +230,7 @@
        "printed": true,
        "thumb": "preview/parts/G1-06.jpg",
        "boards": [
-        "T5-3"
+        "T5-4"
        ]
       },
       {
@@ -257,9 +278,23 @@
        "printed": false,
        "thumb": "preview/parts/G1-10.jpg",
        "boards": [
-        "S2",
+        "S1",
         "T5-1",
-        "T5-2"
+        "T5-2",
+        "T5-3",
+        "T5-4"
+       ]
+      },
+      {
+       "label": "G1-11",
+       "part": "base",
+       "w": "19¾",
+       "h": "24",
+       "qty": 3,
+       "printed": false,
+       "thumb": "preview/parts/G1-11.jpg",
+       "boards": [
+        "T5-3"
        ]
       }
      ]
@@ -271,7 +306,7 @@
       "Make 4 corner Ls: glue 2 corner strips into an L.",
       "Glue front + 2 side walls. L in each corner. Back stays open.",
       "Glue 2 back braces (top, bottom) and the rings inside.",
-      "Glue roof on top, then 4 roof edges. Fix on plywood base.",
+      "Glue roof on top, then 4 roof edges. Glue on the 3-layer foam base.",
       "Stair: cut the stair piece in 2 on the step line. Glue 6 steps + 6 risers between. Put against the side wall."
      ],
      "check": [
@@ -384,7 +419,7 @@
        "printed": false,
        "thumb": "preview/parts/G2-09.jpg",
        "boards": [
-        "S2"
+        "T5-3"
        ]
       },
       {
@@ -396,6 +431,7 @@
        "printed": false,
        "thumb": "preview/parts/G2-10.jpg",
        "boards": [
+        "S1",
         "S2"
        ]
       },
@@ -420,7 +456,9 @@
        "printed": true,
        "thumb": "preview/parts/G2-12.jpg",
        "boards": [
-        "S2"
+        "S1",
+        "S2",
+        "T5-4"
        ]
       },
       {
@@ -432,7 +470,19 @@
        "printed": true,
        "thumb": "preview/parts/G2-13.jpg",
        "boards": [
-        "T5-3"
+        "S2"
+       ]
+      },
+      {
+       "label": "G2-14",
+       "part": "base",
+       "w": "18",
+       "h": "18",
+       "qty": 3,
+       "printed": false,
+       "thumb": "preview/parts/G2-14.jpg",
+       "boards": [
+        "T5-4"
        ]
       }
      ]
@@ -444,7 +494,7 @@
       "Make 4 corner Ls: glue 2 corner strips into an L.",
       "Glue front + 2 side walls. L in each corner. Back stays open.",
       "Glue 2 back braces (top, bottom) and the rings inside.",
-      "Glue roof on top, then 4 roof edges. Fix on plywood base."
+      "Glue roof on top, then 4 roof edges. Glue on the 3-layer foam base."
      ],
      "check": [
       "2 ft 6 in tall, square",
@@ -496,7 +546,7 @@
        "printed": false,
        "thumb": "preview/parts/G3-04.jpg",
        "boards": [
-        "S2"
+        "T5-3"
        ]
       },
       {
@@ -508,7 +558,7 @@
        "printed": true,
        "thumb": "preview/parts/G3-05.jpg",
        "boards": [
-        "T5-3"
+        "T5-4"
        ]
       },
       {
@@ -544,7 +594,7 @@
        "printed": false,
        "thumb": "preview/parts/G3-08.jpg",
        "boards": [
-        "S2"
+        "T5-3"
        ]
       },
       {
@@ -570,6 +620,18 @@
        "boards": [
         "T5-2"
        ]
+      },
+      {
+       "label": "G3-11",
+       "part": "base",
+       "w": "16¾",
+       "h": "15½",
+       "qty": 3,
+       "printed": false,
+       "thumb": "preview/parts/G3-11.jpg",
+       "boards": [
+        "T5-4"
+       ]
       }
      ]
     },
@@ -580,7 +642,7 @@
       "Make 4 corner Ls: glue 2 corner strips into an L.",
       "Glue front + 2 side walls. L in each corner. Back stays open.",
       "Glue 2 back braces (top, bottom) and the rings inside.",
-      "Glue roof on top, then 4 roof edges. Fix on plywood base."
+      "Glue roof on top, then 4 roof edges. Glue on the 3-layer foam base."
      ],
      "check": [
       "2 ft tall, square",
@@ -596,7 +658,7 @@
        "printed": true,
        "thumb": "preview/parts/G4-01.jpg",
        "boards": [
-        "T5-3"
+        "T5-4"
        ]
       },
       {
@@ -608,7 +670,7 @@
        "printed": true,
        "thumb": "preview/parts/G4-02.jpg",
        "boards": [
-        "T5-3"
+        "T5-4"
        ]
       },
       {
@@ -620,7 +682,7 @@
        "printed": true,
        "thumb": "preview/parts/G4-03.jpg",
        "boards": [
-        "T5-3"
+        "T5-4"
        ]
       },
       {
@@ -632,7 +694,7 @@
        "printed": false,
        "thumb": "preview/parts/G4-04.jpg",
        "boards": [
-        "T5-3"
+        "S2"
        ]
       },
       {
@@ -692,7 +754,7 @@
        "printed": false,
        "thumb": "preview/parts/G4-09.jpg",
        "boards": [
-        "T5-3"
+        "T5-4"
        ]
       },
       {
@@ -704,7 +766,20 @@
        "printed": false,
        "thumb": "preview/parts/G4-10.jpg",
        "boards": [
-        "T5-3"
+        "S1"
+       ]
+      },
+      {
+       "label": "G4-11",
+       "part": "base",
+       "w": "14½",
+       "h": "12",
+       "qty": 3,
+       "printed": false,
+       "thumb": "preview/parts/G4-11.jpg",
+       "boards": [
+        "S1",
+        "T5-4"
        ]
       }
      ]
@@ -716,7 +791,7 @@
       "Make 4 corner Ls: glue 2 corner strips into an L.",
       "Glue front + 2 side walls. L in each corner. Back stays open.",
       "Glue 2 back braces (top, bottom) and the rings inside.",
-      "Glue roof on top, then 4 roof edges. Fix on plywood base."
+      "Glue roof on top, then 4 roof edges. Glue on the 3-layer foam base."
      ],
      "check": [
       "1 ft 6 in tall, square",
@@ -732,7 +807,7 @@
        "printed": true,
        "thumb": "preview/parts/G5-01.jpg",
        "boards": [
-        "T5-3"
+        "T5-4"
        ]
       },
       {
@@ -756,7 +831,7 @@
        "printed": true,
        "thumb": "preview/parts/G5-03.jpg",
        "boards": [
-        "S1"
+        "T5-4"
        ]
       },
       {
@@ -768,7 +843,7 @@
        "printed": false,
        "thumb": "preview/parts/G5-04.jpg",
        "boards": [
-        "S2"
+        "T5-3"
        ]
       },
       {
@@ -780,7 +855,7 @@
        "printed": true,
        "thumb": "preview/parts/G5-05.jpg",
        "boards": [
-        "S1"
+        "T5-4"
        ]
       },
       {
@@ -792,7 +867,7 @@
        "printed": true,
        "thumb": "preview/parts/G5-06.jpg",
        "boards": [
-        "S2"
+        "T5-3"
        ]
       },
       {
@@ -828,7 +903,7 @@
        "printed": false,
        "thumb": "preview/parts/G5-09.jpg",
        "boards": [
-        "T5-3"
+        "T5-4"
        ]
       },
       {
@@ -839,6 +914,18 @@
        "qty": 8,
        "printed": false,
        "thumb": "preview/parts/G5-10.jpg",
+       "boards": [
+        "S1"
+       ]
+      },
+      {
+       "label": "G5-11",
+       "part": "base",
+       "w": "12",
+       "h": "8½",
+       "qty": 3,
+       "printed": false,
+       "thumb": "preview/parts/G5-11.jpg",
        "boards": [
         "S1"
        ]
@@ -916,7 +1003,7 @@
        "printed": true,
        "thumb": "preview/parts/G7-03.jpg",
        "boards": [
-        "S2"
+        "T5-3"
        ]
       },
       {
@@ -928,7 +1015,7 @@
        "printed": true,
        "thumb": "preview/parts/G7-04.jpg",
        "boards": [
-        "S2"
+        "T5-4"
        ]
       }
      ]
@@ -966,7 +1053,7 @@
        "printed": true,
        "thumb": "preview/parts/G10-02.jpg",
        "boards": [
-        "S2"
+        "S1"
        ]
       },
       {
@@ -990,7 +1077,7 @@
        "printed": true,
        "thumb": "preview/parts/G10-04.jpg",
        "boards": [
-        "S2"
+        "T5-3"
        ]
       },
       {
@@ -1008,8 +1095,8 @@
      ]
     }
    ],
-   "count": 153,
-   "own": 3
+   "count": 168,
+   "own": 4
   },
   {
    "code": "T2",
@@ -1032,7 +1119,7 @@
       "C3-06",
       "C3-07",
       "C4-03",
-      "C6-01",
+      "C5-01",
       "N3-03",
       "N4-01"
      ]
@@ -1051,9 +1138,9 @@
       "C4-01",
       "C4-02",
       "C4-04",
-      "C6-02",
-      "C6-03",
-      "C6-04",
+      "C5-02",
+      "C5-03",
+      "C5-04",
       "N3-01",
       "N3-02",
       "N3-04",
@@ -1072,22 +1159,10 @@
       "C1-02",
       "C2-02",
       "C3-02",
-      "C6-03",
-      "C6-04",
+      "C5-03",
+      "C5-04",
       "N3-04",
       "N4-02"
-     ]
-    },
-    {
-     "id": "S1",
-     "shared": true,
-     "note": "Take only the parts marked Team 2.",
-     "file": "print/shared/shared-board-S1.pdf",
-     "preview": "preview/S1.jpg",
-     "used": 84,
-     "parts": [
-      "C1-02",
-      "C4-03"
      ]
     },
     {
@@ -1096,9 +1171,11 @@
      "note": "Take only the parts marked Team 2.",
      "file": "print/shared/shared-board-S2.pdf",
      "preview": "preview/S2.jpg",
-     "used": 61,
+     "used": 50,
      "parts": [
-      "C3-05"
+      "C1-02",
+      "C3-05",
+      "C4-03"
      ]
     }
    ],
@@ -1135,7 +1212,7 @@
        "printed": true,
        "thumb": "preview/parts/C1-02.jpg",
        "boards": [
-        "S1",
+        "S2",
         "T2-3"
        ]
       },
@@ -1196,7 +1273,8 @@
      "steps": [
       "Make 4 corner Ls (2 strips each).",
       "Glue 4 walls into a box on the floor tray. L in each corner.",
-      "Glue the rings inside, 1 in below the top."
+      "Glue the rings inside, 1 in below the top.",
+      "Touch up white cut edges with a cream paint pen."
      ],
      "check": [
       "4 × 2 ft box, windows open",
@@ -1336,7 +1414,7 @@
        "printed": true,
        "thumb": "preview/parts/C4-03.jpg",
        "boards": [
-        "S1",
+        "S2",
         "T2-1"
        ]
       },
@@ -1355,7 +1433,7 @@
      ]
     },
     {
-     "key": "C6",
+     "key": "C5",
      "name": "Outside stair",
      "steps": [
       "Cut the big piece in 2 along the step line.",
@@ -1368,50 +1446,50 @@
      ],
      "parts": [
       {
-       "label": "C6-01",
+       "label": "C5-01",
        "part": "stair sides",
        "w": "52¼",
        "h": "39½",
        "qty": 1,
        "printed": true,
-       "thumb": "preview/parts/C6-01.jpg",
+       "thumb": "preview/parts/C5-01.jpg",
        "boards": [
         "T2-1"
        ]
       },
       {
-       "label": "C6-02",
+       "label": "C5-02",
        "part": "stair brace",
        "w": "11¾",
        "h": "3",
        "qty": 4,
        "printed": false,
-       "thumb": "preview/parts/C6-02.jpg",
+       "thumb": "preview/parts/C5-02.jpg",
        "boards": [
         "T2-2"
        ]
       },
       {
-       "label": "C6-03",
+       "label": "C5-03",
        "part": "step",
        "w": "11¾",
        "h": "4½",
        "qty": 11,
        "printed": true,
-       "thumb": "preview/parts/C6-03.jpg",
+       "thumb": "preview/parts/C5-03.jpg",
        "boards": [
         "T2-2",
         "T2-3"
        ]
       },
       {
-       "label": "C6-04",
+       "label": "C5-04",
        "part": "riser",
        "w": "11¾",
        "h": "3½",
        "qty": 11,
        "printed": true,
-       "thumb": "preview/parts/C6-04.jpg",
+       "thumb": "preview/parts/C5-04.jpg",
        "boards": [
         "T2-2",
         "T2-3"
@@ -1568,12 +1646,16 @@
      "note": "Take only the parts marked Team 1.",
      "file": "print/shared/shared-board-S1.pdf",
      "preview": "preview/S1.jpg",
-     "used": 84,
+     "used": 86,
      "parts": [
-      "E2-01",
       "E2-04",
-      "E2-09",
-      "E7-03"
+      "E2-05",
+      "E2-08",
+      "E6-04",
+      "E7-02",
+      "E7-03",
+      "E7-04",
+      "E8-03"
      ]
     },
     {
@@ -1582,13 +1664,13 @@
      "note": "Take only the parts marked Team 1.",
      "file": "print/shared/shared-board-S2.pdf",
      "preview": "preview/S2.jpg",
-     "used": 61,
+     "used": 50,
      "parts": [
+      "E2-01",
       "E2-02",
       "E2-03",
-      "E2-05",
       "E2-06",
-      "E2-08",
+      "E2-09",
       "E2-10",
       "E3-03",
       "E3-05",
@@ -1596,12 +1678,8 @@
       "E3-07",
       "E3-08",
       "E6-03",
-      "E6-04",
-      "E7-02",
-      "E7-04",
       "E8-01",
-      "E8-02",
-      "E8-03"
+      "E8-02"
      ]
     }
    ],
@@ -1665,7 +1743,7 @@
        "printed": true,
        "thumb": "preview/parts/E2-01.jpg",
        "boards": [
-        "S1"
+        "S2"
        ]
       },
       {
@@ -1713,7 +1791,7 @@
        "printed": true,
        "thumb": "preview/parts/E2-05.jpg",
        "boards": [
-        "S2"
+        "S1"
        ]
       },
       {
@@ -1749,7 +1827,7 @@
        "printed": true,
        "thumb": "preview/parts/E2-08.jpg",
        "boards": [
-        "S2"
+        "S1"
        ]
       },
       {
@@ -1761,7 +1839,7 @@
        "printed": true,
        "thumb": "preview/parts/E2-09.jpg",
        "boards": [
-        "S1"
+        "S2"
        ]
       },
       {
@@ -1957,7 +2035,7 @@
        "printed": true,
        "thumb": "preview/parts/E6-04.jpg",
        "boards": [
-        "S2"
+        "S1"
        ]
       }
      ]
@@ -1995,7 +2073,7 @@
        "printed": true,
        "thumb": "preview/parts/E7-02.jpg",
        "boards": [
-        "S2"
+        "S1"
        ]
       },
       {
@@ -2019,7 +2097,7 @@
        "printed": true,
        "thumb": "preview/parts/E7-04.jpg",
        "boards": [
-        "S2"
+        "S1"
        ]
       }
      ]
@@ -2067,7 +2145,7 @@
        "printed": false,
        "thumb": "preview/parts/E8-03.jpg",
        "boards": [
-        "S2"
+        "S1"
        ]
       }
      ]
@@ -2089,16 +2167,17 @@
      "note": "Take only the parts marked Team 4.",
      "file": "print/shared/shared-board-S1.pdf",
      "preview": "preview/S1.jpg",
-     "used": 84,
+     "used": 86,
      "parts": [
       "K1-01",
       "K1-02",
       "K1-03",
-      "K2-17",
-      "K2-30",
-      "K3-01",
-      "K3-02",
-      "K3-04"
+      "K2-08",
+      "K2-18",
+      "K2-20",
+      "K2-22",
+      "K2-25",
+      "K2-30"
      ]
     },
     {
@@ -2107,7 +2186,7 @@
      "note": "Take only the parts marked Team 4.",
      "file": "print/shared/shared-board-S2.pdf",
      "preview": "preview/S2.jpg",
-     "used": 61,
+     "used": 50,
      "parts": [
       "K2-01",
       "K2-02",
@@ -2116,7 +2195,6 @@
       "K2-05",
       "K2-06",
       "K2-07",
-      "K2-08",
       "K2-09",
       "K2-10",
       "K2-11",
@@ -2125,14 +2203,11 @@
       "K2-14",
       "K2-15",
       "K2-16",
-      "K2-18",
+      "K2-17",
       "K2-19",
-      "K2-20",
       "K2-21",
-      "K2-22",
       "K2-23",
       "K2-24",
-      "K2-25",
       "K2-26",
       "K2-27",
       "K2-28",
@@ -2146,8 +2221,7 @@
       "K2-37",
       "K2-38",
       "K2-39",
-      "K2-40",
-      "K3-03"
+      "K2-40"
      ]
     }
    ],
@@ -2309,7 +2383,7 @@
        "printed": true,
        "thumb": "preview/parts/K2-08.jpg",
        "boards": [
-        "S2"
+        "S1"
        ]
       },
       {
@@ -2417,7 +2491,7 @@
        "printed": true,
        "thumb": "preview/parts/K2-17.jpg",
        "boards": [
-        "S1"
+        "S2"
        ]
       },
       {
@@ -2429,7 +2503,7 @@
        "printed": true,
        "thumb": "preview/parts/K2-18.jpg",
        "boards": [
-        "S2"
+        "S1"
        ]
       },
       {
@@ -2453,7 +2527,7 @@
        "printed": true,
        "thumb": "preview/parts/K2-20.jpg",
        "boards": [
-        "S2"
+        "S1"
        ]
       },
       {
@@ -2477,7 +2551,7 @@
        "printed": true,
        "thumb": "preview/parts/K2-22.jpg",
        "boards": [
-        "S2"
+        "S1"
        ]
       },
       {
@@ -2513,7 +2587,7 @@
        "printed": true,
        "thumb": "preview/parts/K2-25.jpg",
        "boards": [
-        "S2"
+        "S1"
        ]
       },
       {
@@ -2697,72 +2771,9 @@
        ]
       }
      ]
-    },
-    {
-     "key": "K3",
-     "name": "Magi shelf",
-     "steps": [
-      "Glue 3 shelf layers. Books on top, 1 hour.",
-      "Glue the lip on the front edge.",
-      "Cut each bracket pair on the diagonal. Glue 2 together. Make 3.",
-      "Screw to the right wall with 2 L-brackets."
-     ],
-     "check": [
-      "Level, firm"
-     ],
-     "parts": [
-      {
-       "label": "K3-01",
-       "part": "shelf, top",
-       "w": "36",
-       "h": "3½",
-       "qty": 1,
-       "printed": true,
-       "thumb": "preview/parts/K3-01.jpg",
-       "boards": [
-        "S1"
-       ]
-      },
-      {
-       "label": "K3-02",
-       "part": "shelf, under",
-       "w": "36",
-       "h": "3½",
-       "qty": 2,
-       "printed": false,
-       "thumb": "preview/parts/K3-02.jpg",
-       "boards": [
-        "S1"
-       ]
-      },
-      {
-       "label": "K3-03",
-       "part": "shelf front lip",
-       "w": "36",
-       "h": "1",
-       "qty": 1,
-       "printed": true,
-       "thumb": "preview/parts/K3-03.jpg",
-       "boards": [
-        "S2"
-       ]
-      },
-      {
-       "label": "K3-04",
-       "part": "bracket pair",
-       "w": "3",
-       "h": "3",
-       "qty": 3,
-       "printed": false,
-       "thumb": "preview/parts/K3-04.jpg",
-       "boards": [
-        "S1"
-       ]
-      }
-     ]
     }
    ],
-   "count": 50,
+   "count": 43,
    "own": 0
   }
  ],
@@ -3042,7 +3053,7 @@
    ],
    "file": "print/T5/T5-Team-5-board-3.pdf",
    "preview": "preview/T5-3.jpg",
-   "used": 86,
+   "used": 87,
    "items": [
     {
      "label": "G3-01",
@@ -3054,83 +3065,65 @@
      "h": 30.0
     },
     {
+     "label": "G1-11",
+     "piece": "G1",
+     "team": "T5",
+     "x": 17.35,
+     "y": 2.4,
+     "w": 19.8,
+     "h": 24.0
+    },
+    {
+     "label": "G1-11",
+     "piece": "G1",
+     "team": "T5",
+     "x": 17.35,
+     "y": 26.6,
+     "w": 24.0,
+     "h": 19.8
+    },
+    {
+     "label": "G1-11",
+     "piece": "G1",
+     "team": "T5",
+     "x": 37.35,
+     "y": 2.4,
+     "w": 19.8,
+     "h": 24.0
+    },
+    {
      "label": "G3-02",
      "piece": "G3",
      "team": "T5",
-     "x": 17.35,
-     "y": 2.85,
-     "w": 15.34,
-     "h": 30.0
+     "x": 41.55,
+     "y": 27.05,
+     "w": 30.0,
+     "h": 15.34
     },
     {
      "label": "G3-03",
      "piece": "G3",
      "team": "T5",
-     "x": 32.89,
+     "x": 57.35,
      "y": 2.85,
-     "w": 15.34,
-     "h": 30.0
+     "w": 30.0,
+     "h": 15.34
     },
     {
      "label": "G2-05",
      "piece": "G2",
      "team": "T5",
-     "x": 48.43,
-     "y": 2.85,
+     "x": 71.75,
+     "y": 18.84,
      "w": 19.0,
      "h": 19.0
-    },
-    {
-     "label": "G4-01",
-     "piece": "G4",
-     "team": "T5",
-     "x": 48.43,
-     "y": 22.5,
-     "w": 14.5,
-     "h": 24.0
-    },
-    {
-     "label": "G3-05",
-     "piece": "G3",
-     "team": "T5",
-     "x": 63.13,
-     "y": 22.5,
-     "w": 16.5,
-     "h": 17.75
-    },
-    {
-     "label": "G4-02",
-     "piece": "G4",
-     "team": "T5",
-     "x": 0.4,
-     "y": 33.5,
-     "w": 24.0,
-     "h": 11.84
-    },
-    {
-     "label": "G4-03",
-     "piece": "G4",
-     "team": "T5",
-     "x": 79.83,
-     "y": 2.85,
-     "w": 11.84,
-     "h": 24.0
-    },
-    {
-     "label": "G5-01",
-     "piece": "G5",
-     "team": "T5",
-     "x": 67.63,
-     "y": 2.85,
-     "w": 12.0,
-     "h": 18.0
     },
     {
      "label": "G4-05",
      "piece": "G4",
      "team": "T5",
-     "x": 79.83,
-     "y": 27.5,
+     "x": 0.4,
+     "y": 33.5,
      "w": 15.5,
      "h": 13.0
     },
@@ -3138,73 +3131,292 @@
      "label": "G5-02",
      "piece": "G5",
      "team": "T5",
-     "x": 24.6,
-     "y": 33.5,
+     "x": 71.75,
+     "y": 38.49,
      "w": 18.0,
      "h": 8.34
     },
     {
-     "label": "G4-10",
-     "piece": "G4",
-     "team": "T5",
-     "x": 63.13,
-     "y": 40.7,
-     "w": 22.75,
-     "h": 6.0
-    },
-    {
-     "label": "G2-13",
+     "label": "G2-09",
      "piece": "G2",
      "team": "T5",
-     "x": 24.6,
-     "y": 42.49,
-     "w": 18,
-     "h": 5
+     "x": 90.95,
+     "y": 2.4,
+     "w": 4,
+     "h": 17.58
     },
     {
-     "label": "G1-06",
-     "piece": "G1",
+     "label": "G3-04",
+     "piece": "G3",
      "team": "T5",
-     "x": 91.87,
+     "x": 90.95,
+     "y": 20.18,
+     "w": 4,
+     "h": 16.75
+    },
+    {
+     "label": "G3-08",
+     "piece": "G3",
+     "team": "T5",
+     "x": 41.55,
+     "y": 42.59,
+     "w": 16.49,
+     "h": 4
+    },
+    {
+     "label": "G5-04",
+     "piece": "G5",
+     "team": "T5",
+     "x": 58.24,
+     "y": 42.59,
+     "w": 12.0,
+     "h": 4
+    },
+    {
+     "label": "G5-06",
+     "piece": "G5",
+     "team": "T5",
+     "x": 87.55,
      "y": 2.85,
      "w": 3.0,
-     "h": 20.75
+     "h": 13.0
     },
     {
-     "label": "G4-04",
-     "piece": "G4",
+     "label": "G7-03",
+     "piece": "G7",
      "team": "T5",
-     "x": 42.8,
-     "y": 33.05,
-     "w": 4,
-     "h": 14.5
+     "x": 57.35,
+     "y": 18.84,
+     "w": 13,
+     "h": 3.0
+    },
+    {
+     "label": "G10-04",
+     "piece": "G10",
+     "team": "T5",
+     "x": 57.35,
+     "y": 22.49,
+     "w": 13,
+     "h": 3.0
     },
     {
      "label": "G10-03",
      "piece": "G10",
      "team": "T5",
-     "x": 86.08,
-     "y": 41.15,
-     "w": 7.75,
-     "h": 4.2
+     "x": 90.95,
+     "y": 37.58,
+     "w": 4.2,
+     "h": 7.75
+    },
+    {
+     "label": "G1-10",
+     "piece": "G1",
+     "team": "T5",
+     "x": 0.4,
+     "y": 46.79,
+     "w": 40.75,
+     "h": 0.75
+    }
+   ]
+  },
+  {
+   "id": "T5-4",
+   "kind": "own",
+   "teams": [
+    "Team 5"
+   ],
+   "file": "print/T5/T5-Team-5-board-4.pdf",
+   "preview": "preview/T5-4.jpg",
+   "used": 86,
+   "items": [
+    {
+     "label": "G4-01",
+     "piece": "G4",
+     "team": "T5",
+     "x": 0.4,
+     "y": 2.85,
+     "w": 14.5,
+     "h": 24.0
+    },
+    {
+     "label": "G2-14",
+     "piece": "G2",
+     "team": "T5",
+     "x": 0.4,
+     "y": 27.05,
+     "w": 18.0,
+     "h": 18.0
+    },
+    {
+     "label": "G2-14",
+     "piece": "G2",
+     "team": "T5",
+     "x": 15.1,
+     "y": 2.4,
+     "w": 18.0,
+     "h": 18.0
+    },
+    {
+     "label": "G2-14",
+     "piece": "G2",
+     "team": "T5",
+     "x": 18.6,
+     "y": 20.6,
+     "w": 18.0,
+     "h": 18.0
+    },
+    {
+     "label": "G3-05",
+     "piece": "G3",
+     "team": "T5",
+     "x": 33.3,
+     "y": 2.85,
+     "w": 17.75,
+     "h": 16.5
+    },
+    {
+     "label": "G4-02",
+     "piece": "G4",
+     "team": "T5",
+     "x": 36.8,
+     "y": 20.0,
+     "w": 11.84,
+     "h": 24.0
+    },
+    {
+     "label": "G4-03",
+     "piece": "G4",
+     "team": "T5",
+     "x": 48.84,
+     "y": 20.0,
+     "w": 11.84,
+     "h": 24.0
+    },
+    {
+     "label": "G3-11",
+     "piece": "G3",
+     "team": "T5",
+     "x": 51.25,
+     "y": 2.4,
+     "w": 15.6,
+     "h": 16.8
+    },
+    {
+     "label": "G3-11",
+     "piece": "G3",
+     "team": "T5",
+     "x": 60.88,
+     "y": 19.4,
+     "w": 15.6,
+     "h": 16.8
+    },
+    {
+     "label": "G3-11",
+     "piece": "G3",
+     "team": "T5",
+     "x": 67.05,
+     "y": 2.4,
+     "w": 15.6,
+     "h": 16.8
+    },
+    {
+     "label": "G5-01",
+     "piece": "G5",
+     "team": "T5",
+     "x": 82.85,
+     "y": 2.85,
+     "w": 12.0,
+     "h": 18.0
+    },
+    {
+     "label": "G4-11",
+     "piece": "G4",
+     "team": "T5",
+     "x": 76.68,
+     "y": 21.05,
+     "w": 14.4,
+     "h": 12.0
+    },
+    {
+     "label": "G4-11",
+     "piece": "G4",
+     "team": "T5",
+     "x": 76.68,
+     "y": 33.25,
+     "w": 14.4,
+     "h": 12.0
+    },
+    {
+     "label": "G5-03",
+     "piece": "G5",
+     "team": "T5",
+     "x": 18.6,
+     "y": 39.25,
+     "w": 18.0,
+     "h": 8.34
+    },
+    {
+     "label": "G5-05",
+     "piece": "G5",
+     "team": "T5",
+     "x": 60.88,
+     "y": 36.85,
+     "w": 13.0,
+     "h": 9.5
+    },
+    {
+     "label": "G1-06",
+     "piece": "G1",
+     "team": "T5",
+     "x": 91.28,
+     "y": 21.5,
+     "w": 3.0,
+     "h": 20.75
+    },
+    {
+     "label": "G1-10",
+     "piece": "G1",
+     "team": "T5",
+     "x": 36.8,
+     "y": 46.55,
+     "w": 40.75,
+     "h": 0.75
     },
     {
      "label": "G4-09",
      "piece": "G4",
      "team": "T5",
-     "x": 0.4,
-     "y": 45.54,
+     "x": 36.8,
+     "y": 44.2,
      "w": 11.58,
      "h": 2
+    },
+    {
+     "label": "G7-04",
+     "piece": "G7",
+     "team": "T5",
+     "x": 77.75,
+     "y": 45.9,
+     "w": 12.5,
+     "h": 1.5
     },
     {
      "label": "G5-09",
      "piece": "G5",
      "team": "T5",
-     "x": 86.08,
-     "y": 45.55,
+     "x": 48.58,
+     "y": 44.2,
      "w": 8.08,
      "h": 2
+    },
+    {
+     "label": "G2-12",
+     "piece": "G2",
+     "team": "T5",
+     "x": 15.1,
+     "y": 21.05,
+     "w": 3.2,
+     "h": 5
     }
    ]
   },
@@ -3219,8 +3431,8 @@
    "used": 88,
    "items": [
     {
-     "label": "C6-01",
-     "piece": "C6",
+     "label": "C5-01",
+     "piece": "C5",
      "team": "T2",
      "x": 0.4,
      "y": 2.85,
@@ -3366,8 +3578,8 @@
      "h": 6
     },
     {
-     "label": "C6-02",
-     "piece": "C6",
+     "label": "C5-02",
+     "piece": "C5",
      "team": "T2",
      "x": 49.6,
      "y": 10.3,
@@ -3429,8 +3641,8 @@
      "h": 19.09
     },
     {
-     "label": "C6-03",
-     "piece": "C6",
+     "label": "C5-03",
+     "piece": "C5",
      "team": "T2",
      "x": 88.3,
      "y": 35.24,
@@ -3438,8 +3650,8 @@
      "h": 11.84
     },
     {
-     "label": "C6-03",
-     "piece": "C6",
+     "label": "C5-03",
+     "piece": "C5",
      "team": "T2",
      "x": 72.4,
      "y": 27.57,
@@ -3447,8 +3659,8 @@
      "h": 4.6
     },
     {
-     "label": "C6-03",
-     "piece": "C6",
+     "label": "C5-03",
+     "piece": "C5",
      "team": "T2",
      "x": 73.64,
      "y": 32.82,
@@ -3456,8 +3668,8 @@
      "h": 4.6
     },
     {
-     "label": "C6-03",
-     "piece": "C6",
+     "label": "C5-03",
+     "piece": "C5",
      "team": "T2",
      "x": 61.64,
      "y": 10.75,
@@ -3465,8 +3677,8 @@
      "h": 4.6
     },
     {
-     "label": "C6-03",
-     "piece": "C6",
+     "label": "C5-03",
+     "piece": "C5",
      "team": "T2",
      "x": 61.64,
      "y": 16.0,
@@ -3474,8 +3686,8 @@
      "h": 4.6
     },
     {
-     "label": "C6-03",
-     "piece": "C6",
+     "label": "C5-03",
+     "piece": "C5",
      "team": "T2",
      "x": 73.68,
      "y": 10.75,
@@ -3483,8 +3695,8 @@
      "h": 4.6
     },
     {
-     "label": "C6-03",
-     "piece": "C6",
+     "label": "C5-03",
+     "piece": "C5",
      "team": "T2",
      "x": 73.68,
      "y": 16.0,
@@ -3492,8 +3704,8 @@
      "h": 4.6
     },
     {
-     "label": "C6-04",
-     "piece": "C6",
+     "label": "C5-04",
+     "piece": "C5",
      "team": "T2",
      "x": 73.64,
      "y": 38.07,
@@ -3585,8 +3797,8 @@
      "h": 1.5
     },
     {
-     "label": "C6-03",
-     "piece": "C6",
+     "label": "C5-03",
+     "piece": "C5",
      "team": "T2",
      "x": 88.3,
      "y": 2.85,
@@ -3594,8 +3806,8 @@
      "h": 11.84
     },
     {
-     "label": "C6-03",
-     "piece": "C6",
+     "label": "C5-03",
+     "piece": "C5",
      "team": "T2",
      "x": 48.4,
      "y": 11.45,
@@ -3603,8 +3815,8 @@
      "h": 11.84
     },
     {
-     "label": "C6-03",
-     "piece": "C6",
+     "label": "C5-03",
+     "piece": "C5",
      "team": "T2",
      "x": 48.6,
      "y": 23.94,
@@ -3612,8 +3824,8 @@
      "h": 11.84
     },
     {
-     "label": "C6-03",
-     "piece": "C6",
+     "label": "C5-03",
+     "piece": "C5",
      "team": "T2",
      "x": 53.2,
      "y": 11.45,
@@ -3639,8 +3851,8 @@
      "h": 1.5
     },
     {
-     "label": "C6-04",
-     "piece": "C6",
+     "label": "C5-04",
+     "piece": "C5",
      "team": "T2",
      "x": 48.6,
      "y": 36.43,
@@ -3648,8 +3860,8 @@
      "h": 3.6
     },
     {
-     "label": "C6-04",
-     "piece": "C6",
+     "label": "C5-04",
+     "piece": "C5",
      "team": "T2",
      "x": 53.4,
      "y": 23.94,
@@ -3657,8 +3869,8 @@
      "h": 11.84
     },
     {
-     "label": "C6-04",
-     "piece": "C6",
+     "label": "C5-04",
+     "piece": "C5",
      "team": "T2",
      "x": 57.2,
      "y": 23.94,
@@ -3666,8 +3878,8 @@
      "h": 11.84
     },
     {
-     "label": "C6-04",
-     "piece": "C6",
+     "label": "C5-04",
+     "piece": "C5",
      "team": "T2",
      "x": 58.0,
      "y": 19.64,
@@ -3675,8 +3887,8 @@
      "h": 3.6
     },
     {
-     "label": "C6-04",
-     "piece": "C6",
+     "label": "C5-04",
+     "piece": "C5",
      "team": "T2",
      "x": 48.6,
      "y": 40.68,
@@ -3684,8 +3896,8 @@
      "h": 3.6
     },
     {
-     "label": "C6-04",
-     "piece": "C6",
+     "label": "C5-04",
+     "piece": "C5",
      "team": "T2",
      "x": 60.64,
      "y": 36.43,
@@ -3693,8 +3905,8 @@
      "h": 3.6
     },
     {
-     "label": "C6-04",
-     "piece": "C6",
+     "label": "C5-04",
+     "piece": "C5",
      "team": "T2",
      "x": 61.0,
      "y": 23.89,
@@ -3702,8 +3914,8 @@
      "h": 11.84
     },
     {
-     "label": "C6-04",
-     "piece": "C6",
+     "label": "C5-04",
+     "piece": "C5",
      "team": "T2",
      "x": 64.8,
      "y": 23.89,
@@ -3711,8 +3923,8 @@
      "h": 11.84
     },
     {
-     "label": "C6-04",
-     "piece": "C6",
+     "label": "C5-04",
+     "piece": "C5",
      "team": "T2",
      "x": 68.6,
      "y": 23.89,
@@ -3720,8 +3932,8 @@
      "h": 11.84
     },
     {
-     "label": "C6-04",
-     "piece": "C6",
+     "label": "C5-04",
+     "piece": "C5",
      "team": "T2",
      "x": 70.04,
      "y": 19.64,
@@ -3882,13 +4094,12 @@
    "kind": "shared",
    "teams": [
     "Team 5",
-    "Team 2",
     "Team 1",
     "Team 4"
    ],
    "file": "print/shared/shared-board-S1.pdf",
    "preview": "preview/S1.jpg",
-   "used": 84,
+   "used": 86,
    "items": [
     {
      "label": "K1-01",
@@ -3900,11 +4111,29 @@
      "h": 37.5
     },
     {
+     "label": "G4-11",
+     "piece": "G4",
+     "team": "T5",
+     "x": 46.1,
+     "y": 2.4,
+     "w": 12.0,
+     "h": 14.4
+    },
+    {
+     "label": "G7-02",
+     "piece": "G7",
+     "team": "T5",
+     "x": 46.1,
+     "y": 17.45,
+     "w": 10.5,
+     "h": 10.5
+    },
+    {
      "label": "K1-03",
      "piece": "K1",
      "team": "T4",
      "x": 46.1,
-     "y": 2.85,
+     "y": 28.6,
      "w": 45.5,
      "h": 9.6
     },
@@ -3912,80 +4141,71 @@
      "label": "K1-02",
      "piece": "K1",
      "team": "T4",
-     "x": 46.1,
-     "y": 13.1,
+     "x": 56.8,
+     "y": 17.45,
      "w": 36,
      "h": 9.4
     },
     {
-     "label": "G5-03",
+     "label": "G5-11",
      "piece": "G5",
      "team": "T5",
-     "x": 82.3,
-     "y": 13.1,
-     "w": 8.34,
-     "h": 18.0
-    },
-    {
-     "label": "C4-03",
-     "piece": "C4",
-     "team": "T2",
      "x": 46.1,
-     "y": 31.75,
-     "w": 49,
-     "h": 3
+     "y": 38.4,
+     "w": 12.0,
+     "h": 8.4
     },
     {
-     "label": "K3-01",
-     "piece": "K3",
-     "team": "T4",
-     "x": 46.1,
-     "y": 23.15,
-     "w": 36,
-     "h": 3.5
+     "label": "G5-11",
+     "piece": "G5",
+     "team": "T5",
+     "x": 58.3,
+     "y": 38.4,
+     "w": 12.0,
+     "h": 8.4
     },
     {
-     "label": "K3-02",
-     "piece": "K3",
-     "team": "T4",
-     "x": 46.1,
-     "y": 26.85,
-     "w": 36,
-     "h": 3.5
+     "label": "G5-11",
+     "piece": "G5",
+     "team": "T5",
+     "x": 70.5,
+     "y": 38.4,
+     "w": 12.0,
+     "h": 8.4
     },
     {
-     "label": "K3-02",
-     "piece": "K3",
-     "team": "T4",
+     "label": "E7-03",
+     "piece": "E7",
+     "team": "T1",
+     "x": 82.7,
+     "y": 38.85,
+     "w": 9,
+     "h": 8.4
+    },
+    {
+     "label": "E7-04",
+     "piece": "E7",
+     "team": "T1",
+     "x": 58.3,
+     "y": 2.85,
+     "w": 8.4,
+     "h": 9
+    },
+    {
+     "label": "G4-10",
+     "piece": "G4",
+     "team": "T5",
      "x": 0.4,
      "y": 40.55,
-     "w": 36,
-     "h": 3.5
-    },
-    {
-     "label": "G5-05",
-     "piece": "G5",
-     "team": "T5",
-     "x": 46.1,
-     "y": 35.4,
-     "w": 13.0,
-     "h": 9.5
-    },
-    {
-     "label": "G7-02",
-     "piece": "G7",
-     "team": "T5",
-     "x": 59.3,
-     "y": 35.4,
-     "w": 10.5,
-     "h": 10.5
+     "w": 22.75,
+     "h": 6.0
     },
     {
      "label": "G5-10",
      "piece": "G5",
      "team": "T5",
-     "x": 70.0,
-     "y": 34.95,
+     "x": 23.35,
+     "y": 40.55,
      "w": 16.75,
      "h": 6.0
     },
@@ -3993,73 +4213,154 @@
      "label": "E2-04",
      "piece": "E2",
      "team": "T1",
-     "x": 70.0,
-     "y": 41.6,
+     "x": 66.9,
+     "y": 2.85,
      "w": 15.5,
      "h": 6
     },
     {
-     "label": "E7-03",
+     "label": "E2-05",
+     "piece": "E2",
+     "team": "T1",
+     "x": 82.6,
+     "y": 2.85,
+     "w": 6,
+     "h": 13.5
+    },
+    {
+     "label": "E7-02",
      "piece": "E7",
      "team": "T1",
-     "x": 86.95,
-     "y": 35.4,
-     "w": 8.4,
-     "h": 9
+     "x": 88.8,
+     "y": 2.85,
+     "w": 6,
+     "h": 10.8
     },
     {
-     "label": "E2-01",
+     "label": "E2-08",
      "piece": "E2",
      "team": "T1",
-     "x": 91.8,
-     "y": 2.85,
-     "w": 3,
-     "h": 24
+     "x": 66.9,
+     "y": 9.5,
+     "w": 8,
+     "h": 6
     },
     {
-     "label": "C1-02",
-     "piece": "C1",
-     "team": "T2",
-     "x": 0.4,
-     "y": 45.55,
-     "w": 48,
-     "h": 1.25
+     "label": "E6-04",
+     "piece": "E6",
+     "team": "T1",
+     "x": 75.1,
+     "y": 9.5,
+     "w": 5.68,
+     "h": 6
     },
     {
-     "label": "K2-17",
+     "label": "G10-02",
+     "piece": "G10",
+     "team": "T5",
+     "x": 58.3,
+     "y": 12.5,
+     "w": 5,
+     "h": 4
+    },
+    {
+     "label": "G10-02",
+     "piece": "G10",
+     "team": "T5",
+     "x": 40.3,
+     "y": 41.0,
+     "w": 5,
+     "h": 4
+    },
+    {
+     "label": "K2-25",
      "piece": "K2",
      "team": "T4",
-     "x": 36.6,
-     "y": 41.0,
-     "w": 8.9,
-     "h": 3.25
+     "x": 91.9,
+     "y": 27.5,
+     "w": 3.25,
+     "h": 11.4
     },
     {
-     "label": "K3-04",
-     "piece": "K3",
-     "team": "T4",
-     "x": 85.7,
-     "y": 44.6,
-     "w": 9,
-     "h": 3
-    },
-    {
-     "label": "E2-09",
-     "piece": "E2",
-     "team": "T1",
-     "x": 48.6,
-     "y": 45.55,
-     "w": 10,
-     "h": 2
+     "label": "G2-12",
+     "piece": "G2",
+     "team": "T5",
+     "x": 91.9,
+     "y": 39.55,
+     "w": 3.2,
+     "h": 5
     },
     {
      "label": "K2-30",
      "piece": "K2",
      "team": "T4",
-     "x": 90.84,
-     "y": 27.5,
+     "x": 63.5,
+     "y": 12.5,
      "w": 2.95,
      "h": 3.45
+    },
+    {
+     "label": "E8-03",
+     "piece": "E8",
+     "team": "T1",
+     "x": 93.0,
+     "y": 13.85,
+     "w": 2.5,
+     "h": 6
+    },
+    {
+     "label": "K2-20",
+     "piece": "K2",
+     "team": "T4",
+     "x": 88.8,
+     "y": 14.3,
+     "w": 3.45,
+     "h": 2.45
+    },
+    {
+     "label": "K2-22",
+     "piece": "K2",
+     "team": "T4",
+     "x": 93.0,
+     "y": 20.5,
+     "w": 2.45,
+     "h": 3.2
+    },
+    {
+     "label": "K2-08",
+     "piece": "K2",
+     "team": "T4",
+     "x": 91.9,
+     "y": 45.2,
+     "w": 2.95,
+     "h": 2.2
+    },
+    {
+     "label": "K2-18",
+     "piece": "K2",
+     "team": "T4",
+     "x": 93.0,
+     "y": 24.35,
+     "w": 2.2,
+     "h": 2.45
+    },
+    {
+     "label": "G1-10",
+     "piece": "G1",
+     "team": "T5",
+     "x": 0.4,
+     "y": 46.75,
+     "w": 40.75,
+     "h": 0.75
+    },
+    {
+     "label": "G2-10",
+     "piece": "G2",
+     "team": "T5",
+     "x": 56.8,
+     "y": 27.05,
+     "w": 34.75,
+     "h": 0.75
     }
    ]
   },
@@ -4074,149 +4375,41 @@
    ],
    "file": "print/shared/shared-board-S2.pdf",
    "preview": "preview/S2.jpg",
-   "used": 61,
+   "used": 50,
    "items": [
     {
-     "label": "E2-05",
-     "piece": "E2",
-     "team": "T1",
-     "x": 0.4,
-     "y": 2.85,
-     "w": 6,
-     "h": 13.5
-    },
-    {
-     "label": "E7-04",
-     "piece": "E7",
-     "team": "T1",
-     "x": 0.4,
-     "y": 17.0,
-     "w": 8.4,
-     "h": 9
-    },
-    {
-     "label": "G2-09",
+     "label": "G2-13",
      "piece": "G2",
      "team": "T5",
      "x": 0.4,
-     "y": 26.2,
-     "w": 4,
-     "h": 17.58
-    },
-    {
-     "label": "G3-04",
-     "piece": "G3",
-     "team": "T5",
-     "x": 4.6,
-     "y": 26.2,
-     "w": 4,
-     "h": 16.75
-    },
-    {
-     "label": "E2-02",
-     "piece": "E2",
-     "team": "T1",
-     "x": 0.4,
-     "y": 44.43,
-     "w": 22,
-     "h": 3
-    },
-    {
-     "label": "G3-08",
-     "piece": "G3",
-     "team": "T5",
-     "x": 8.8,
-     "y": 26.2,
-     "w": 4,
-     "h": 16.49
-    },
-    {
-     "label": "E7-02",
-     "piece": "E7",
-     "team": "T1",
-     "x": 6.6,
      "y": 2.85,
-     "w": 6,
-     "h": 10.8
-    },
-    {
-     "label": "G3-09",
-     "piece": "G3",
-     "team": "T5",
-     "x": 9.0,
-     "y": 13.85,
-     "w": 15.08,
-     "h": 4
-    },
-    {
-     "label": "G2-07",
-     "piece": "G2",
-     "team": "T5",
-     "x": 9.0,
-     "y": 18.5,
-     "w": 18.84,
-     "h": 3.0
-    },
-    {
-     "label": "E6-03",
-     "piece": "E6",
-     "team": "T1",
-     "x": 9.0,
-     "y": 22.15,
-     "w": 18.5,
-     "h": 3
-    },
-    {
-     "label": "G3-06",
-     "piece": "G3",
-     "team": "T5",
-     "x": 13.0,
-     "y": 25.8,
-     "w": 3.0,
-     "h": 17.75
-    },
-    {
-     "label": "E3-05",
-     "piece": "E3",
-     "team": "T1",
-     "x": 24.28,
-     "y": 2.85,
-     "w": 4,
-     "h": 13
+     "w": 5,
+     "h": 18
     },
     {
      "label": "K2-13",
      "piece": "K2",
      "team": "T4",
-     "x": 12.8,
-     "y": 2.85,
-     "w": 10.9,
-     "h": 4.75
+     "x": 0.4,
+     "y": 21.5,
+     "w": 4.75,
+     "h": 10.9
     },
     {
      "label": "K2-33",
      "piece": "K2",
      "team": "T4",
-     "x": 12.8,
-     "y": 8.25,
-     "w": 10.9,
-     "h": 4.75
-    },
-    {
-     "label": "E3-06",
-     "piece": "E3",
-     "team": "T1",
-     "x": 16.2,
-     "y": 25.8,
-     "w": 4,
-     "h": 12.84
+     "x": 0.4,
+     "y": 33.05,
+     "w": 4.75,
+     "h": 10.9
     },
     {
      "label": "K2-11",
      "piece": "K2",
      "team": "T4",
-     "x": 20.4,
-     "y": 25.8,
+     "x": 5.35,
+     "y": 21.5,
      "w": 4.75,
      "h": 10.4
     },
@@ -4224,70 +4417,88 @@
      "label": "K2-31",
      "piece": "K2",
      "team": "T4",
-     "x": 20.4,
-     "y": 36.85,
-     "w": 10.9,
-     "h": 4.5
+     "x": 5.35,
+     "y": 32.55,
+     "w": 4.5,
+     "h": 10.9
     },
     {
-     "label": "G3-07",
+     "label": "K2-35",
+     "piece": "K2",
+     "team": "T4",
+     "x": 10.05,
+     "y": 32.55,
+     "w": 4.25,
+     "h": 9.9
+    },
+    {
+     "label": "G3-09",
      "piece": "G3",
      "team": "T5",
-     "x": 22.6,
-     "y": 42.0,
-     "w": 16.34,
-     "h": 3.0
+     "x": 10.05,
+     "y": 42.65,
+     "w": 15.08,
+     "h": 4
     },
     {
-     "label": "G5-04",
-     "piece": "G5",
+     "label": "G4-04",
+     "piece": "G4",
      "team": "T5",
-     "x": 27.7,
-     "y": 21.7,
+     "x": 5.6,
+     "y": 2.4,
      "w": 4,
-     "h": 12.0
+     "h": 14.5
     },
     {
-     "label": "E2-08",
-     "piece": "E2",
+     "label": "E3-05",
+     "piece": "E3",
      "team": "T1",
-     "x": 31.5,
-     "y": 34.35,
-     "w": 8,
-     "h": 6
+     "x": 9.8,
+     "y": 2.85,
+     "w": 4,
+     "h": 13
+    },
+    {
+     "label": "E3-06",
+     "piece": "E3",
+     "team": "T1",
+     "x": 9.8,
+     "y": 16.5,
+     "w": 12.84,
+     "h": 4
     },
     {
      "label": "E3-03",
      "piece": "E3",
      "team": "T1",
-     "x": 28.04,
-     "y": 16.05,
-     "w": 12,
-     "h": 4
+     "x": 14.0,
+     "y": 2.4,
+     "w": 4,
+     "h": 12
     },
     {
-     "label": "C3-05",
-     "piece": "C3",
-     "team": "T2",
-     "x": 28.04,
-     "y": 20.25,
-     "w": 47.74,
-     "h": 1
+     "label": "E8-01",
+     "piece": "E8",
+     "team": "T1",
+     "x": 10.3,
+     "y": 21.15,
+     "w": 4,
+     "h": 6
     },
     {
-     "label": "G4-06",
-     "piece": "G4",
-     "team": "T5",
-     "x": 40.24,
-     "y": 2.85,
-     "w": 3.0,
-     "h": 15.5
+     "label": "K2-01",
+     "piece": "K2",
+     "team": "T4",
+     "x": 10.3,
+     "y": 27.8,
+     "w": 9.9,
+     "h": 4.0
     },
     {
      "label": "K2-39",
      "piece": "K2",
      "team": "T4",
-     "x": 28.48,
+     "x": 18.2,
      "y": 2.85,
      "w": 3.75,
      "h": 11.9
@@ -4296,458 +4507,242 @@
      "label": "K2-19",
      "piece": "K2",
      "team": "T4",
-     "x": 31.9,
-     "y": 21.9,
+     "x": 22.15,
+     "y": 2.85,
      "w": 3.75,
      "h": 11.4
-    },
-    {
-     "label": "K2-35",
-     "piece": "K2",
-     "team": "T4",
-     "x": 35.85,
-     "y": 21.9,
-     "w": 4.25,
-     "h": 9.9
     },
     {
      "label": "K2-21",
      "piece": "K2",
      "team": "T4",
-     "x": 32.43,
-     "y": 2.85,
-     "w": 3.75,
-     "h": 10.9
+     "x": 14.5,
+     "y": 21.15,
+     "w": 10.9,
+     "h": 3.75
     },
     {
-     "label": "K2-01",
+     "label": "K2-27",
      "piece": "K2",
      "team": "T4",
-     "x": 39.14,
-     "y": 41.0,
-     "w": 9.9,
-     "h": 4.0
+     "x": 22.84,
+     "y": 14.9,
+     "w": 11.4,
+     "h": 3.25
     },
     {
-     "label": "G5-06",
-     "piece": "G5",
-     "team": "T5",
-     "x": 36.38,
+     "label": "K2-15",
+     "piece": "K2",
+     "team": "T4",
+     "x": 14.5,
+     "y": 32.45,
+     "w": 3.25,
+     "h": 9.9
+    },
+    {
+     "label": "K2-03",
+     "piece": "K2",
+     "team": "T4",
+     "x": 17.95,
+     "y": 32.45,
+     "w": 3.25,
+     "h": 9.4
+    },
+    {
+     "label": "K2-17",
+     "piece": "K2",
+     "team": "T4",
+     "x": 26.1,
      "y": 2.85,
-     "w": 3.0,
-     "h": 13.0
+     "w": 3.25,
+     "h": 8.9
     },
     {
-     "label": "G7-03",
-     "piece": "G7",
+     "label": "G2-12",
+     "piece": "G2",
      "team": "T5",
-     "x": 43.44,
-     "y": 2.85,
-     "w": 3.0,
-     "h": 13
+     "x": 20.4,
+     "y": 25.55,
+     "w": 3.2,
+     "h": 5
     },
     {
-     "label": "G10-04",
-     "piece": "G10",
+     "label": "G2-12",
+     "piece": "G2",
      "team": "T5",
-     "x": 43.44,
-     "y": 16.5,
-     "w": 13,
+     "x": 21.4,
+     "y": 31.2,
+     "w": 3.2,
+     "h": 5
+    },
+    {
+     "label": "G2-12",
+     "piece": "G2",
+     "team": "T5",
+     "x": 23.8,
+     "y": 25.55,
+     "w": 3.2,
+     "h": 5
+    },
+    {
+     "label": "G2-12",
+     "piece": "G2",
+     "team": "T5",
+     "x": 21.4,
+     "y": 36.85,
+     "w": 3.2,
+     "h": 5
+    },
+    {
+     "label": "G2-07",
+     "piece": "G2",
+     "team": "T5",
+     "x": 25.6,
+     "y": 18.8,
+     "w": 18.84,
+     "h": 3.0
+    },
+    {
+     "label": "G3-06",
+     "piece": "G3",
+     "team": "T5",
+     "x": 27.2,
+     "y": 22.45,
+     "w": 3.0,
+     "h": 17.75
+    },
+    {
+     "label": "G3-07",
+     "piece": "G3",
+     "team": "T5",
+     "x": 25.33,
+     "y": 40.85,
+     "w": 16.34,
+     "h": 3.0
+    },
+    {
+     "label": "G4-06",
+     "piece": "G4",
+     "team": "T5",
+     "x": 25.33,
+     "y": 44.5,
+     "w": 15.5,
      "h": 3.0
     },
     {
      "label": "G4-07",
      "piece": "G4",
      "team": "T5",
-     "x": 46.64,
-     "y": 2.85,
-     "w": 3.0,
-     "h": 12.84
-    },
-    {
-     "label": "K2-29",
-     "piece": "K2",
-     "team": "T4",
-     "x": 49.84,
-     "y": 2.85,
-     "w": 3.0,
-     "h": 12.4
-    },
-    {
-     "label": "K2-25",
-     "piece": "K2",
-     "team": "T4",
-     "x": 53.04,
-     "y": 2.85,
-     "w": 3.25,
-     "h": 11.4
-    },
-    {
-     "label": "K2-27",
-     "piece": "K2",
-     "team": "T4",
-     "x": 56.49,
-     "y": 2.85,
-     "w": 3.25,
-     "h": 11.4
-    },
-    {
-     "label": "K3-03",
-     "piece": "K3",
-     "team": "T4",
-     "x": 35.85,
-     "y": 32.45,
-     "w": 36,
-     "h": 1
-    },
-    {
-     "label": "E6-04",
-     "piece": "E6",
-     "team": "T1",
-     "x": 39.7,
-     "y": 34.1,
-     "w": 5.68,
-     "h": 6
-    },
-    {
-     "label": "K2-15",
-     "piece": "K2",
-     "team": "T4",
-     "x": 40.3,
-     "y": 21.9,
-     "w": 3.25,
-     "h": 9.9
-    },
-    {
-     "label": "K2-09",
-     "piece": "K2",
-     "team": "T4",
-     "x": 49.24,
-     "y": 34.1,
-     "w": 2.75,
-     "h": 11.4
-    },
-    {
-     "label": "E2-06",
-     "piece": "E2",
-     "team": "T1",
-     "x": 59.94,
-     "y": 2.85,
-     "w": 2,
-     "h": 15.5
-    },
-    {
-     "label": "G1-10",
-     "piece": "G1",
-     "team": "T5",
-     "x": 22.6,
-     "y": 45.7,
-     "w": 40.75,
-     "h": 0.75
-    },
-    {
-     "label": "G1-10",
-     "piece": "G1",
-     "team": "T5",
-     "x": 22.6,
-     "y": 46.65,
-     "w": 40.75,
-     "h": 0.75
-    },
-    {
-     "label": "G1-10",
-     "piece": "G1",
-     "team": "T5",
-     "x": 52.19,
-     "y": 33.65,
-     "w": 40.75,
-     "h": 0.75
-    },
-    {
-     "label": "K2-03",
-     "piece": "K2",
-     "team": "T4",
-     "x": 43.75,
-     "y": 21.9,
-     "w": 3.25,
-     "h": 9.4
+     "x": 41.03,
+     "y": 44.5,
+     "w": 12.84,
+     "h": 3.0
     },
     {
      "label": "G5-07",
      "piece": "G5",
      "team": "T5",
-     "x": 47.2,
-     "y": 21.9,
-     "w": 3.0,
-     "h": 9.34
+     "x": 0.4,
+     "y": 44.6,
+     "w": 9.34,
+     "h": 3.0
     },
     {
-     "label": "K2-07",
+     "label": "C4-03",
+     "piece": "C4",
+     "team": "T2",
+     "x": 44.64,
+     "y": 2.85,
+     "w": 49,
+     "h": 3
+    },
+    {
+     "label": "E2-01",
+     "piece": "E2",
+     "team": "T1",
+     "x": 29.55,
+     "y": 6.5,
+     "w": 24,
+     "h": 3
+    },
+    {
+     "label": "E2-02",
+     "piece": "E2",
+     "team": "T1",
+     "x": 29.55,
+     "y": 10.15,
+     "w": 22,
+     "h": 3
+    },
+    {
+     "label": "E6-03",
+     "piece": "E6",
+     "team": "T1",
+     "x": 34.44,
+     "y": 13.8,
+     "w": 18.5,
+     "h": 3
+    },
+    {
+     "label": "K2-29",
      "piece": "K2",
      "team": "T4",
-     "x": 50.4,
-     "y": 21.9,
-     "w": 2.75,
-     "h": 9.9
-    },
-    {
-     "label": "G2-10",
-     "piece": "G2",
-     "team": "T5",
-     "x": 56.64,
-     "y": 18.55,
-     "w": 34.75,
-     "h": 0.75
-    },
-    {
-     "label": "G2-10",
-     "piece": "G2",
-     "team": "T5",
-     "x": 93.14,
-     "y": 2.4,
-     "w": 0.75,
-     "h": 34.75
-    },
-    {
-     "label": "G2-10",
-     "piece": "G2",
-     "team": "T5",
-     "x": 94.09,
-     "y": 2.4,
-     "w": 0.75,
-     "h": 34.75
-    },
-    {
-     "label": "G2-10",
-     "piece": "G2",
-     "team": "T5",
-     "x": 53.35,
-     "y": 21.45,
-     "w": 34.75,
-     "h": 0.75
-    },
-    {
-     "label": "G2-10",
-     "piece": "G2",
-     "team": "T5",
-     "x": 53.35,
-     "y": 22.4,
-     "w": 34.75,
-     "h": 0.75
-    },
-    {
-     "label": "G2-10",
-     "piece": "G2",
-     "team": "T5",
-     "x": 53.35,
-     "y": 23.35,
-     "w": 34.75,
-     "h": 0.75
-    },
-    {
-     "label": "G2-10",
-     "piece": "G2",
-     "team": "T5",
-     "x": 53.35,
-     "y": 24.3,
-     "w": 34.75,
-     "h": 0.75
-    },
-    {
-     "label": "G2-10",
-     "piece": "G2",
-     "team": "T5",
-     "x": 53.35,
-     "y": 25.25,
-     "w": 34.75,
-     "h": 0.75
+     "x": 29.55,
+     "y": 2.85,
+     "w": 12.4,
+     "h": 3.0
     },
     {
      "label": "K2-23",
      "piece": "K2",
      "team": "T4",
-     "x": 63.55,
-     "y": 37.8,
-     "w": 3.0,
-     "h": 8.4
-    },
-    {
-     "label": "K2-37",
-     "piece": "K2",
-     "team": "T4",
-     "x": 52.19,
-     "y": 35.05,
-     "w": 2.5,
-     "h": 9.9
-    },
-    {
-     "label": "E2-03",
-     "piece": "E2",
-     "team": "T1",
-     "x": 54.89,
-     "y": 35.05,
-     "w": 24,
-     "h": 1
-    },
-    {
-     "label": "E8-01",
-     "piece": "E8",
-     "team": "T1",
-     "x": 88.3,
-     "y": 19.95,
-     "w": 4,
-     "h": 6
-    },
-    {
-     "label": "K2-05",
-     "piece": "K2",
-     "team": "T4",
-     "x": 66.75,
-     "y": 37.8,
-     "w": 2.5,
-     "h": 9.4
-    },
-    {
-     "label": "E3-07",
-     "piece": "E3",
-     "team": "T1",
-     "x": 79.09,
-     "y": 34.6,
-     "w": 2,
-     "h": 11.74
-    },
-    {
-     "label": "E3-08",
-     "piece": "E3",
-     "team": "T1",
-     "x": 81.29,
-     "y": 34.6,
-     "w": 11.58,
-     "h": 2
-    },
-    {
-     "label": "G10-02",
-     "piece": "G10",
-     "team": "T5",
-     "x": 53.35,
-     "y": 26.65,
-     "w": 4,
-     "h": 5
-    },
-    {
-     "label": "G10-02",
-     "piece": "G10",
-     "team": "T5",
-     "x": 57.55,
-     "y": 26.65,
-     "w": 4,
-     "h": 5
-    },
-    {
-     "label": "G7-04",
-     "piece": "G7",
-     "team": "T5",
-     "x": 81.29,
-     "y": 37.8,
-     "w": 12.5,
-     "h": 1.5
-    },
-    {
-     "label": "G2-12",
-     "piece": "G2",
-     "team": "T5",
-     "x": 61.75,
-     "y": 26.65,
-     "w": 3.2,
-     "h": 5
-    },
-    {
-     "label": "G2-12",
-     "piece": "G2",
-     "team": "T5",
-     "x": 65.15,
-     "y": 26.65,
-     "w": 3.2,
-     "h": 5
-    },
-    {
-     "label": "G2-12",
-     "piece": "G2",
-     "team": "T5",
-     "x": 68.55,
-     "y": 26.65,
-     "w": 3.2,
-     "h": 5
-    },
-    {
-     "label": "G2-12",
-     "piece": "G2",
-     "team": "T5",
-     "x": 71.95,
-     "y": 26.65,
-     "w": 3.2,
-     "h": 5
-    },
-    {
-     "label": "G2-12",
-     "piece": "G2",
-     "team": "T5",
-     "x": 45.58,
-     "y": 34.1,
-     "w": 3.2,
-     "h": 5
-    },
-    {
-     "label": "G2-12",
-     "piece": "G2",
-     "team": "T5",
-     "x": 88.3,
-     "y": 26.6,
-     "w": 3.2,
-     "h": 5
-    },
-    {
-     "label": "E8-03",
-     "piece": "E8",
-     "team": "T1",
-     "x": 75.35,
-     "y": 26.2,
-     "w": 2.5,
-     "h": 6
+     "x": 51.75,
+     "y": 10.15,
+     "w": 8.4,
+     "h": 3.0
     },
     {
      "label": "K2-40",
      "piece": "K2",
      "team": "T4",
-     "x": 56.64,
-     "y": 14.9,
-     "w": 2.95,
-     "h": 3.2
-    },
-    {
-     "label": "E8-02",
-     "piece": "E8",
-     "team": "T1",
-     "x": 16.2,
-     "y": 39.29,
-     "w": 4,
-     "h": 2.34
+     "x": 53.75,
+     "y": 6.5,
+     "w": 3.2,
+     "h": 2.95
     },
     {
      "label": "K2-10",
      "piece": "K2",
      "team": "T4",
-     "x": 78.05,
-     "y": 26.65,
+     "x": 57.15,
+     "y": 6.5,
      "w": 2.95,
      "h": 2.95
+    },
+    {
+     "label": "K2-09",
+     "piece": "K2",
+     "team": "T4",
+     "x": 60.3,
+     "y": 6.5,
+     "w": 11.4,
+     "h": 2.75
+    },
+    {
+     "label": "K2-07",
+     "piece": "K2",
+     "team": "T4",
+     "x": 30.4,
+     "y": 22.45,
+     "w": 2.75,
+     "h": 9.9
     },
     {
      "label": "K2-26",
      "piece": "K2",
      "team": "T4",
-     "x": 78.05,
-     "y": 30.25,
+     "x": 5.6,
+     "y": 17.55,
      "w": 2.7,
      "h": 3.2
     },
@@ -4755,53 +4750,53 @@
      "label": "K2-28",
      "piece": "K2",
      "team": "T4",
-     "x": 80.95,
-     "y": 30.25,
+     "x": 30.4,
+     "y": 33.0,
      "w": 2.7,
      "h": 3.2
-    },
-    {
-     "label": "K2-20",
-     "piece": "K2",
-     "team": "T4",
-     "x": 81.2,
-     "y": 26.65,
-     "w": 3.45,
-     "h": 2.45
     },
     {
      "label": "K2-14",
      "piece": "K2",
      "team": "T4",
-     "x": 84.85,
-     "y": 26.65,
-     "w": 2.95,
-     "h": 2.7
+     "x": 30.4,
+     "y": 36.85,
+     "w": 2.7,
+     "h": 2.95
     },
     {
      "label": "K2-32",
      "piece": "K2",
      "team": "T4",
-     "x": 83.85,
-     "y": 30.0,
+     "x": 33.3,
+     "y": 33.0,
      "w": 2.7,
      "h": 2.95
     },
     {
-     "label": "K2-22",
+     "label": "K2-37",
      "piece": "K2",
      "team": "T4",
-     "x": 81.29,
-     "y": 39.95,
-     "w": 2.45,
-     "h": 3.2
+     "x": 33.35,
+     "y": 22.45,
+     "w": 2.5,
+     "h": 9.9
+    },
+    {
+     "label": "K2-05",
+     "piece": "K2",
+     "team": "T4",
+     "x": 36.05,
+     "y": 22.45,
+     "w": 2.5,
+     "h": 9.4
     },
     {
      "label": "K2-34",
      "piece": "K2",
      "team": "T4",
-     "x": 81.29,
-     "y": 43.8,
+     "x": 33.3,
+     "y": 36.6,
      "w": 2.45,
      "h": 3.2
     },
@@ -4809,8 +4804,8 @@
      "label": "K2-12",
      "piece": "K2",
      "team": "T4",
-     "x": 83.94,
-     "y": 39.95,
+     "x": 35.95,
+     "y": 36.6,
      "w": 2.45,
      "h": 2.95
     },
@@ -4818,8 +4813,8 @@
      "label": "K2-02",
      "piece": "K2",
      "team": "T4",
-     "x": 83.94,
-     "y": 43.55,
+     "x": 36.2,
+     "y": 32.5,
      "w": 2.45,
      "h": 2.7
     },
@@ -4827,8 +4822,8 @@
      "label": "K2-36",
      "piece": "K2",
      "team": "T4",
-     "x": 86.59,
-     "y": 39.95,
+     "x": 38.6,
+     "y": 35.85,
      "w": 2.45,
      "h": 2.7
     },
@@ -4836,44 +4831,35 @@
      "label": "K2-38",
      "piece": "K2",
      "team": "T4",
-     "x": 86.59,
-     "y": 43.3,
+     "x": 38.75,
+     "y": 22.45,
      "w": 2.45,
      "h": 2.7
     },
     {
-     "label": "K2-08",
-     "piece": "K2",
-     "team": "T4",
-     "x": 89.24,
-     "y": 39.95,
-     "w": 2.95,
-     "h": 2.2
+     "label": "E8-02",
+     "piece": "E8",
+     "team": "T1",
+     "x": 38.75,
+     "y": 25.8,
+     "w": 2.34,
+     "h": 4
     },
     {
      "label": "K2-16",
      "piece": "K2",
      "team": "T4",
-     "x": 92.39,
-     "y": 39.95,
-     "w": 2.95,
-     "h": 2.2
-    },
-    {
-     "label": "E2-10",
-     "piece": "E2",
-     "team": "T1",
-     "x": 25.35,
-     "y": 25.8,
-     "w": 2,
-     "h": 3
+     "x": 24.8,
+     "y": 31.2,
+     "w": 2.2,
+     "h": 2.95
     },
     {
      "label": "K2-04",
      "piece": "K2",
      "team": "T4",
-     "x": 89.24,
-     "y": 42.8,
+     "x": 24.8,
+     "y": 34.8,
      "w": 2.2,
      "h": 2.7
     },
@@ -4881,28 +4867,154 @@
      "label": "K2-06",
      "piece": "K2",
      "team": "T4",
-     "x": 91.64,
-     "y": 42.8,
-     "w": 2.7,
-     "h": 2.2
-    },
-    {
-     "label": "K2-18",
-     "piece": "K2",
-     "team": "T4",
-     "x": 54.89,
-     "y": 36.7,
-     "w": 2.45,
-     "h": 2.2
+     "x": 42.15,
+     "y": 2.85,
+     "w": 2.2,
+     "h": 2.7
     },
     {
      "label": "K2-24",
      "piece": "K2",
      "team": "T4",
-     "x": 57.54,
-     "y": 36.7,
+     "x": 38.85,
+     "y": 30.45,
      "w": 2.2,
      "h": 2.2
+    },
+    {
+     "label": "E2-06",
+     "piece": "E2",
+     "team": "T1",
+     "x": 41.4,
+     "y": 22.45,
+     "w": 2,
+     "h": 15.5
+    },
+    {
+     "label": "E3-07",
+     "piece": "E3",
+     "team": "T1",
+     "x": 41.25,
+     "y": 38.15,
+     "w": 11.74,
+     "h": 2
+    },
+    {
+     "label": "E3-08",
+     "piece": "E3",
+     "team": "T1",
+     "x": 41.87,
+     "y": 40.35,
+     "w": 11.58,
+     "h": 2
+    },
+    {
+     "label": "E2-09",
+     "piece": "E2",
+     "team": "T1",
+     "x": 43.6,
+     "y": 22.45,
+     "w": 2,
+     "h": 10
+    },
+    {
+     "label": "E2-10",
+     "piece": "E2",
+     "team": "T1",
+     "x": 44.64,
+     "y": 17.45,
+     "w": 2,
+     "h": 3
+    },
+    {
+     "label": "C1-02",
+     "piece": "C1",
+     "team": "T2",
+     "x": 46.84,
+     "y": 17.45,
+     "w": 48,
+     "h": 1.25
+    },
+    {
+     "label": "C3-05",
+     "piece": "C3",
+     "team": "T2",
+     "x": 44.64,
+     "y": 20.65,
+     "w": 47.74,
+     "h": 1
+    },
+    {
+     "label": "E2-03",
+     "piece": "E2",
+     "team": "T1",
+     "x": 46.84,
+     "y": 19.35,
+     "w": 24,
+     "h": 1
+    },
+    {
+     "label": "G2-10",
+     "piece": "G2",
+     "team": "T5",
+     "x": 60.35,
+     "y": 9.45,
+     "w": 34.75,
+     "h": 0.75
+    },
+    {
+     "label": "G2-10",
+     "piece": "G2",
+     "team": "T5",
+     "x": 60.35,
+     "y": 10.4,
+     "w": 34.75,
+     "h": 0.75
+    },
+    {
+     "label": "G2-10",
+     "piece": "G2",
+     "team": "T5",
+     "x": 60.35,
+     "y": 11.35,
+     "w": 34.75,
+     "h": 0.75
+    },
+    {
+     "label": "G2-10",
+     "piece": "G2",
+     "team": "T5",
+     "x": 60.35,
+     "y": 12.3,
+     "w": 34.75,
+     "h": 0.75
+    },
+    {
+     "label": "G2-10",
+     "piece": "G2",
+     "team": "T5",
+     "x": 60.35,
+     "y": 13.25,
+     "w": 34.75,
+     "h": 0.75
+    },
+    {
+     "label": "G2-10",
+     "piece": "G2",
+     "team": "T5",
+     "x": 41.87,
+     "y": 42.55,
+     "w": 34.75,
+     "h": 0.75
+    },
+    {
+     "label": "G2-10",
+     "piece": "G2",
+     "team": "T5",
+     "x": 53.14,
+     "y": 14.2,
+     "w": 34.75,
+     "h": 0.75
     }
    ]
   }
@@ -4911,6 +5023,6 @@
   96.0,
   48.0
  ],
- "total": 9,
+ "total": 10,
  "area_used": 81
 }

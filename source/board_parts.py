@@ -69,7 +69,7 @@ for key, nm, W, D, H, nwin, sc, s in HOUSES:
                   'Glue the corner strips into L shapes (2 strips each). Glue the two side walls to the front wall, with an L in each corner. The back stays open (it stands against the wall): glue the 2 back braces across the back, one at the top and one at the bottom.',
                   'Glue the stiffener ring inside, 1 in below the top edge' + (' and one more at half height.' if H > 24 else '.'),
                   'Glue the roof on top (it overhangs ½ in all round), then the four roof edges standing up on the roof.',
-                  'Stand the house on its plywood base and fix it with 4 small screws through the corner strips, or glue.']
+                  'Glue the 3 base layers flat (books on top, 1 hour), then glue the house on the base.']
     CHECK[key] = [f'Height {H/12:.1f} ft, walls straight and square', 'All windows open (light passes through)', 'Roof flat, edges glued, no gaps at the corners']
 STEPS['G2'] = STEPS['G2'][:5] + ['Build the outside stair: cut the stair rectangle in two along the stepped line (printed side faces out, plain side against the house), glue the 6 steps and 6 risers between them, then glue the stair against the side wall up to the upper door.', STEPS['G2'][5]]
 def stairline(N, r, h):
@@ -107,7 +107,7 @@ STEPS['G10'] = ['Glue the counter: front, 2 sides, then the top.', 'Make 2 posts
 CHECK['G10'] = ['Stands without wobbling', 'About 1 ft 6 in tall with the awning']
 
 # ---------------- TEAM 2 · C guest room, N wall and pond ----------------
-NAMES.update({'C1': 'Floor tray', 'C2': 'Two posts', 'C3': 'Back wall and side walls', 'C4': 'Roof with a low edge', 'C6': 'Outside stair'})
+NAMES.update({'C1': 'Floor tray', 'C2': 'Two posts', 'C3': 'Back wall and side walls', 'C4': 'Roof with a low edge', 'C5': 'Outside stair'})
 add('C1', 'tray floor (glue on the plywood base)', 47.8, 23.8, 'floor', sc=2.5)
 add('C1', 'tray rim, long', 48, 1.25, 'house', qty=2, sc=2.5)
 add('C1', 'tray rim, short', 23.84, 1.25, 'house', qty=2, sc=2.5)
@@ -140,13 +140,13 @@ line = [(48, 0)]
 for i in range(11): line += [(48 - R6 * (i + 1) + R6, 3.59 * i), (48 - R6 * (i + 1) + R6, 3.59 * (i + 1))]
 # rectangle 52.36 x 39.5: printed outer side (lower right, high end on the right) and the plain inner side (upper left), cut apart along the steps
 A = [(R6, 39.5), (48 + R6, 39.5)] + [(x + R6 - R6 + R6, y) for x, y in []]
-add('C6', 'stair sides: printed outer side + plain inner side (cut apart along the steps)', 48 + R6, 39.5, 'stone', sc=2.2,
+add('C5', 'stair sides: printed outer side + plain inner side (cut apart along the steps)', 48 + R6, 39.5, 'stone', sc=2.2,
     marks=[('stairs', [(x + R6, y) for x, y in prof[2:]] + [(R6, 39.5)])])
-add('C6', 'cross brace inside the stair', 11.84, 3, qty=4)
-add('C6', 'step', 11.84, 4.6, 'stone', qty=11, sc=2.2)
-add('C6', 'riser', 11.84, 3.6, 'stone', qty=11, sc=2.2)
-STEPS['C6'] = ['Cut the big rectangle, then cut it in two along the stepped line: you get 2 stair sides. The printed one faces the visitors, the white one goes against the hill.', 'Stand the 2 sides 12 in apart and glue the 4 cross braces between them.', 'Glue the 11 risers (upright) and 11 steps (flat) from the bottom up.', 'Place the stair against the hill and house, top step at the guest room door.']
-CHECK['C6'] = ['1 ft wide, 4 ft long, 3 ft 3½ in high', 'Every step level']
+add('C5', 'cross brace inside the stair', 11.84, 3, qty=4)
+add('C5', 'step', 11.84, 4.6, 'stone', qty=11, sc=2.2)
+add('C5', 'riser', 11.84, 3.6, 'stone', qty=11, sc=2.2)
+STEPS['C5'] = ['Cut the big rectangle, then cut it in two along the stepped line: you get 2 stair sides. The printed one faces the visitors, the white one goes against the hill.', 'Stand the 2 sides 12 in apart and glue the 4 cross braces between them.', 'Glue the 11 risers (upright) and 11 steps (flat) from the bottom up.', 'Place the stair against the hill and house, top step at the guest room door.']
+CHECK['C5'] = ['1 ft wide, 4 ft long, 3 ft 3½ in high', 'Every step level']
 NAMES['N3'] = 'Front stacked-stone wall'
 add('N3', 'wall front', 22.25, 7.25, 'stone', sc=2.6)
 add('N3', 'wall back', 22.25, 7.25, 'stone', sc=2.6)
@@ -210,7 +210,7 @@ def crest(w, h, drop, seed, step=4.0):
     return ('poly', top + [(w, h), (0, h)])
 
 # ---------------- TEAM 4 · B cave (only some parts), K far village and shelf ----------------
-NAMES.update({'K2': 'Far village ×20 houses', 'K3': 'Magi shelf'})
+NAMES.update({'K2': 'Far village ×20 houses'})
 rnd = random.Random(7)
 for i in range(20):
     W = round(rnd.uniform(2.0, 3.5) * 4) / 4; D = round(rnd.uniform(2.0, 3.0) * 4) / 4; H = round(rnd.uniform(2.5, 4.75) * 4) / 4
@@ -220,12 +220,6 @@ for i in range(20):
     add('K2', f'house {i+1}: roof', W + 0.2, D + 0.2, 'farroof', sc=0.35, seed=200 + i)
 STEPS['K2'] = ['Each house is one strip plus a roof.', 'Cut HALFWAY through along each blue line (one light pass on the printed side).', 'Fold the strip into a box so the cuts open on the outside corners and the print stays outside. Glue the ½ in end flap inside.', 'Glue the roof on. Group the 20 houses on the ridge, biggest at the front.']
 CHECK['K2'] = ['20 houses, 2½–4¾ in high', 'Folds clean, print outside']
-add('K3', 'shelf, top layer', 36, 3.5, 'rock', sc=0.8)
-add('K3', 'shelf, lower layers (glue under the top)', 36, 3.5, qty=2)
-add('K3', 'shelf front lip', 36, 1, 'rock', sc=0.8)
-add('K3', 'brackets: 2 triangles in a square, cut on the diagonal (glue 2 together, make 3)', 3, 3, qty=3, marks=[('diag',)])
-STEPS['K3'] = ['Glue the 3 shelf layers together, press flat for 1 hour.', 'Glue the lip along the front edge.', 'Make 3 brackets (2 triangles glued together). Fix the shelf to the right wall with 2 small L-brackets and screws, the triangles underneath.', 'Only the light Magi caravan goes on it.']
-CHECK['K3'] = ['3 ft long, level', 'Firm when pressed lightly']
 # Rock hill and ridge: printed rock walls round a light wooden frame (no thermocol, no plaster)
 NAMES['K1'] = 'Rock ridge'
 add('K1', 'ridge front', 45.5, 37.5, 'cliffpale', sc=1.4, shape=crest(45.5, 37.5, 2, 320), seed=320)
@@ -234,8 +228,12 @@ add('K1', 'ridge top (far village stands here)', 45.5, 9.6, 'cliffpale', sc=1.4)
 
 OWN_FIRST = {'T4': [['K1']]}     # make_boards packs these big panels on their own boards first
 
-ORDER = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G10', 'C1', 'C2', 'C3', 'C4', 'C6', 'N3', 'N4', 'E1', 'E2', 'E3', 'E6', 'E7', 'E8',
-         'K1', 'K2', 'K3']
+# 16 Dec (user): house bases are 3 layers of foam board glued flat (no plywood)
+for _k, (_w, _d) in {'G1': (1.65, 2.0), 'G2': (1.5, 1.5), 'G3': (1.4, 1.3), 'G4': (1.2, 1.0), 'G5': (1.0, 0.7)}.items():
+    add(_k, 'base (glue 3 layers flat, books on top 1 hour)', _w * 12, _d * 12, qty=3)
+
+ORDER = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G10', 'C1', 'C2', 'C3', 'C4', 'C5', 'N3', 'N4', 'E1', 'E2', 'E3', 'E6', 'E7', 'E8',
+         'K1', 'K2']
 
 def label_parts():
     n = {}
@@ -262,16 +260,15 @@ for _p in P:
     _p['part'] = n.split(':')[0] if n.startswith('house ') else n
 
 STEPS = {
- 'G1': ['Make 4 corner Ls: glue 2 corner strips into an L.', 'Glue front + 2 side walls. L in each corner. Back stays open.', 'Glue 2 back braces (top, bottom) and the rings inside.', 'Glue roof on top, then 4 roof edges. Fix on plywood base.'],
+ 'G1': ['Make 4 corner Ls: glue 2 corner strips into an L.', 'Glue front + 2 side walls. L in each corner. Back stays open.', 'Glue 2 back braces (top, bottom) and the rings inside.', 'Glue roof on top, then 4 roof edges. Glue on the 3-layer foam base.'],
  'G6': ['Lay flat between the houses. Wide end at the front.', 'Fix with double-sided tape.'],
  'G7': ['Warm the well wall with a hair dryer. Roll round a bucket. Glue the overlap.', 'Glue the water disc inside, 1 in below the top.', 'Glue 2 post strips into an L. Make 2 posts. Glue opposite.', 'Glue the 2 beam strips together, across the post tops.'],
  'G10': ['Glue counter: front, 2 sides, top.', 'Glue 2 post strips into an L. Make 2. Glue at the back.', 'Glue the awning on the posts, sloping to the front.'],
  'C1': ['Glue the floor on the plywood base. Books on top, 1 hour.', 'Glue the 4 rim strips standing round the edge.'],
  'C2': ['Core: a wooden batten 1½ × 1½ in, 3 ft 3½ in long.', 'Glue 4 faces round each batten.'],
- 'C3': ['Make 4 corner Ls (2 strips each).', 'Glue 4 walls into a box on the floor tray. L in each corner.', 'Glue the rings inside, 1 in below the top.'],
+ 'C3': ['Make 4 corner Ls (2 strips each).', 'Glue 4 walls into a box on the floor tray. L in each corner.', 'Glue the rings inside, 1 in below the top.', 'Touch up white cut edges with a cream paint pen.'],
  'C4': ['Glue 5 ribs under the roof, 8 in apart.', 'Glue 4 low edges round the top.', 'Rest the roof on the walls. No glue (lifts off).'],
- 'C5': ['Nothing to do. Stone and white are printed.'],
- 'C6': ['Cut the big piece in 2 along the step line.', 'Printed side faces out. White side against the hill.', 'Stand them 12 in apart. Glue 4 braces between.', 'Glue risers and steps, bottom to top.'],
+ 'C5': ['Cut the big piece in 2 along the step line.', 'Printed side faces out. White side against the hill.', 'Stand them 12 in apart. Glue 4 braces between.', 'Glue risers and steps, bottom to top.'],
  'N3': ['Glue front, back, 2 ends into a box.', 'Fill with crumpled paper. Glue the top on.'],
  'N4': ['Lay the water flat (x 0.35–1.95 ft, y 10.3–13.3 ft). Tape it.', 'Lay the clear sheet on top.', 'Glue the 4 rim strips round it. Hide with stones and reeds.'],
  'E1': ['Stick 3 panels across the front of the upper level (8 ft).', 'Stick 2 panels on its open left end.', 'Use double-sided foam tape. Rub sand in the joints.'],
@@ -282,15 +279,14 @@ STEPS = {
  'E7': ['Glue the 2 sides to the back. Tall end to the front.', 'Bend the roof over them and glue. Let it sag a little.', 'Push 2 skewers under the front edge as poles. Open side to the field.'],
  'K1': ['Glue the end to the front (an L). Back open against the wall.', 'Glue 4 cardboard braces inside (9 × 36 in, old boxes), 1 ft apart, one at the back end.', 'Glue the top on. Stand along the right wall.', 'Set the 20 far houses (K2) on top.'],
  'K2': ['Cut halfway along each blue line.', 'Fold into a box, print outside. Glue the flap.', 'Glue the roof on. Make all 20.', 'Group on the ridge, big ones in front.'],
- 'K3': ['Glue 3 shelf layers. Books on top, 1 hour.', 'Glue the lip on the front edge.', 'Cut each bracket pair on the diagonal. Glue 2 together. Make 3.', 'Screw to the right wall with 2 L-brackets.'],
 }
 for _k in ('G2', 'G3', 'G4', 'G5'): STEPS[_k] = list(STEPS['G1'])
 STEPS['G2'] = STEPS['G1'] + ['Stair: cut the stair piece in 2 on the step line. Glue 6 steps + 6 risers between. Put against the side wall.']
 CHECK = {k: [] for k in STEPS}
 CHECK.update({'G1': ['3 ft 6 in tall, square'], 'G2': ['3 ft tall, square'], 'G3': ['2 ft 6 in tall, square'], 'G4': ['2 ft tall, square'], 'G5': ['1 ft 6 in tall, square'],
   'G6': ['Lies flat'], 'G7': ['Round, posts upright'], 'G10': ['Stands steady'], 'C1': ['Flat, rim all round'], 'C2': ['Both upright'], 'C3': ['4 × 2 ft box, windows open'],
-  'C4': ['Roof flat'], 'C5': [], 'C6': ['Every step level'], 'N3': ['No gaps'], 'N4': ['No real water'], 'E1': ['Whole step covered'], 'E2': ['Gate 4 in'],
-  'E3': ['1 ft 6 in tall, upright'], 'E6': ['No gaps'], 'E8': ['Stands level'], 'K2': ['20 houses'], 'K3': ['Level, firm'],
+  'C4': ['Roof flat'], 'C5': ['Every step level'], 'N3': ['No gaps'], 'N4': ['No real water'], 'E1': ['Whole step covered'], 'E2': ['Gate 4 in'],
+  'E3': ['1 ft 6 in tall, upright'], 'E6': ['No gaps'], 'E8': ['Stands level'], 'K2': ['20 houses'], 
   'E7': ['Open side to the field'], 'K1': ['3 ft 10 in long, 3 ft high, steady']})
 
 # ---------------- DRESS-UP, PRINTED IN (14 Dec, user: jars, pots, household things printed into the design with a 3D look; nothing to cut or paste) ----------------
