@@ -12,7 +12,8 @@ COL = {'A': (120,120,120), 'B': (230,120,20), 'C': (200,50,50), 'E': (40,150,70)
        'G': (30,110,220), 'H': (210,170,0), 'I': (0,170,190), 'J': (60,60,160), 'K': (230,60,160), 'L': (110,200,60), 'M': (0,120,110), 'N': (150,110,60)}
 NAMES = {'A':'Two-layer stage','B':'Cave, rock hill and Holy Family','C':'House with upper room','E':"Shepherds' field",'F':'Pipe-cleaner angel choir','G':'Village street','H':'Lights (one plug, one box)','I':'Star and cloud spiral','J':'Backdrop','K':'Far village and Magi caravan','L':'Foreground and view spot','M':'Selfie mirror (church floor)','N':'Foreground: rocks, pond, shepherd boy, front wall'}
 CEIL = 13.0; EYE = 3.2
-V = (-3.0, 19.0); HANG = (7.8, 1.2); C = (4.4, 7.4)
+SW = 8.0  # stage width (back wall) since 16 Dec: 16 x 8 ft
+V = (-3.0, 19.0); HANG = (6.8, 1.2); C = (4.1, 7.4)
 d = (V[0]-C[0], V[1]-C[1]); L_ = math.hypot(*d); v = (d[0]/L_, d[1]/L_); u = (-v[1], v[0])
 if u[0] < 0: u = (-u[0], -u[1])
 def rrect(c, hw, hd): return [(c[0]+sx*hw*u[0]+sy*hd*v[0], c[1]+sx*hw*u[1]+sy*hd*v[1]) for sx, sy in ((-1,1),(1,1),(1,-1),(-1,-1))]
@@ -24,19 +25,19 @@ LND = off(C, 3.0); MOUTH = off(C, -1.25)
 E = []  # (block, name, kind, poly, z0, z1, extra)
 def add(b, name, kind, poly, z0, z1, **kw): E.append(dict(b=b, name=name, kind=kind, poly=poly, z0=z0, z1=z1, **kw))
 
-add('A', 'deck + skirting', 'box', rect(0,0,9,16), -2.0, 0.0, dark=True)
-add('A', 'upper layer (second level)', 'box', rect(0,0,9,4.5), 0.0, 1.5)
-hill = [(3.0,2.2),(6.0,1.8),(9.0,1.7),(9.0,9.0),(7.1,9.1),(6.2,8.9),(5.6,9.9),(3.4,9.6),(2.0,7.6),(2.6,5.0)]
+add('A', 'deck + skirting', 'box', rect(0,0,SW,16), -2.0, 0.0, dark=True)
+add('A', 'upper layer (second level)', 'box', rect(0,0,SW,4.5), 0.0, 1.5)
+hill = [(3.0,2.2),(5.4,1.8),(8.0,1.7),(8.0,9.0),(6.3,9.1),(5.6,8.9),(5.3,9.8),(3.4,9.6),(1.65,7.55),(2.6,5.0)]
 add('B', 'rock hill', 'box', hill, 0.0, 3.3)
 add('E', 'sheepfold', 'box', rect(0.4,1.75,2.0,1.3), 1.5, 1.75)
 add('E', 'watchtower', 'box', circ(3.0,1.0,0.5), 1.5, 3.0)
 for (x, y) in ((0.5,7.5),(1.3,8.0)): add('E', 'shepherd', 'box', rect(x,y,0.3,0.3), 0.0, 1.0)
 add('E', 'shepherd lying down', 'box', rect(0.2,5.6,0.9,0.3), 0.0, 0.3)
 add('E', 'terrace wall', 'box', rect(0.0,6.3,1.55,0.25), 0.0, 0.5)
-for (x, y) in ((0.6,8.7),(1.4,9.0),(0.9,9.2),(0.3,8.3),(1.7,8.45),(0.4,9.25),(1.2,4.8),(1.7,5.2),(0.95,5.95),(1.4,5.7),(2.0,5.6),(1.0,7.0),(1.5,7.15),(0.2,6.9)): add('E', 'sheep', 'box', rect(x,y,0.35,0.3), 0.0, 0.4)
+for (x, y) in ((0.6,8.7),(1.4,9.0),(0.9,9.2),(0.3,8.3),(1.7,8.45),(0.4,9.25),(1.2,4.8),(1.7,5.2),(0.95,5.95),(1.4,5.7),(0.2,5.95),(1.0,7.0),(0.6,7.15),(0.2,6.9)): add('E', 'sheep', 'box', rect(x,y,0.35,0.3), 0.0, 0.4)
 add('E', 'shepherds tent (goat hair)', 'box', rect(0.05,4.6,0.9,0.75), 0.0, 0.7)
-for (x, y) in ((2.05,4.95),(0.15,7.75),(1.95,8.0)): add('E', 'boulder', 'box', circ(x,y,0.16,8), 0.0, 0.3)
-for (x, y) in ((1.55,4.62),(0.1,8.9),(1.85,9.75)): add('E', 'thorn bush', 'tree', circ(x,y,0.13,8), 0.0, 0.35)
+for (x, y) in ((2.05,4.95),(0.17,7.75),(1.9,8.25)): add('E', 'boulder', 'box', circ(x,y,0.16,8), 0.0, 0.3)
+for (x, y) in ((1.55,4.62),(0.14,8.9),(1.85,9.75)): add('E', 'thorn bush', 'tree', circ(x,y,0.13,8), 0.0, 0.35)
 add('E', 'stone water trough', 'box', rect(0.3,9.75,0.7,0.22), 0.0, 0.2)
 add('E', 'fig tree', 'tree', circ(2.25,9.55,0.3), 0.0, 1.6)
 add('E', 'campfire', 'box', circ(1.0,8.3,0.15,8), 0.0, 0.3, gold=True)
@@ -45,40 +46,40 @@ for (x, y) in ((0.6,2.0),(0.9,3.3),(2.2,2.4),(2.4,3.6),(1.2,1.3),(2.0,1.0),(0.5,
 add('B', 'cave', 'cave', rrect(C, 2.0, 1.25), 0.0, 2.5)
 add('B', 'Holy Family', 'box', rrect(off(C,-0.15), 1.5, 0.6), 0.0, 2.0, small=True)
 add('C', 'guest room', 'box', rrect(off(C,1.5), 2.0, 1.0), 3.3, 4.8, glass=True)
-add('G', 'street', 'box', [(6.0,16.0),(7.25,16.0),(7.55,9.2),(7.0,9.2)], 0.0, 0.05)
-add('G', 'house 1 (front, roof terrace)', 'box', rect(7.35,14.0,1.65,2.0), 0.0, 3.5)
-add('G', 'house 2 (outside stair)', 'box', rect(7.5,12.4,1.5,1.5), 0.0, 3.0)
-add('G', 'house 3', 'box', rect(7.6,11.0,1.4,1.3), 0.0, 2.5)
-add('G', 'house 4', 'box', rect(7.8,9.9,1.2,1.0), 0.0, 2.0)
-add('G', 'house 5 (back)', 'box', rect(8.0,9.15,1.0,0.7), 0.0, 1.5)
-add('G', 'well', 'box', circ(5.6,11.2,0.45), 0.0, 0.6)
-add('G', 'census table + soldier', 'box', rect(4.4,12.4,1.4,1.0), 0.0, 1.1)
-add('G', 'donkeys', 'box', rect(3.9,10.4,1.1,0.6), 0.0, 1.0)
-add('G', 'market stall', 'box', rect(5.3,14.7,0.65,0.85), 0.0, 1.5)
-add('G', 'palm tree', 'tree', circ(6.5,9.5,0.35), 0.0, 3.5)
+add('G', 'street', 'box', [(5.0,16.0),(6.25,16.0),(6.55,9.2),(6.0,9.2)], 0.0, 0.05)
+add('G', 'house 1 (front, roof terrace)', 'box', rect(6.35,14.0,1.65,2.0), 0.0, 3.5)
+add('G', 'house 2 (outside stair)', 'box', rect(6.5,12.4,1.5,1.5), 0.0, 3.0)
+add('G', 'house 3', 'box', rect(6.6,11.0,1.4,1.3), 0.0, 2.5)
+add('G', 'house 4', 'box', rect(6.8,9.9,1.2,1.0), 0.0, 2.0)
+add('G', 'house 5 (back)', 'box', rect(7.0,9.15,1.0,0.7), 0.0, 1.5)
+add('G', 'well', 'box', circ(5.15,11.2,0.45), 0.0, 0.6)
+add('G', 'census table + soldier', 'box', rect(3.95,12.4,1.4,1.0), 0.0, 1.1)
+add('G', 'donkeys', 'box', rect(3.6,10.3,1.1,0.6), 0.0, 1.0)
+add('G', 'market stall', 'box', rect(4.4,14.7,0.65,0.85), 0.0, 1.5)
+add('G', 'palm tree', 'tree', circ(5.5,10.15,0.35), 0.0, 3.5)
 add('G', 'chickens', 'box', rect(4.8,11.7,0.3,0.25), 0.0, 0.15)
-add('K', 'far-village rock ridge', 'box', rect(7.8,5.2,0.8,3.8), 0.0, 3.0)
-add('K', 'far village', 'box', rect(7.8,5.2,0.8,3.8), 3.0, 3.35)
-add('K', 'Magi shelf + caravan', 'box', rect(8.7,5.4,0.3,3.0), 3.6, 3.95)
-add('H', 'path of light', 'flat', [(1.75,15.9),(2.05,15.9),(2.55,13.6),(3.25,11.2),(3.8,9.25),(MOUTH[0]+0.25,MOUTH[1]),(MOUTH[0]-0.25,MOUTH[1]),(3.3,9.25),(2.75,11.2),(2.05,13.6)], 0.0, 0.03, gold=True)
+add('K', 'far-village rock ridge', 'box', rect(7.2,5.2,0.8,3.8), 0.0, 3.0)
+add('K', 'far village', 'box', rect(7.2,5.2,0.8,3.8), 3.0, 3.35)
+add('K', 'Magi shelf + caravan', 'box', rect(7.7,5.4,0.3,3.0), 3.6, 3.95)
+add('H', 'path of light', 'flat', [(1.75,15.9),(2.05,15.9),(2.5,13.6),(3.1,11.2),(3.5,9.25),(MOUTH[0]+0.25,MOUTH[1]),(MOUTH[0]-0.25,MOUTH[1]),(3.0,9.25),(2.6,11.2),(2.0,13.6)], 0.0, 0.03, gold=True)
 add('H', 'power boards (hatch A)', 'box', rect(0.0,0.2,1.2,0.8), 1.0, 1.5, hidden=True)
-for (x, y) in ((2.0,0.8),(8.3,2.0)): add('H', 'night-sky wash flood (on a stand)', 'box', rect(x,y,0.4,0.3), 1.5, 2.3)
-for (x, y) in ((1.6,6.4),(2.9,8.6)): add('H', 'field flood (on a stand)', 'box', rect(x,y,0.4,0.3), 0.0, 0.8)
+for (x, y) in ((2.0,0.8),(7.3,2.0)): add('H', 'night-sky wash flood (on a stand)', 'box', rect(x,y,0.4,0.3), 1.5, 2.3)
+for (x, y) in ((1.6,6.4),(2.45,8.6)): add('H', 'field flood (on a stand)', 'box', rect(x,y,0.4,0.3), 0.0, 0.8)
 add('H', 'angel lamp (clip lamp)', 'box', rect(1.8,2.3,0.3,0.3), 2.0, 2.5)
 add('I', 'star burst', 'star', circ(HANG[0],HANG[1],1.0), 10.5, 12.5)
 add('I', 'bead strands', 'strands', circ(HANG[0],HANG[1],0.9), 4.5, 10.5)
 add('I', 'cloud and angel spiral', 'spiral', [HANG, LND], 4.5, 10.5)
-add('J', 'back-wall banner 9 x 7 ft', 'box', rect(0,-0.12,9,0.12), 0.0, 7.0)
-add('J', 'right-wall banner 16 x 7 ft', 'box', rect(9.0,0,0.12,16), 0.0, 7.0)
+add('J', 'back-wall banner 8 x 7 ft', 'box', rect(0,-0.12,SW,0.12), 0.0, 7.0)
+add('J', 'right-wall banner 16 x 7 ft', 'box', rect(SW,0,0.12,16), 0.0, 7.0)
 add('L', 'olive tree (front left)', 'tree', circ(0.7,14.3,0.55), 0.0, 2.6)
-add('L', 'olive tree (front right)', 'tree', circ(3.7,12.3,0.45), 0.0, 1.8)
-add('L', 'plaque', 'box', rect(3.2,15.5,2.0,0.4), 0.0, 0.8)
+add('L', 'olive tree (front right)', 'tree', circ(3.55,11.9,0.45), 0.0, 1.8)
+add('L', 'plaque', 'box', rect(2.2,15.5,2.0,0.4), 0.0, 0.8)
 add('N', 'rock outcrop', 'box', [(0.0,13.6),(1.5,13.7),(1.7,14.6),(1.6,16.0),(1.05,16.0),(1.05,14.95),(0.0,14.95)], 0.0, 1.0)
 add('N', 'shepherd boy with lamb (sitting)', 'box', rect(2.5,14.9,0.6,0.5), 0.0, 1.3)
 add('N', 'sleeping dog', 'box', rect(3.15,15.1,0.4,0.2), 0.0, 0.2)
-add('N', 'water jar', 'box', circ(3.0,14.6,0.12,8), 0.0, 0.4)
-add('N', 'front dry-stone wall', 'box', rect(3.4,14.6,1.85,0.3), 0.0, 0.6)
-add('N', 'herbs and reeds', 'box', rect(5.4,15.75,0.6,0.2), 0.0, 0.5)
+add('N', 'water jar', 'box', circ(3.8,15.2,0.12,8), 0.0, 0.4)
+add('N', 'front dry-stone wall', 'box', rect(2.5,14.55,1.85,0.3), 0.0, 0.6)
+add('N', 'herbs and reeds', 'box', rect(4.3,15.75,0.6,0.2), 0.0, 0.5)
 add('N', 'pond (part of the scene)', 'box', rect(0.35,10.3,1.6,3.0), 0.0, 0.12, glass=True)
 _mc = (-6.0, 19.0); _n = (math.cos(math.radians(23)), -math.sin(math.radians(23))); _t = (-_n[1], _n[0])
 add('M', 'selfie mirror', 'box', [(_mc[0]+sx*_t[0]*1.0+sy*_n[0]*0.08, _mc[1]+sx*_t[1]*1.0+sy*_n[1]*0.08) for sx, sy in ((-1,1),(1,1),(1,-1),(-1,-1))], -2.0, 3.0)
@@ -256,21 +257,21 @@ def master():
     W = 3000; H = 2330
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{DEFS}<rect width="{W}" height="{H}" fill="#fbfaf6"/><rect x="10" y="10" width="{W-20}" height="{H-20}" fill="none" stroke="#2b2a33" stroke-width="3"/>']
     s.append(T(40, 62, 'Crib 2026 · "That Night in Bethlehem" · final blueprint: front, side and top views', 34, weight='bold'))
-    s.append(T(40, 96, 'Stage 9 ft × 16 ft · feet · one scale for all three views · heights above the stage deck (deck is 2 ft above the church floor) · block letters match the build guide', 17, '#5d5b66'))
+    s.append(T(40, 96, 'Stage 8 ft × 16 ft · feet · one scale for all three views · heights above the stage deck (deck is 2 ft above the church floor) · block letters match the build guide', 17, '#5d5b66'))
     top0 = 190
-    vf = View('front', S, 80, top0, (0, 9, ZMIN, ZMAX)); vs = View('side', S, 80+9*S+170, top0, (0, 16, ZMIN, ZMAX)); vt = View('top', S, 80+9*S+170+16*S+170, top0, (0, 9, 0, 16))
+    vf = View('front', S, 80, top0, (0, SW, ZMIN, ZMAX)); vs = View('side', S, 80+SW*S+170, top0, (0, 16, ZMIN, ZMAX)); vt = View('top', S, 80+SW*S+170+16*S+170, top0, (0, SW, 0, 16))
     fill = lambda e: '#33333a' if e.get('dark') else '#fff2c8' if e.get('gold') else '#e8f0fb' if e.get('drape') else light(COL[e['b']])
     fill2 = lambda e: '#33333a' if e.get('dark') else '#fff2c8' if e.get('gold') else ('#cbd5f2' if e.get('drape') else light(COL[e['b']]))
     strk = lambda e: dark(COL[e['b']])
     for vw, ttl, sub in ((vf, 'FRONT VIEW', 'looking from the public side toward the altar wall'), (vs, 'SIDE VIEW (from the open left edge)', 'back wall on the left, front on the right'), (vt, 'TOP VIEW', 'back wall at the top, public in front')):
         s.append(T(vw.ox, top0-34, ttl, 22, weight='bold')); s.append(T(vw.ox, top0-12, sub, 15, '#5d5b66'))
         if vw.kind == 'top':
-            s.append(f'<rect x="{vw.X(0):.1f}" y="{vw.oy:.1f}" width="{9*S}" height="{16*S}" fill="#fffef9" stroke="#2b2a33" stroke-width="2"/>')
+            s.append(f'<rect x="{vw.X(0):.1f}" y="{vw.oy:.1f}" width="{SW*S}" height="{16*S}" fill="#fffef9" stroke="#2b2a33" stroke-width="2"/>')
             gx = ''.join(f'<line x1="{vw.X(i):.1f}" y1="{vw.oy:.1f}" x2="{vw.X(i):.1f}" y2="{vw.oy+16*S:.1f}" stroke="#dde1ea"/>' for i in range(10))
-            gy = ''.join(f'<line x1="{vw.X(0):.1f}" y1="{vw.oy+i*S:.1f}" x2="{vw.X(9):.1f}" y2="{vw.oy+i*S:.1f}" stroke="#dde1ea"/>' for i in range(17))
+            gy = ''.join(f'<line x1="{vw.X(0):.1f}" y1="{vw.oy+i*S:.1f}" x2="{vw.X(SW):.1f}" y2="{vw.oy+i*S:.1f}" stroke="#dde1ea"/>' for i in range(17))
             s.append(gx+gy)
         else:
-            gy_floor = vw.Y(-2); gy_deck = vw.Y(0); gy_ceil = vw.Y(CEIL); hw = (9 if vw.kind == 'front' else 16)*S
+            gy_floor = vw.Y(-2); gy_deck = vw.Y(0); gy_ceil = vw.Y(CEIL); hw = (SW if vw.kind == 'front' else 16)*S
             s.append(f'<rect x="{vw.X(0):.1f}" y="{gy_ceil-20:.1f}" width="{hw}" height="20" fill="url(#hatch)" stroke="#2b2a33"/>')
             s.append(f'<line x1="{vw.X(0)-30:.1f}" y1="{gy_floor:.1f}" x2="{vw.X(0)+hw+30:.1f}" y2="{gy_floor:.1f}" stroke="#2b2a33" stroke-width="3"/>')
             s.append(f'<line x1="{vw.X(0):.1f}" y1="{gy_deck:.1f}" x2="{vw.X(0)+hw:.1f}" y2="{gy_deck:.1f}" stroke="#8a8a92" stroke-dasharray="4 4"/>')
@@ -291,21 +292,21 @@ def master():
             s.append(f'<text x="{x_:.1f}" y="{y_+8:.1f}" {FONT} font-size="26" font-weight="700" fill="#111" stroke="#fff" stroke-width="5" paint-order="stroke" text-anchor="middle">{b}</text>')
         # height ruler
         if vw.kind != 'top':
-            hw = (9 if vw.kind == 'front' else 16)*S; xr = vw.X(0)+hw+16
+            hw = (SW if vw.kind == 'front' else 16)*S; xr = vw.X(0)+hw+16
             for z, lab in ((0,'deck'),(3.3,'+3.3 hill top'),(4.8,'+4.8 house roof'),(CEIL,'+13 ceiling (assumed)')):
                 s.append(f'<line x1="{vw.X(0)-6:.1f}" y1="{vw.Y(z):.1f}" x2="{xr-8:.1f}" y2="{vw.Y(z):.1f}" stroke="#a9a9b3" stroke-dasharray="2 5"/>')
                 s.append(T(xr, vw.Y(z)+5, lab, 14, '#5d5b66'))
             ey = vw.Y(EYE)
             s.append(f'<line x1="{vw.X(0)-6:.1f}" y1="{ey:.1f}" x2="{xr-8:.1f}" y2="{ey:.1f}" stroke="#a8322c" stroke-dasharray="6 5"/>'); s.append(T(xr, ey+5, 'eye 5.2 ft above floor', 14, '#a8322c'))
             s.append(dim_v(vw.X(0)-28, vw.Y(0), vw.Y(-2), '2 ft deck'))
-            s.append(dim_h(vw.X(0), vw.X(0)+hw, vw.Y(-2)+34, '9 ft' if vw.kind == 'front' else '16 ft'))
+            s.append(dim_h(vw.X(0), vw.X(0)+hw, vw.Y(-2)+34, '8 ft' if vw.kind == 'front' else '16 ft'))
         else:
-            s.append(dim_h(vw.X(0), vw.X(9), vw.oy+16*S+30, '9 ft')); s.append(dim_v(vw.X(0)-24, vw.oy, vw.oy+16*S, '16 ft'))
+            s.append(dim_h(vw.X(0), vw.X(SW), vw.oy+16*S+30, '8 ft')); s.append(dim_v(vw.X(0)-24, vw.oy, vw.oy+16*S, '16 ft'))
             s.append(T(vw.X(0), vw.oy+16*S+84, '32 selfie mirror: on the church floor, 6 ft left of the stage edge and 3 ft left of V,', 15, '#006e66'))
     s.append(T(vw.X(0), vw.oy+16*S+104, 'turned 23° toward the crib (outside this view). 31 pond (block N): 1.6 × 3 ft in the field at the front left.', 15, '#006e66'))
     s.append(T(vw.X(0), vw.oy+16*S+62, 'Public view spot V: 3 ft left and 3 ft in front of the front-left corner, eye 5.2 ft above the floor.', 15, '#a8322c'))
     py0 = top0 + (ZMAX-ZMIN)*S + 150
-    s.append(T(40, py0-20, 'TILTED VIEW FROM THE PUBLIC SPOT V: the stage is turned 33 degrees, 9 ft wall on the left, 16 ft wall running away to the right', 20, weight='bold'))
+    s.append(T(40, py0-20, 'TILTED VIEW FROM THE PUBLIC SPOT V: the stage is turned 33 degrees, 8 ft wall on the left, 16 ft wall running away to the right', 20, weight='bold'))
     s.append(f'<rect x="40" y="{py0}" width="1500" height="850" fill="#f3f1ea" stroke="#2b2a33" stroke-width="2"/>')
     s.append(persp_panel([e for e in E if e['name'] != 'selfie mirror'], fill2, strk, W=1500, H=850, x0=40, y0=py0))
     ly = py0 + 40; lx0 = 1620
@@ -355,7 +356,7 @@ def block_sheet(b):
         else: s.append(dim_v(vw.X(mh[0])-14, vw.Y(mh[3]), vw.Y(mh[2]), f'{mh[3]-mh[2]:.1f} ft high ({mh[2]:+.1f} to {mh[3]:+.1f})'))
         x += pwid + 80
     py = int(max(p[1] for p in pw) + 280)
-    s.append(T(80, py-12, 'TILTED VIEW FROM THE PUBLIC SPOT V: stage turned 33 degrees, 9 ft wall on the left, 16 ft wall running away to the right', 20, weight='bold'))
+    s.append(T(80, py-12, 'TILTED VIEW FROM THE PUBLIC SPOT V: stage turned 33 degrees, 8 ft wall on the left, 16 ft wall running away to the right', 20, weight='bold'))
     s.append(f'<rect x="80" y="{py}" width="1240" height="{PH}" fill="#f3f1ea" stroke="#2b2a33"/>')
     s.append(persp_panel(E, lambda e: '#fff2c8' if e.get('gold') else light(COL[b]), lambda e: dark(COL[b]), W=1240, H=PH, ghost=lambda e: e['b'] != b, letters=False, x0=80, y0=py))
     s.append('</svg>')
@@ -390,9 +391,9 @@ def part_groups(b):
         elif e['kind'] == 'tree':
             dia = math.hypot(p[0][0]-p[len(p)//2][0], p[0][1]-p[len(p)//2][1])*1.25
             size = f'canopy about {fi(dia)} across, {fi(z)} tall'
-        elif nm == 'deck + skirting': size = '9 ft wide at the front × 16 ft deep; skirting 2 ft'
-        elif 'banner' in nm: size = ('16 ft wide × 7 ft high' if 'right' in nm else '9 ft wide × 7 ft high') + ' printed banner, bottom edge on the deck'
-        elif nm.endswith('drape'): size = 'from 7 ft up to the ceiling (about 13 ft above the deck, a 6 ft drop); wall length ' + ('16 ft' if 'right' in nm else '9 ft')
+        elif nm == 'deck + skirting': size = '8 ft wide at the front × 16 ft deep; skirting 2 ft'
+        elif 'banner' in nm: size = ('16 ft wide × 7 ft high' if 'right' in nm else '8 ft wide × 7 ft high') + ' printed banner, bottom edge on the deck'
+        elif nm.endswith('drape'): size = 'from 7 ft up to the ceiling (about 13 ft above the deck, a 6 ft drop); wall length ' + ('16 ft' if 'right' in nm else '8 ft')
         else:
             if len(p) == 4:
                 w = math.hypot(p[1][0]-p[0][0], p[1][1]-p[0][1]); d = math.hypot(p[2][0]-p[1][0], p[2][1]-p[1][1])
@@ -406,7 +407,7 @@ def part_groups(b):
         if e['kind'] in ('spiral', 'strands', 'star', 'flat'): where = f'centre x {sum(xs)/len(xs):.1f} ft from the left edge, y {sum(ys)/len(ys):.1f} ft from the back wall' if e['kind'] in ('star', 'strands') else 'see top view'
         else: where = f'{min(xs):.1f}–{max(xs):.1f} ft from the left edge; {min(ys):.1f}–{max(ys):.1f} ft from the back wall'
         if e['kind'] == 'spiral': where = f'from the star at x {HANG[0]} ft, y {HANG[1]} ft, curling down to x {LND[0]:.1f} ft, y {LND[1]:.1f} ft'
-        if e['kind'] == 'flat': where = 'front edge x 1.9 ft, y 15.9 ft, to the cave mouth x 3.7 ft, y 8.5 ft'
+        if e['kind'] == 'flat': where = 'front edge x 1.9 ft, y 15.9 ft, to the cave mouth x 3.45 ft, y 8.5 ft'
         base = 'on the deck' if e['z0'] == 0 else f'{e["z0"]:.1f} ft above the deck'
         if e['z0'] < 0: base = 'under the deck'
         if nm in ('cave', 'Holy Family', 'guest room', 'rock hill'): base = 'see stack note'
@@ -434,8 +435,8 @@ def blueprint_svg(b):
     m = 0.5
     E3 = {}
     for k, (a, c, d, f) in ext.items():
-        E3[k] = (-0.3, 9.3, -0.3, 16.3) if (k == 'top' and wide) else (a-m, c+m, d-m, f+m)
-        if wide and k != 'top': E3[k] = (min(a, 0)-0.3, max(c, 16 if k == 'side' else 9)+0.3, min(d, -2)-0.3, max(f, 0)+0.3)
+        E3[k] = (-0.3, SW+0.3, -0.3, 16.3) if (k == 'top' and wide) else (a-m, c+m, d-m, f+m)
+        if wide and k != 'top': E3[k] = (min(a, 0)-0.3, max(c, 16 if k == 'side' else SW)+0.3, min(d, -2)-0.3, max(f, 0)+0.3)
     spanw = sum(e[1]-e[0] for e in E3.values()); spanh = max(e[3]-e[2] for e in E3.values())
     S = min(100, (1650-3*70)/spanw, 640/spanh)
     X0 = 100; gap = 90; top = 120
@@ -472,7 +473,7 @@ def blueprint_svg(b):
             if k == 'top': s.append(dim_v(vw.X(hmin)-16, vw.pt(0, mh[2])[1], vw.pt(0, mh[3])[1], f'{mh[3]-mh[2]:.1f} ft ({mh[2]:.1f} to {mh[3]:.1f})'))
             else: s.append(dim_v(vw.X(hmin)-16, vw.Y(mh[3]), vw.Y(mh[2]), f'{mh[3]-mh[2]:.1f} ft high ({mh[2]:+.1f} to {mh[3]:+.1f} above the deck)'))
         else:
-            s.append(dim_h(vw.X(0), vw.X(9 if k != 'side' else 16), top+phgt+26, '9 ft' if k != 'side' else '16 ft'))
+            s.append(dim_h(vw.X(0), vw.X(SW if k != 'side' else 16), top+phgt+26, '8 ft' if k != 'side' else '16 ft'))
         if k == 'top':
             for i in range(int(math.ceil(hmin)), int(math.floor(hmax))+1): s.append(T(vw.X(i), top-4, str(i), 11, '#666', 'middle'))
             for j in range(int(math.ceil(wmin)), int(math.floor(wmax))+1): s.append(T(x-5, top+(j-wmin)*S+4, str(j), 11, '#666', 'end'))
@@ -481,13 +482,13 @@ def blueprint_svg(b):
     return '\n'.join(s), Wt, Ht
 
 def frame_groups():
-    return [dict(no=1, name='Upper layer: two plywood boxes U1 and U2', size='each 4.5 ft × 4.5 ft × 1.5 ft high, side by side = 9 ft wide × 4.5 ft deep × 1.5 ft high', wheres=['U1: x 0–4.5, y 0–4.5; U2: x 4.5–9, y 0–4.5 (against the back wall)'], count=1, base='on the deck'),
-            dict(no=2, name='Step face', size='9 ft long × 1.5 ft high plywood face along the front of the boxes; faced with dry-stone by block E', wheres=['y 4.5 (11.5 ft from the front), x 0–9'], count=1, base='on the deck'),
-            dict(no=3, name='Lower layer = the rented deck', size='flat, 9 ft wide × 11.5 ft deep in front of the step (the deck itself is 16 ft long and 2 ft above the church floor)', wheres=['x 0–9, y 4.5–16'], count=1, base='0 ft (deck level)'),
+    return [dict(no=1, name='Upper layer: two plywood boxes U1 and U2', size='each 4 ft × 4.5 ft × 1.5 ft high, side by side = 8 ft wide × 4.5 ft deep × 1.5 ft high', wheres=['U1: x 0–4.5, y 0–4.5; U2: x 4.5–9, y 0–4.5 (against the back wall)'], count=1, base='on the deck'),
+            dict(no=2, name='Step face', size='8 ft long × 1.5 ft high plywood face along the front of the boxes; faced with dry-stone by block E', wheres=['y 4.5 (11.5 ft from the front), x 0–9'], count=1, base='on the deck'),
+            dict(no=3, name='Lower layer = the rented deck', size='flat, 8 ft wide × 11.5 ft deep in front of the step (the deck itself is 16 ft long and 2 ft above the church floor)', wheres=['x 0–9, y 4.5–16'], count=1, base='0 ft (deck level)'),
             dict(no=4, name='Hatch lid A (power boards)', size='1.2 ft × 0.8 ft, loose plywood lid', wheres=['x 0–1.2, y 0.2–1.0'], count=1, base='flush with the top of the upper layer (+1.5 ft)'),
             dict(no=5, name='Hatch lid B (field junction)', size='1 ft × 0.8 ft, loose plywood lid', wheres=['x 1.0–2.0, y 3.6–4.4'], count=1, base='flush with the top of the upper layer (+1.5 ft)'),
             dict(no=6, name='Hatch lid C (front-left lead junction)', size='1 ft × 1 ft, loose plywood lid', wheres=['x 0–1, y 15–16'], count=1, base='flush with the deck'),
-            dict(no=7, name='Skirting, black pleated', size='25 ft run (9 ft front + 16 ft left), 2 ft drop, Velcro', wheres=['front edge and left edge'], count=1, base='hangs to the church floor')]
+            dict(no=7, name='Skirting, black pleated', size='24 ft run (8 ft front + 16 ft left), 2 ft drop, Velcro', wheres=['front edge and left edge'], count=1, base='hangs to the church floor')]
 
 def frame_svg():
     S = 44; W = 1500; H = 960
@@ -497,23 +498,23 @@ def frame_svg():
         return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="#fff" stroke="#111" stroke-width="1.6"/>' + T(x, y+5, str(n), 14, '#111', 'middle', 'bold')
     tx, ty = 100, 110
     s.append(T(tx, ty-16, 'PLAN (looking down): back wall at the top, public side at the bottom', 15, weight='bold'))
-    s.append(f'<rect x="{tx}" y="{ty-12}" width="{9*S}" height="12" fill="url(#hatch)" stroke="#2b2a33"/><rect x="{tx+9*S}" y="{ty-12}" width="12" height="{16*S+12}" fill="url(#hatch)" stroke="#2b2a33"/>')
-    s.append(f'<rect x="{tx}" y="{ty}" width="{9*S}" height="{16*S}" fill="#fdfdfb" stroke="#2b2a33" stroke-width="2"/>')
+    s.append(f'<rect x="{tx}" y="{ty-12}" width="{SW*S}" height="12" fill="url(#hatch)" stroke="#2b2a33"/><rect x="{tx+SW*S}" y="{ty-12}" width="12" height="{16*S+12}" fill="url(#hatch)" stroke="#2b2a33"/>')
+    s.append(f'<rect x="{tx}" y="{ty}" width="{SW*S}" height="{16*S}" fill="#fdfdfb" stroke="#2b2a33" stroke-width="2"/>')
     for i in range(10): s.append(f'<line x1="{tx+i*S}" y1="{ty}" x2="{tx+i*S}" y2="{ty+16*S}" stroke="#e4e8f0"/>')
-    for j in range(17): s.append(f'<line x1="{tx}" y1="{ty+j*S}" x2="{tx+9*S}" y2="{ty+j*S}" stroke="#e4e8f0"/>')
+    for j in range(17): s.append(f'<line x1="{tx}" y1="{ty+j*S}" x2="{tx+SW*S}" y2="{ty+j*S}" stroke="#e4e8f0"/>')
     for k, (x0, nm) in enumerate(((0, 'U1'), (4.5, 'U2'))):
         s.append(f'<rect x="{tx+x0*S}" y="{ty}" width="{4.5*S}" height="{4.5*S}" fill="#e3c590" stroke="#8a5a12" stroke-width="2.2"/>' + T(tx+(x0+2.25)*S, ty+1.7*S, nm, 22, '#6b5a36', 'middle', 'bold') + T(tx+(x0+2.25)*S, ty+2.3*S, '4.5 × 4.5 × 1.5 ft', 14, '#6b5a36', 'middle'))
-    s.append(f'<line x1="{tx}" y1="{ty+4.5*S}" x2="{tx+9*S}" y2="{ty+4.5*S}" stroke="#6b5a36" stroke-width="5" stroke-dasharray="14 6"/>')
+    s.append(f'<line x1="{tx}" y1="{ty+4.5*S}" x2="{tx+SW*S}" y2="{ty+4.5*S}" stroke="#6b5a36" stroke-width="5" stroke-dasharray="14 6"/>')
     s.append(T(tx+4.5*S, ty+10.5*S, 'LOWER LAYER = the rented deck', 18, '#444', 'middle', 'bold') + T(tx+4.5*S, ty+10.5*S+22, 'flat, 11.5 ft deep, deck level', 15, '#444', 'middle'))
     for nm, (x, y, w, h) in (('4', (0, 0.2, 1.2, 0.8)), ('5', (1.0, 3.6, 1.0, 0.8)), ('6', (0, 15, 1, 1))):
         s.append(f'<rect x="{tx+x*S}" y="{ty+y*S}" width="{w*S}" height="{h*S}" fill="#fff2c8" stroke="#006e66" stroke-width="2.5" stroke-dasharray="6 3"/>' + num(nm, tx+(x+w/2)*S, ty+(y+h/2)*S))
     s.append(num(1, tx+2.25*S, ty+3.4*S)); s.append(num(2, tx+6.7*S, ty+4.5*S)); s.append(num(3, tx+2.0*S, ty+8.0*S))
-    s.append(f'<line x1="{tx-4}" y1="{ty+16*S}" x2="{tx+9*S}" y2="{ty+16*S}" stroke="#111" stroke-width="9"/><line x1="{tx-4}" y1="{ty}" x2="{tx-4}" y2="{ty+16*S}" stroke="#111" stroke-width="9"/>')
+    s.append(f'<line x1="{tx-4}" y1="{ty+16*S}" x2="{tx+SW*S}" y2="{ty+16*S}" stroke="#111" stroke-width="9"/><line x1="{tx-4}" y1="{ty}" x2="{tx-4}" y2="{ty+16*S}" stroke="#111" stroke-width="9"/>')
     s.append(num(7, tx+6.5*S, ty+16*S)); s.append(num(7, tx, ty+8*S))
     for i in range(10): s.append(T(tx+i*S, ty-18, str(i), 11, '#666', 'middle'))
     for j in range(17): s.append(T(tx-10, ty+j*S+4, str(j), 11, '#666', 'end'))
-    s.append(dim_h(tx, tx+9*S, ty+16*S+34, '9 ft wide (front)')); s.append(dim_v(tx-40, ty, ty+16*S, '16 ft long (left side)'))
-    s.append(dim_v(tx+9*S+34, ty, ty+4.5*S, '4.5 ft')); s.append(dim_v(tx+9*S+34, ty+4.5*S, ty+16*S, '11.5 ft'))
+    s.append(dim_h(tx, tx+SW*S, ty+16*S+34, '8 ft wide (front)')); s.append(dim_v(tx-40, ty, ty+16*S, '16 ft long (left side)'))
+    s.append(dim_v(tx+SW*S+34, ty, ty+4.5*S, '4.5 ft')); s.append(dim_v(tx+SW*S+34, ty+4.5*S, ty+16*S, '11.5 ft'))
     sx, base, SS = 700, 360, 44
     s.append(T(sx, 120, 'SIDE: back wall on the left, front on the right', 15, weight='bold'))
     s.append(f'<rect x="{sx}" y="{base}" width="{16*SS}" height="{2*SS}" fill="#33333a"/>' + T(sx+8*SS, base+SS+6, 'rented deck 2 ft above the church floor', 14, '#fff', 'middle'))
@@ -523,10 +524,10 @@ def frame_svg():
     s.append(dim_h(sx, sx+16*SS, base+2*SS+40, '16 ft')); s.append(dim_h(sx, sx+4.5*SS, base-1.5*SS-30, '4.5 ft')); s.append(dim_h(sx+4.5*SS, sx+16*SS, base-1.5*SS-30, '11.5 ft'))
     s.append(dim_v(sx-26, base-1.5*SS, base, '1.5 ft')); s.append(dim_v(sx-26, base, base+2*SS, '2 ft deck'))
     fx, fb, FS = 700, 800, 44
-    s.append(T(fx, 540, 'FRONT: width and heights (9 ft wide)', 15, weight='bold'))
-    s.append(f'<rect x="{fx}" y="{fb}" width="{9*FS}" height="{2*FS}" fill="#33333a"/>' + T(fx+4.5*FS, fb+FS+6, 'rented deck, black skirting', 14, '#fff', 'middle'))
-    s.append(f'<rect x="{fx}" y="{fb-1.5*FS}" width="{9*FS}" height="{1.5*FS}" fill="#e3c590" stroke="#8a5a12" stroke-width="2.2"/><line x1="{fx+4.5*FS}" y1="{fb-1.5*FS}" x2="{fx+4.5*FS}" y2="{fb}" stroke="#8a5a12" stroke-width="2"/>' + T(fx+2.25*FS, fb-0.6*FS, 'U1', 18, '#6b5a36', 'middle', 'bold') + T(fx+6.75*FS, fb-0.6*FS, 'U2', 18, '#6b5a36', 'middle', 'bold'))
-    s.append(dim_h(fx, fx+9*FS, fb+2*FS+36, '9 ft')); s.append(dim_v(fx-26, fb-1.5*FS, fb, '1.5 ft')); s.append(dim_v(fx-26, fb, fb+2*FS, '2 ft'))
+    s.append(T(fx, 540, 'FRONT: width and heights (8 ft wide)', 15, weight='bold'))
+    s.append(f'<rect x="{fx}" y="{fb}" width="{SW*FS}" height="{2*FS}" fill="#33333a"/>' + T(fx+4.5*FS, fb+FS+6, 'rented deck, black skirting', 14, '#fff', 'middle'))
+    s.append(f'<rect x="{fx}" y="{fb-1.5*FS}" width="{SW*FS}" height="{1.5*FS}" fill="#e3c590" stroke="#8a5a12" stroke-width="2.2"/><line x1="{fx+4.5*FS}" y1="{fb-1.5*FS}" x2="{fx+4.5*FS}" y2="{fb}" stroke="#8a5a12" stroke-width="2"/>' + T(fx+2.25*FS, fb-0.6*FS, 'U1', 18, '#6b5a36', 'middle', 'bold') + T(fx+6.75*FS, fb-0.6*FS, 'U2', 18, '#6b5a36', 'middle', 'bold'))
+    s.append(dim_h(fx, fx+SW*FS, fb+2*FS+36, '8 ft')); s.append(dim_v(fx-26, fb-1.5*FS, fb, '1.5 ft')); s.append(dim_v(fx-26, fb, fb+2*FS, '2 ft'))
     s.append('</svg>')
     return '\n'.join(s), W, H
 

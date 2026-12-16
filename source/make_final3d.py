@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault('BOARD_DPI', '25')
 import make_views as mv, board_parts as bp, board_tex as tx, make_boards as mb
 
+SW = mv.SW
 ROOT = mv.ROOT; OUT = os.path.join(ROOT, '2026', 'images', 'final-3d'); os.makedirs(OUT, exist_ok=True)
 W, H, SS = 1920, 1080, 1          # output size
 IN = 12.0                         # inches per foot
@@ -245,13 +246,13 @@ def build(night=False, pr=None):
     cv = Canvas(bg); k = 1.0 if not night else .28; cv.dim = 1.0 if not night else .35
     # church: floor, walls above the banners
     cv.poly(pr, [(-12, 30, -2), (20, 30, -2), (20, -3, -2), (-12, -3, -2)], (78, 72, 66), k * .9)
-    cv.quad(pr, [(-6, 0, 7), (9, 0, 7), (9, 0, 13), (-6, 0, 13)], solid((120, 112, 100)), k * .8)
-    cv.quad(pr, [(9, 0, 7), (9, 22, 7), (9, 22, 13), (9, 0, 13)], solid((120, 112, 100)), k * .7)
+    cv.quad(pr, [(-6, 0, 7), (SW, 0, 7), (SW, 0, 13), (-6, 0, 13)], solid((120, 112, 100)), k * .8)
+    cv.quad(pr, [(SW, 0, 7), (SW, 22, 7), (SW, 22, 13), (SW, 0, 13)], solid((120, 112, 100)), k * .7)
     cv.quad(pr, [(-6, 0, -2), (0, 0, -2), (0, 0, 7), (-6, 0, 7)], solid((110, 102, 92)), k * .7)
-    cv.quad(pr, [(9, 16, -2), (9, 22, -2), (9, 22, 7), (9, 16, 7)], solid((110, 102, 92)), k * .6)
+    cv.quad(pr, [(SW, 16, -2), (SW, 22, -2), (SW, 22, 7), (SW, 16, 7)], solid((110, 102, 92)), k * .6)
     # banners (the real print files)
     bdir = os.path.join(ROOT, '2026', 'banners')
-    for fn_, q in (('back-banner-9x7ft.jpg', [(0, -.02, 0), (9, -.02, 0), (9, -.02, 7), (0, -.02, 7)]), ('right-banner-16x7ft.jpg', [(8.98, 0, 0), (8.98, 16, 0), (8.98, 16, 7), (8.98, 0, 7)])):
+    for fn_, q in (('back-banner-8x7ft.jpg', [(0, -.02, 0), (SW, -.02, 0), (SW, -.02, 7), (0, -.02, 7)]), ('right-banner-16x7ft.jpg', [(SW - .02, 0, 0), (SW - .02, 16, 0), (SW - .02, 16, 7), (SW - .02, 0, 7)])):
         b = Image.open(os.path.join(bdir, fn_)).convert('RGBA'); b.thumbnail((1800, 1800)); cv.quad(pr, q, b, k * (1 if not night else 1.6))
     for e in mv.E:
         nm, b, z0, z1, poly = e['name'], e['b'], e['z0'], e['z1'], e['poly']
@@ -294,12 +295,12 @@ def build(night=False, pr=None):
         elif nm == 'far village':
             r = random.Random(3)
             for i in range(10):
-                x, y = 7.85 + r.uniform(0, .45), 5.3 + i * .36; s = r.uniform(.2, .32)
+                x, y = poly[0][0] + .05 + r.uniform(0, .45), 5.3 + i * .36; s = r.uniform(.2, .32)
                 prism(cv, pr, [(x, y), (x + s, y), (x + s, y + s * .8), (x, y + s * .8)], 3.0, 3.0 + s, lambda L: texture('farhouse', L, .3, .35, i), top=(225, 220, 205), k=k)
         elif nm.startswith('Magi shelf'):
             prism(cv, pr, poly, 3.6, 3.68, lambda L: texture('rock', L, .1, .8, 2), top=lambda w, h: texture('rock', w, h, .8, 2), k=k)
             for i in range(5):
-                f = figure_sprite(pr, 8.85, 5.6 + i * .55, 3.68, .28, 'camel' if i % 2 else 'king', night); f and cv.sprite(f[0], f[1])
+                f = figure_sprite(pr, SW - .15, 5.6 + i * .55, 3.68, .28, 'camel' if i % 2 else 'king', night); f and cv.sprite(f[0], f[1])
         elif nm.startswith('pond'):
             prism(cv, pr, poly, 0, .1, lambda L: texture('stone', L, .1, .6, 1), top=lambda w, h: texture('water', w, h, 1, 7), k=k)
         elif nm == 'rock outcrop':
@@ -310,7 +311,7 @@ def build(night=False, pr=None):
                 pts = [(cx + rad * r.uniform(.7, 1.1) * math.cos(t), cy + rad * r.uniform(.7, 1.1) * math.sin(t)) for t in [i * 2 * math.pi / 7 for i in range(7)]]
                 prism(cv, pr, pts, 0, hh, lambda L, j=j: texture('rock', L, .8, .5, 30 + j), top=lambda w, h, j=j: texture('rock', w, h, .5, 50 + j), k=k * r.uniform(.75, .95))
         elif nm == 'boulder': prism(cv, pr, poly, z0, z1, lambda L: texture('rock', L, .3, .6, 13), top=(140, 128, 110), k=k)
-        elif nm == 'plaque': prism(cv, pr, [(3.2, 15.8), (5.2, 15.8), (5.2, 15.85), (3.2, 15.85)], .4, .82, lambda L: texture('wood', L, .42, 1, 2), top=(150, 115, 70), k=k)
+        elif nm == 'plaque': x0p = min(q[0] for q in poly); prism(cv, pr, [(x0p, 15.8), (x0p + 2, 15.8), (x0p + 2, 15.85), (x0p, 15.85)], .4, .82, lambda L: texture('wood', L, .42, 1, 2), top=(150, 115, 70), k=k)
         elif nm == 'path of light':
             cv.poly(pr, [(x, y, .04) for x, y in poly], (242, 184, 75), 1.0 if not night else 1.15, .85)
         elif e['kind'] == 'tree':
@@ -326,7 +327,7 @@ def build(night=False, pr=None):
                 ImageDraw.Draw(im).polygon(pts, fill=(242, 184, 75))
             cv.sprite(fw, star, True)
             for j in range(5):            # gold rays star -> cave roof
-                a, bb = pr(cx, cy, 11.5), pr(4.4 + j * .3, 7.4 + j * .15, 3.3)
+                a, bb = pr(cx, cy, 11.5), pr(mv.C[0] + j * .3, mv.C[1] + j * .15, 3.3)
                 cv.sprite(min(a[2], bb[2]), lambda im, a=a, bb=bb: ImageDraw.Draw(im, 'RGBA').line([a[:2], bb[:2]], fill=(242, 200, 110, 140), width=2), True)
         elif e['kind'] == 'strands':
             cx = sum(q[0] for q in poly) / len(poly); cy = sum(q[1] for q in poly) / len(poly)

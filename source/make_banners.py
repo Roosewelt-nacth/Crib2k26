@@ -1,7 +1,7 @@
-"""Backdrop banners for block J: back wall 9 ft wide x 7 ft high, right wall 16 ft wide x 7 ft high.
+"""Backdrop banners for block J: back wall 8 ft wide x 7 ft high, right wall 16 ft wide x 7 ft high.
 One continuous Bethlehem night scene across the corner (the back banner's right edge meets the right banner's left edge).
 Units: 1 SVG unit = 1 inch. Outputs in 2026/banners/:
-  back-banner-9x7ft.svg / .pdf / .png and right-banner-16x7ft.svg / .pdf / .png  (print files; the PDF is vector at full size)
+  back-banner-8x7ft.svg / .pdf / .png and right-banner-16x7ft.svg / .pdf / .png  (print files; the PDF is vector at full size)
   banners-measured.png  (both banners with dimensions and what stands in front of them)
 Run: python source/make_banners.py"""
 import os, sys, math, random, subprocess
@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_blocks as mb
 
 ROOT = mb.ROOT; OUT = os.path.join(ROOT, '2026', 'banners'); os.makedirs(OUT, exist_ok=True)
-H = 84; BW = 108; RW = 192; PW = BW + RW          # inches
+H = 84; BW = 96; RW = 192; PW = BW + RW          # inches
 
 def ridge(y0, amps, x0=0, x1=PW, step=3, seed=0):
     """Closed path of a hill range: ridgeline y0 + sum of sines, filled down to the bottom."""
@@ -56,8 +56,8 @@ def scene(photo=False, rf_photo=None):
          '<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF1CF" stop-opacity=".55"/><stop offset=".35" stop-color="#F2B84B" stop-opacity=".18"/><stop offset="1" stop-color="#F2B84B" stop-opacity="0"/></radialGradient>'
          '</defs>']
     if not photo: o.append(f'<rect x="0" y="0" width="{PW}" height="{H}" fill="url(#sky)"/>')
-    # the real star hangs at x 7.8 ft on the back wall: a soft glow behind it
-    o.append(f'<ellipse cx="94" cy="8" rx="26" ry="20" fill="url(#glow)"/>')
+    # the real star hangs at x 6.8 ft on the back wall: a soft glow behind it
+    o.append(f'<ellipse cx="82" cy="8" rx="26" ry="20" fill="url(#glow)"/>')
     for _ in range(0 if photo else 420):
         x = rnd.uniform(0, PW); y = rnd.uniform(0, 46) ** 1.08
         r = rnd.choice((0.18, 0.22, 0.28, 0.35, 0.5)); c = '#F2B84B' if rnd.random() < 0.12 else '#FFF1CF'
@@ -109,7 +109,7 @@ def measured(inner):
          f'<rect width="{Wpx}" height="{Hpx}" fill="#faf8f2"/>',
          f'<text x="{pad}" y="34" font-size="22" font-weight="bold" fill="#2b2a33">Block J backdrop banners: one night scene across the corner (feet; drawn as if the corner were unfolded)</text>',
          f'<text x="{pad}" y="60" font-size="14" fill="#555">Print on matt flex or fabric. Bottom edge sits on the stage deck. Above the banners, from 7 ft up to the ceiling (about 13 ft above the deck), hangs the blue drape with gold stars.</text>']
-    for x0, w, lab in ((0, BW, 'BACK WALL BANNER · 9 ft wide × 7 ft high (108 × 84 in)'), (BW, RW, 'RIGHT WALL BANNER · 16 ft wide × 7 ft high (192 × 84 in)')):
+    for x0, w, lab in ((0, BW, 'BACK WALL BANNER · 8 ft wide × 7 ft high (96 × 84 in)'), (BW, RW, 'RIGHT WALL BANNER · 16 ft wide × 7 ft high (192 × 84 in)')):
         o.append(f'<svg x="{X(x0)}" y="{Y(0)}" width="{w*S}" height="{H*S}" viewBox="{x0} 0 {w} {H}" preserveAspectRatio="none"><g>{inner}</g></svg>')
         o.append(f'<rect x="{X(x0)}" y="{Y(0)}" width="{w*S}" height="{H*S}" fill="none" stroke="#2b2a33" stroke-width="2"/>')
         o.append(f'<text x="{X(x0)+w*S/2}" y="{Y(H)+70}" font-size="16" font-weight="bold" text-anchor="middle" fill="#2b2a33">{lab}</text>')
@@ -154,7 +154,7 @@ def photo_base():
     band = ph.crop((0, max(top, 0), ph.width, min(top+Hh, ph.height)))
     right = band.resize((RW*PPI, band.height), Image.LANCZOS)           # one photo across the 16 ft banner
     pano.paste(right, (BW*PPI, max(-top, 0)))
-    pano.paste(ImageOps.mirror(right.crop((0, 0, BW*PPI, band.height))), (0, max(-top, 0)))   # its mirror on the 9 ft banner: the fold is the wall corner
+    pano.paste(ImageOps.mirror(right.crop((0, 0, BW*PPI, band.height))), (0, max(-top, 0)))   # its mirror on the 8 ft banner: the fold is the wall corner
     # grade: cool the sky, turn the warm sand into dusk violet-brown, darken slightly
     r, g, b = pano.split()
     r = r.point(lambda v: int(v*0.72)); g = g.point(lambda v: int(v*0.70)); b = b.point(lambda v: min(255, int(v*1.05+18)))
@@ -163,7 +163,7 @@ def photo_base():
 
 def plain_photo():
     """The photo alone, zoomed in so the hills fill the lower 60% (hilltops about 4 ft up), upscaled to PPI with light sharpening.
-    One copy across the 16 ft banner, its mirror on the 9 ft banner so the hills meet at the corner."""
+    One copy across the 16 ft banner, its mirror on the 8 ft banner so the hills meet at the corner."""
     from PIL import Image, ImageOps, ImageFilter
     ph = Image.open(PHOTO).convert('RGB'); Hh = H*PPI
     ridge, x0 = 2950, ZOOM_X0                           # hilltop row in the photo; left edge of the zoomed window
@@ -193,12 +193,12 @@ def build_photo(inner_overlay, base):
 if __name__ == '__main__' and os.path.exists(PHOTO):
     from PIL import Image
     pano = plain_photo(); W, Hh = pano.size     # the photo alone: no tint, no painted extras (owner's choice, 20 Nov)
-    for name, x0, w in (('back-banner-9x7ft', 0, BW), ('right-banner-16x7ft', BW, RW)):
+    for name, x0, w in (('back-banner-8x7ft', 0, BW), ('right-banner-16x7ft', BW, RW)):
         im = pano.crop((x0*PPI, 0, (x0+w)*PPI, Hh))
         im.save(os.path.join(OUT, name + '.jpg'), quality=92, dpi=(PPI, PPI))
         im.save(os.path.join(OUT, name + '.pdf'), resolution=PPI)
         im.resize((w*12, H*12), Image.LANCZOS).save(os.path.join(OUT, name + '.png')); print(name, im.size)
-    for n in ('back-banner-9x7ft.svg', 'right-banner-16x7ft.svg'):
+    for n in ('back-banner-8x7ft.svg', 'right-banner-16x7ft.svg'):
         p = os.path.join(OUT, n)
         if os.path.exists(p): os.remove(p)
     pano.resize((PW*5, H*5), Image.LANCZOS).save(os.path.join(OUT, 'pano-preview.png'))
@@ -208,7 +208,7 @@ if __name__ == '__main__' and os.path.exists(PHOTO):
     shot(m, wpx, hpx, os.path.join(OUT, 'banners-measured.png')); os.remove(os.path.join(OUT, 'pano-preview.png')); print('measured')
 elif __name__ == '__main__':
     inner = scene()
-    for name, x0, w in (('back-banner-9x7ft', 0, BW), ('right-banner-16x7ft', BW, RW)):
+    for name, x0, w in (('back-banner-8x7ft', 0, BW), ('right-banner-16x7ft', BW, RW)):
         s = svg_for(x0, w, inner)
         open(os.path.join(OUT, name + '.svg'), 'w', encoding='utf8').write(s)
         shot(s.replace(f'width="{w}in" height="{H}in"', f'width="{w*12}" height="{H*12}"'), w*12, H*12, os.path.join(OUT, name + '.png'))

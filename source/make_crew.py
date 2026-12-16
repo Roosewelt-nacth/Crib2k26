@@ -15,7 +15,7 @@ def crew_pic(b):
     mine = [e for e in mv.E if e['b'] == b]
     xs = [x for e in mine for x, y in e['poly']]; ys = [y for e in mine for x, y in e['poly']]
     x0, x1, y0, y1 = min(xs)-0.8, max(xs)+0.8, min(ys)-0.8, max(ys)+0.8
-    if b in ('A', 'J', 'I', 'H', 'L'): x0, x1, y0, y1 = -0.3, 9.3, -0.3, 16.3
+    if b in ('A', 'J', 'I', 'H', 'L'): x0, x1, y0, y1 = -0.3, mv.SW+0.3, -0.3, 16.3
     S = min(780/(x1-x0), 560/(y1-y0)); W, H = 1800, 680
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{mv.DEFS}<rect width="{W}" height="{H}" fill="#ffffff"/>']
     s.append(mv.T(20, 30, 'FROM THE PUBLIC SPOT', 20, weight='bold'))
@@ -66,9 +66,9 @@ def dims_lines(k):
                 w = d = math.hypot(p[0][0]-p[len(p)//2][0], p[0][1]-p[len(p)//2][1])
             else:
                 xs = [q[0] for q in p]; ys = [q[1] for q in p]; w = max(xs)-min(xs); d = max(ys)-min(ys)
-            if nm == 'deck + skirting': txt = '9 ft wide at the front × 16 ft deep; skirting 2 ft'
-            elif nm in ('right-wall print', 'back-wall print'): txt = '5 ft high; wall length ' + ('16 ft' if 'right' in nm else '9 ft')
-            elif nm in ('right-wall drape', 'back-wall drape'): txt = 'from 5 ft up to the ceiling (about 13 ft); wall length ' + ('16 ft' if 'right' in nm else '9 ft')
+            if nm == 'deck + skirting': txt = '8 ft wide at the front × 16 ft deep; skirting 2 ft'
+            elif nm in ('right-wall print', 'back-wall print'): txt = '5 ft high; wall length ' + ('16 ft' if 'right' in nm else '8 ft')
+            elif nm in ('right-wall drape', 'back-wall drape'): txt = 'from 5 ft up to the ceiling (about 13 ft); wall length ' + ('16 ft' if 'right' in nm else '8 ft')
             else: txt = f'{max(w,d):.1f} × {min(w,d):.1f} ft, {z:.1f} ft high' if z > 0.05 else f'{max(w,d):.1f} × {min(w,d):.1f} ft'
         out.setdefault((nm, txt), 0); out[(nm, txt)] += 1
     return [(nm + (f' (×{c})' if c > 1 else ''), t) for (nm, t), c in out.items()]
@@ -118,8 +118,8 @@ def top_crop(k):
     els = [e for e in mv.E if e['b'] == k and e['name'] != 'selfie mirror']
     xs = [x for e in els for x, y in e['poly']]; ys = [y for e in els for x, y in e['poly']]
     if not xs and k not in ('A', 'H', 'J'): return None
-    if k in ('A', 'H', 'J'): x0, x1, y0, y1 = 0, 9, 0, 16
-    else: x0, x1, y0, y1 = max(min(xs)-1.0, 0), min(max(xs)+1.0, 9), max(min(ys)-1.0, 0), min(max(ys)+1.0, 16)
+    if k in ('A', 'H', 'J'): x0, x1, y0, y1 = 0, mv.SW, 0, 16
+    else: x0, x1, y0, y1 = max(min(xs)-1.0, 0), min(max(xs)+1.0, mv.SW), max(min(ys)-1.0, 0), min(max(ys)+1.0, 16)
     box = (int(L+x0/9*(Rr-L)), int(Tp+y0/16*(Bt-Tp)), int(L+x1/9*(Rr-L)), int(Tp+y1/16*(Bt-Tp)))
     path = os.path.join(OUT, 'img', f'{k}-above.jpg'); im.crop(box).save(path, quality=90); return f'img/{k}-above.jpg'
 
@@ -136,12 +136,12 @@ def card(k):
     b = mb.B[k]; look, mat = mp.LOOK[k]; pic = crew_pic(k); tt = totals(k); a, e = window(k)
     steps = [short(s) for s in b['steps'] if not s.isupper()][:(10 if k == 'H' else 8)]; sd = step_dates(k, len(steps))
     dl = dims_lines(k)
-    prompt = ('Stage: 9 ft wide at the SHORT front, 16 ft DEEP along the long left side (do not swap). Attached: (1) the final photo of the whole crib, to match its look and materials; (2) a picture of ONE block, to match its shape and place. '
+    prompt = ('Stage: 8 ft wide at the SHORT front, 16 ft DEEP along the long left side (do not swap). Attached: (1) the final photo of the whole crib, to match its look and materials; (2) a picture of ONE block, to match its shape and place. '
               'Create ONE real-looking phone photograph of just this block as built, seen from the front-left at a three-quarter angle, turned about 33 degrees as in the attached picture, on a plain light-grey background with soft warm light. '
               f'BLOCK {k}, {mv.NAMES[k]}: {look} {"" if k == "A" else "Size and place: " + b["where"] + " "}Materials: {mat}. Real physical handmade model, not CGI, not an illustration. No Christmas tree, no snow, no text. '
               'Palette: lamp gold, warm white, Mary blue, midnight blue, dusk violet, mist blue, limestone, sand, ochre, olive; no red, bright green or pink. 16:9.')
     extra_dim = ''
-    if k == 'A': extra_dim = '<tr><td>Frame heights</td><td>0 ft for the first 5.5 ft from the front, ramp up to 3.0 ft by 9 ft, 3.0 ft to the back; left terrace boxes 0.8 / 1.2 / 1.6 / 2.0 ft</td></tr>'
+    if k == 'A': extra_dim = '<tr><td>Frame heights</td><td>0 ft for the first 5.5 ft from the front, ramp up to 3.0 ft by 8 ft, 3.0 ft to the back; left terrace boxes 0.8 / 1.2 / 1.6 / 2.0 ft</td></tr>'
     drows = ''.join(f'<tr><td>{html.escape(nm)}</td><td>{html.escape(t)}</td></tr>' for nm, t in dl[:12]) + extra_dim
     srows = ''.join(f'<li><span class="d">{d}</span><span>{html.escape(t)}</span></li>' for d, t in zip(sd, steps))
     items = ''.join('<tr><td>%s</td><td>%s</td><td class="n">%s</td><td class="n">%s</td><td class="n">%s</td></tr>' % (html.escape(r[0]), html.escape(r[1]), inr(n(r[2])), inr(n(r[3])), inr(n(r[4]))) for r in b['rows'] if r[0] != 'Total')
@@ -170,7 +170,7 @@ def start_pages():
     rows += f'<tr><td></td><td>Spare (10%)</td><td class="n">{inr(tot[0]-base[0])}</td><td class="n">{inr(tot[1]-base[1])}</td><td class="n">{inr(tot[2]-base[2])}</td></tr>'
     rows += f'<tr class="tot"><td></td><td>TOTAL TO BUDGET</td><td class="n">{inr(tot[0])}</td><td class="n">{inr(tot[1])}</td><td class="n">{inr(tot[2])}</td></tr>'
     thumbs = ''
-    p1 = (f'<section class="pg"><div class="head" style="background:#2b2a33"><div><h1>Crib 2026 · That Night in Bethlehem · START HERE</h1><p>Opens 24 December 2026 · stage 9 ft wide × 16 ft deep · 13 blocks (A, B, C, E to N; there is no D, the rock hill is part of B)</p></div></div>'
+    p1 = (f'<section class="pg"><div class="head" style="background:#2b2a33"><div><h1>Crib 2026 · That Night in Bethlehem · START HERE</h1><p>Opens 24 December 2026 · stage 8 ft wide × 16 ft deep · 13 blocks (A, B, C, E to N; there is no D, the rock hill is part of B)</p></div></div>'
           f'<div class="cols" style="margin-top:6px"><div><img src="img/final-look.jpg" style="width:100%;border-radius:6px;border:1px solid #cfc9b8"><div style="display:flex;gap:6px;margin-top:5px;align-items:flex-start"><img src="img/final-top.jpg" style="height:96mm;border-radius:6px;border:1px solid #cfc9b8"><div style="font-size:11.5px;color:#444"><b>Final look</b>: the finished crib from the public spot (above) and from directly above (left). Generated pictures; the crew builds to the blueprints in the crew pack.</div></div></div>'
           f'<div class="box"><h2>What it costs (₹, rough, ±25%)</h2><table><tr><th>Block</th><th>Name</th><th class="n">Reuse</th><th class="n">Lean</th><th class="n">New</th></tr>{rows}</table>'
           '<p style="font-size:11.5px;margin:4px 0 0"><b>Reuse</b> = figures from 2023, stage and lights rented. <b>Lean</b> = reuse and make it yourself, own lights. <b>New</b> = buy everything new. Pick one with the committee.</p></div></div></section>')

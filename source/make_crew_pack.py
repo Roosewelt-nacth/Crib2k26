@@ -26,7 +26,7 @@ def page1(k):
     b = mb.B[k]; look, mat = mp.LOOK[k]; pic = mc.crew_pic(k)
     steps = [mc.short(s, 120) for s in b['steps'] if not s.isupper()][:5]
     items = [f'{r[0]} ({r[1]})' for r in b['rows'] if r[0] != 'Total'][:7]
-    prompt = ('Stage: 9 ft wide at the SHORT front, 16 ft DEEP along the long left side (do not swap). Attached: (1) the final photo of the whole crib, to match its look and materials; (2) a picture of ONE block, to match its shape and place. '
+    prompt = ('Stage: 8 ft wide at the SHORT front, 16 ft DEEP along the long left side (do not swap). Attached: (1) the final photo of the whole crib, to match its look and materials; (2) a picture of ONE block, to match its shape and place. '
               'Create ONE real-looking phone photograph of just this block as built, seen from the front-left at a three-quarter angle, turned about 33 degrees as in the attached picture, on a plain light-grey background with soft warm light. '
               f'BLOCK {k}, {mv.NAMES[k]}: {look} {"" if k == "A" else "Size and place: " + b["where"] + " "}Materials: {mat}. Real physical handmade model, not CGI, not an illustration. No Christmas tree, no snow, no text. '
               'Palette: lamp gold, warm white, Mary blue, midnight blue, dusk violet, mist blue, limestone, sand, ochre, olive; no red, bright green or pink. 16:9.')
@@ -88,13 +88,13 @@ def obj_pages(k):
 
 def banner_page():
     bd = os.path.join(ROOT, '2026', 'banners')
-    for n in ('banners-measured.png', 'back-banner-9x7ft.png', 'right-banner-16x7ft.png'): shutil.copy(os.path.join(bd, n), os.path.join(OUT, 'img', n))
+    for n in ('banners-measured.png', 'back-banner-8x7ft.png', 'right-banner-16x7ft.png'): shutil.copy(os.path.join(bd, n), os.path.join(OUT, 'img', n))
     pj = f'Page {npg("J")} of {npg("J")} · banners'
     return (f'<section class="pg">{mc.head("J", "The two banners: print files and measurements", pj)}'
             '<div class="box" style="margin-top:6px"><img src="img/banners-measured.png" style="width:100%;max-height:58mm;object-fit:contain"></div>'
-            '<div class="cols3" style="grid-template-columns:108fr 192fr"><div class="box"><h2>Back wall · 9 ft × 7 ft</h2><img src="img/back-banner-9x7ft.png" style="width:100%"></div>'
+            '<div class="cols3" style="grid-template-columns:108fr 192fr"><div class="box"><h2>Back wall · 8 ft × 7 ft</h2><img src="img/back-banner-8x7ft.png" style="width:100%"></div>'
             '<div class="box"><h2>Right wall · 16 ft × 7 ft</h2><img src="img/right-banner-16x7ft.png" style="width:100%"></div></div>'
-            '<p class="note">Print files at full size: 2026/banners/back-banner-9x7ft.pdf and right-banner-16x7ft.pdf (full size, 100 px per inch; JPG also there; the free Pexels night photo as it is, see 2026/banners/source/SOURCES.txt). Matt flex or fabric, eyelets every 1 ft along the top. Bottom edge on the deck, top at 7 ft; the blue drape hangs above from 7 ft to the ceiling.</p></section>')
+            '<p class="note">Print files at full size: 2026/banners/back-banner-8x7ft.pdf and right-banner-16x7ft.pdf (full size, 100 px per inch; JPG also there; the free Pexels night photo as it is, see 2026/banners/source/SOURCES.txt). Matt flex or fabric, eyelets every 1 ft along the top. Bottom edge on the deck, top at 7 ft; the blue drape hangs above from 7 ft to the ceiling.</p></section>')
 
 def team_cover(lab, ks):
     svg, legend = tp.team_layout_svg(ks)
@@ -118,11 +118,11 @@ def start_pages():
             if mc.have(n): shutil.copy(os.path.join(mc.GENDIR, n + '.jpg'), os.path.join(OUT, 'img', n + '.jpg'))
     team = ''.join(f'<tr><td><b>{k}</b></td><td>{html.escape(mv.NAMES[k])}</td><td>{mc.fd(*mc.window(k))}</td><td>{html.escape(mb.B[k]["team"])}</td></tr>' for k in mb.ALL)
     checks = ['The church socket right behind the stage (back-left corner): exact spot and circuit rating', 'Deck height (2 ft assumed), size, level, and whether you may screw into it', 'Ceiling height (about 15 ft assumed) and ceiling type', 'Altar centred on the front wall; crib at its right end', 'Exit and the deck load rating', 'Work-at-height rules for hanging block I', 'How much 2023 plywood still exists']
-    p1 = (f'<section class="pg"><div class="head" style="background:#2b2a33"><div><h1>Crib 2026 · That Night in Bethlehem · crew pack</h1><p>Opens 24 December 2026 · stage 9 ft wide × 16 ft deep · 13 blocks (A, B, C, E to N; there is no D, the rock hill is part of B)</p></div></div>'
+    p1 = (f'<section class="pg"><div class="head" style="background:#2b2a33"><div><h1>Crib 2026 · That Night in Bethlehem · crew pack</h1><p>Opens 24 December 2026 · stage 8 ft wide × 16 ft deep · 13 blocks (A, B, C, E to N; there is no D, the rock hill is part of B)</p></div></div>'
           f'<div class="cols" style="margin-top:6px"><div><img src="img/final-look.jpg" style="width:100%;border-radius:6px;border:1px solid #cfc9b8"><div style="display:flex;gap:6px;margin-top:5px;align-items:flex-start"><img src="img/final-top.jpg" style="height:96mm;border-radius:6px;border:1px solid #cfc9b8"><div style="font-size:11.5px;color:#444"><b>The finished crib</b> from the public spot and from directly above. Generated pictures: build to the blueprints on pages 2 and 3 of your block.</div></div></div>'
           f'<div><div class="box"><h2>Who builds what, and when</h2><table><tr><th>Block</th><th>Name</th><th>Build window</th><th>Team</th></tr>{team}</table></div>'
           f'<div class="box"><h2>How to use this pack</h2><ol><li>Find your block letter.</li><li>Page 1: what it looks like and a prompt for a picture of the finished block.</li><li>Page 2: the blueprint drawing. Page 3: every numbered part with its exact size and place, and the cut list. Page 4: the steps, in order. Pages 5 onward: every object one by one, with its size, materials (reuse first) and simple steps anyone can follow alone. Tick "done when" and hand over.</li></ol></div></div></div></section>')
-    p2 = (f'<section class="pg"><div class="head" style="background:#2b2a33"><div><h1>The whole crib: front, side and top, plus the view from the public spot</h1><p>Feet. Stage 9 ft wide at the front × 16 ft deep. Letters are the block letters.</p></div></div>'
+    p2 = (f'<section class="pg"><div class="head" style="background:#2b2a33"><div><h1>The whole crib: front, side and top, plus the view from the public spot</h1><p>Feet. Stage 8 ft wide at the front × 16 ft deep. Letters are the block letters.</p></div></div>'
           f'<div class="box" style="margin-top:6px"><img src="img/final-blueprint.png" style="width:100%;max-height:150mm;object-fit:contain"></div>'
           f'<div class="box"><h2>Check on site first</h2>{"".join("<span style=&quot;margin-right:18px&quot;>☐ " + html.escape(c) + "</span>" for c in checks)}</div></section>').replace('&quot;', '"')
     return p1 + p2

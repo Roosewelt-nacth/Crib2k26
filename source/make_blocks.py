@@ -26,21 +26,21 @@ def add(k, **kw): B[k] = kw
 
 add('A', name='Two-layer stage', items='12 second layer (the upper level); the rented deck stays as the lower level',
     window='20 Nov → 5 Dec', days='4', phase='20–22 Nov: measure on site and buy wood (week 1). 23 Nov – 5 Dec: build in the workshop and fit on the deck.',
-    where='Lower level: the rented deck, flat, 9 ft wide × 16 ft long, 2 ft above the church floor. Upper level: a plywood box 9 ft wide × 4.5 ft deep × 1.5 ft high against the back wall (the step starts 11.5 ft from the front). Black skirting on the front and the left side.',
+    where='Lower level: the rented deck, flat, 8 ft wide × 16 ft long, 2 ft above the church floor. Upper level: a plywood box 8 ft wide × 4.5 ft deep × 1.5 ft high against the back wall (the step starts 11.5 ft from the front). Black skirting on the front and the left side.',
     rows=[['Plywood 9–12 mm, 8 × 4 ft', '3 sheets', '1,950', '3,900', '5,100'],
           ['Pine battens 2 × 2 in', '~90 ft', '1,800', '2,000', '2,800'],
           ['Screws, brackets, clamps, wood glue', 'lot', '400', '400', '700'],
-          ['Black pleated skirting + Velcro (reuse the 2023 skirting for about half the 25 ft)', '25 ft run × 2 ft', '0', '900', '3,000'],
+          ['Black pleated skirting + Velcro (reuse the 2023 skirting for about half the 24 ft)', '24 ft run × 2 ft', '0', '900', '3,000'],
           ['Fire-retardant spray (all cloth, thermocol, cotton)', '4 L', '1,200', '1,200', '2,000'],
           ['Hatch lids, hinges, floor markers', 'lot', '200', '300', '500']],
-    before=['Measure the real deck: height (2 ft assumed), size, level, and whether you may screw into it. If not, clamp and weigh the boxes down.', 'Mark the 9 × 16 ft grid and the step line 11.5 ft from the front with tape.'],
+    before=['Measure the real deck: height (2 ft assumed), size, level, and whether you may screw into it. If not, clamp and weigh the boxes down.', 'Mark the 8 × 16 ft grid and the step line 11.5 ft from the front with tape.'],
     done=['Both boxes are rigid: two people can stand on any part without flex.', 'Hatch lids A, B and C open easily and are labelled.', 'Skirting hides the open front and left side down to the floor.', 'Every piece passes through the church door.'],
     hands='Everything stands on A. B, C, E, F, G, K, L and M go on after A is placed; H uses the hatches.',
     tools='Saw, drill, screw gun, spirit level, tape measure, staple gun')
 
 add('B', name='Cave, rock hill and Holy Family', items='2 cave, 3 Holy Family with ox, donkey and manger, 5 rock hill',
     window='23 Nov → 14 Dec', days='14',
-    where='One unit about 7 × 6 ft, 3.3 ft high, on the lower level with its back against the step. Cave 4 × 2.5 ft at floor level, turned 33° so the 3 ft wide mouth faces the public spot V; arch 2.5 ft high, centre x 4.4, y 7.4. Hill top and house floor at +3.3 ft. Figures 2 ft (hero scale 1:3), ox and donkey about 1 ft.',
+    where='One unit about 7 × 6 ft, 3.3 ft high, on the lower level with its back against the step. Cave 4 × 2.5 ft at floor level, turned 33° so the 3 ft wide mouth faces the public spot V; arch 2.5 ft high, centre x 4.1, y 7.4. Hill top and house floor at +3.3 ft. Figures 2 ft (hero scale 1:3), ox and donkey about 1 ft.',
     rows=[['Hill frame: pine battens 2 × 2 in, screws', '~70 ft', '1,400', '1,600', '2,200'],
           ['Chicken mesh 3 ft wide + binding wire (hill and cave shell)', '30 ft', '900', '900', '1,200'],
           ['Plaster of Paris 25 kg (dip old cloth strips in it)', '3 bags', '1,350', '1,800', '2,400'],
@@ -70,7 +70,7 @@ add('C', name='House with upper room', items='4 house with the upper guest room 
 
 add('E', name="Shepherds' field", items='8 shepherds, sheep and campfire; 11 sheepfold; 13 watchtower; the dry-stone step wall',
     window='26 Nov → 11 Dec', days='6',
-    where='Left side. Lower level: a low terrace wall 1.55 × 0.25 ft, 0.5 ft high (x 0–1.55, y 6.3), 2 standing shepherds 1 ft tall and 1 lying down, 14 sheep spread from y 4.6 to 9.6, a campfire at x 1.0, y 8.3, a black goat-hair tent, boulders, thorn bushes, a stone trough and a fig tree. Upper level behind the step: sheepfold 2 × 1.3 ft (x 0.4–2.4, y 1.75–3.05) and a 1 ft round watchtower 1.5 ft tall at x 3.0, y 1.0. The step face (9 ft × 1.5 ft) is faced as a dry-stone wall.',
+    where='Left side. Lower level: a low terrace wall 1.55 × 0.24 ft, 0.5 ft high (x 0–1.55, y 6.3), 2 standing shepherds 1 ft tall and 1 lying down, 14 sheep spread from y 4.6 to 9.6, a campfire at x 1.0, y 8.3, a black goat-hair tent, boulders, thorn bushes, a stone trough and a fig tree. Upper level behind the step: sheepfold 2 × 1.3 ft (x 0.4–2.4, y 1.75–3.05) and a 1 ft round watchtower 1.5 ft tall at x 3.0, y 1.0. The step face (8 ft × 1.5 ft) is faced as a dry-stone wall.',
     rows=[['2 mm foam board 8 × 4 ft, UV printed (Team 1 board T1-1): step-wall face, sheepfold, watchtower, terrace wall, tent, trough', '1 board', '1,800', '1,800', '2,300'],
           ['Soil, sand, artificial grass, moss', 'lot', '900', '900', '1,300'],
           ['Touch-up paint for cut edges', 'lot', '200', '250', '300'],
@@ -99,7 +99,7 @@ add('F', name='Pipe-cleaner angel choir', items='9 the angel choir (replaces the
 
 add('G', name='Village street', items='16–18 five houses stepping down toward the back, 19 cobbled street that narrows away from you, 20 well, 21 census table, 22 donkeys and travellers, market stall, palm, chickens',
     window='30 Nov → 17 Dec', days='9',
-    where='Right wall side, all on the flat lower level. Five foam-board houses along the right wall, tallest at the front: 3.5 / 3.0 / 2.5 / 2.0 / 1.5 ft (1:6, people 1 ft). Street 1.25 ft wide at the front (y 16) narrowing to 0.55 ft at the back (y 9.2). Well, census table, donkeys, a market stall at the front and a palm at the back.',
+    where='Right wall side, all on the flat lower level. Five foam-board houses along the right wall, tallest at the front: 3.5 / 3.0 / 2.5 / 2.0 / 1.5 ft (1:6, people 1 ft). Street 1.24 ft wide at the front (y 16) narrowing to 0.55 ft at the back (y 9.2). Well, census table, donkeys, a market stall at the front and a palm at the back.',
     rows=[['2 mm foam board 8 × 4 ft, UV printed (Team 5 boards T5-1, T5-2, T5-3 and shared board S2, which also holds Team 1, 2, 4 parts): five houses, street, well, market stall', '4 boards', '7,200', '7,200', '9,200'],
           ['Plywood 9–12 mm offcuts for the 5 house bases', '1 sheet', '0', '650', '1,300'],
           ['Hot-glue sticks, Fevicol SR, spare blades', 'lot', '400', '400', '500'],
@@ -140,7 +140,7 @@ add('H', name='Lights (one plug, no box)', items='1 path of light; every light i
 
 add('I', name='Star and cloud spiral', items='6 cloud and angel spiral, 7 star burst with bead strands',
     window='30 Nov → 21 Dec', days='6',
-    where='Hangs from the ceiling over the right-back corner: star 2 ft wide about 1 ft below the ceiling at x 7.8, y 1.2; 30 strands of plastic crystal beads 6 ft long on a 1.8 ft ring; spiral 2.5 ft wide, 3 turns, ending 4.5 ft above the deck near x 6.0, y 4.9. Five gold threads run from the star down to the cave roof as rays. Three hang points only.',
+    where='Hangs from the ceiling over the right-back corner: star 2 ft wide about 1 ft below the ceiling at x 6.8, y 1.2; 30 strands of plastic crystal beads 6 ft long on a 1.8 ft ring; spiral 2.5 ft wide, 3 turns, ending 4.5 ft above the deck near x 5.7, y 4.8. Five gold threads run from the star down to the cave roof as rays. Three hang points only.',
     rows=[['Polyfill / cotton wool', '3 kg', '900', '900', '1,200'],
           ['Galvanised wire 3 mm + florist wire', '20 m', '800', '800', '1,000'],
           ['Star base: foil, card or foam core + silver', '1', '600', '600', '900'],
@@ -154,11 +154,11 @@ add('I', name='Star and cloud spiral', items='6 cloud and angel spiral, 7 star b
     hands='Hangs above the hill. H fits the star light, the spiral strings and the ceiling feed. Hang after the banner rope (J) is fitted.',
     tools='Ladder or scaffold, plumb line, pliers, wire cutters, fire-retardant spray')
 
-add('J', name='Backdrop (two printed banners only)', items='26 two printed banners (9 × 7 ft and 16 × 7 ft), one night scene across the corner. Nothing else: no drape, no stars, no screen',
+add('J', name='Backdrop (two printed banners only)', items='26 two printed banners (8 × 7 ft and 16 × 7 ft), one night scene across the corner. Nothing else: no drape, no stars, no screen',
     window='20 Nov → 17 Dec', days='3',
-    where='Two printed banners with the bottom edge on the deck: back wall 9 ft wide × 7 ft high, right wall 16 ft wide × 7 ft high. They hang from a rope or a wooden batten at 7 ft. The picture runs on across the wall corner. The wall above the banners stays plain.',
-    rows=[['Printed banners: matt flex or fabric, 9 × 7 ft + 16 × 7 ft (print files ready)', '175 sq ft', '1,750', '3,500', '6,100'],
-          ['Banner hanging: rope or wooden batten 25 ft + hooks, cable ties', '25 ft', '300', '600', '1,200'],
+    where='Two printed banners with the bottom edge on the deck: back wall 8 ft wide × 7 ft high, right wall 16 ft wide × 7 ft high. They hang from a rope or a wooden batten at 7 ft. The picture runs on across the wall corner. The wall above the banners stays plain.',
+    rows=[['Printed banners: matt flex or fabric, 8 × 7 ft + 16 × 7 ft (print files ready)', '175 sq ft', '1,750', '3,500', '6,100'],
+          ['Banner hanging: rope or wooden batten 24 ft + hooks, cable ties', '24 ft', '300', '600', '1,200'],
           ['Eyelets and cable ties', 'lot', '0', '300', '600']],
     before=['Send the two print files in 2026/banners/ (PDF, full size) to the printer early; ask for matt finish and eyelets every 1 ft along the top.', 'Measure the wall: the banners must be exactly 7 ft high and meet in the corner.'],
     done=['Both banners hang flat, bottom edge on the deck, top at 7 ft; the scene meets in the corner.', 'No wrinkles, no gaps at the corner or the floor.', 'Nothing else hangs on the walls.'],
@@ -167,7 +167,7 @@ add('J', name='Backdrop (two printed banners only)', items='26 two printed banne
 
 add('K', name='Far village and Magi caravan', items='14 far village (1:24), 15 Magi caravan on a wall shelf',
     window='10 Dec → 17 Dec', days='4',
-    where='Right-wall crest: a rock ridge 3.8 × 0.8 ft and 3 ft high (x 7.8–8.6, y 5.2–9.0) carrying 20 tiny houses; Magi shelf 3 × 0.3 ft at +3.6 ft on the right wall (x 8.7–9.0, y 5.4–8.4). Both at bearings 38–49° from V, clear of the cave house.',
+    where='Right-wall crest: a rock ridge 3.8 × 0.8 ft and 3 ft high (x 7.2–8.0, y 5.2–9.0) carrying 20 tiny houses; Magi shelf 3 × 0.3 ft at +3.6 ft on the right wall (x 7.7–8.0, y 5.4–8.4, above the back of the ridge). Both at bearings 38–49° from V, clear of the cave house.',
     rows=[['Rock ridge 3.8 × 0.8 × 3 ft, 20 far-village houses, Magi shelf: printed foam board on the shared boards S1, S2 (counted in blocks C and G); braces from old boxes', '1', '0', '0', '0'],
           ['Fevicol SR, glue-gun sticks, spare blades', 'lot', '300', '300', '400'],
           ['2 small L-brackets and screws for the foam-board shelf', '1 set', '100', '100', '150']],
@@ -178,7 +178,7 @@ add('K', name='Far village and Magi caravan', items='14 far village (1:24), 15 M
 
 add('L', name='Foreground and view spot', items='23–24 olive trees, 25 "find 12 details" plaque, 30 public view spot and rope',
     window='19 Dec → 23 Dec (olives and plaque can start earlier)', days='4',
-    where='V is 3 ft left and 3 ft in front of the stage corner, eye 5.2 ft above the floor. Rope barrier curved 5 ft from the stage front, 4 ft clear aisle. Olive 23 grows from the front-left rocks at x 0.7, y 14.3 (2.6 ft tall); olive 24 at x 3.7, y 12.3 (1.8 ft); plaque 2 × 0.4 ft at x 3.2–5.2, y 15.5–15.9.',
+    where='V is 3 ft left and 3 ft in front of the stage corner, eye 5.2 ft above the floor. Rope barrier curved 5 ft from the stage front, 4 ft clear aisle. Olive 23 grows from the front-left rocks at x 0.7, y 14.3 (2.6 ft tall); olive 24 at x 3.55, y 11.9 (1.8 ft); plaque 2 × 0.4 ft at x 2.2–4.2, y 15.5–15.9.',
     rows=[['Jute rope 15 m + 4 brass or wood posts', '1 set', '1,000', '1,200', '2,200'],
           ['Floor marker, signage, printing', 'lot', '300', '400', '800'],
           ['CO2 extinguisher (if the church has none)', '1', '0', '0', '3,000'],

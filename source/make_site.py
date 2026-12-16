@@ -62,24 +62,24 @@ def light_data():
 
 def P(*pts, r=0.4): return [[round(x - r, 2), round(y - r, 2), round(x + r, 2), round(y + r, 2)] for x, y in pts]
 POS = {
- 'A1': [[0, 0, 4.5, 4.5], [4.5, 0, 9, 4.5]], 'A2': [[0, 4.35, 9, 4.65]], 'A3': [[0, 0.2, 1.2, 1.0], [1, 3.6, 2, 4.4], [0, 15, 1, 16]], 'A4': [[0, 15.85, 9, 16.1], [-0.15, 0, 0.1, 16]], 'A5': [[0, 0, 9, 16]],
- 'B1': [[2, 1.7, 9, 9.9]], 'B2': [[2, 1.7, 9, 9.9]], 'B3': [[2.0, 5.3, 6.8, 9.5]], 'B4': [[4.1, 7.2, 5.0, 7.8]], 'B5': [[3.6, 8.0, 3.9, 8.3]], 'B6': [[2.7, 6.2, 5.9, 8.8]], 'B7': [[4.6, 6.0, 5.8, 6.8]],
- 'C1': [[3.0, 4.2, 7.4, 8.1]], 'C2': [[3.2, 6.0, 3.6, 6.4], [6.8, 6.0, 7.2, 6.4]], 'C3': [[3.0, 4.2, 7.4, 8.1]], 'C4': [[3.0, 4.2, 7.4, 8.1]], 'C5': [[3.0, 4.2, 7.4, 8.1]], 'C6': [[2.6, 8.2, 3.6, 9.4]], 'C7': [[3.0, 4.2, 7.4, 8.1]],
- 'E1': [[0, 4.35, 9, 4.65]], 'E2': [[0.4, 1.75, 2.4, 3.05]], 'E3': [[2.5, 0.5, 3.5, 1.5]], 'E4': [[0, 0, 2.6, 9.6]], 'E5': [[0.85, 8.15, 1.15, 8.45]], 'E6': [[0, 6.3, 1.55, 6.55]], 'E7': [[0.05, 4.6, 0.95, 5.35]],
+ 'A1': [[0, 0, 4, 4.5], [4, 0, 8, 4.5]], 'A2': [[0, 4.35, 8, 4.65]], 'A3': [[0, 0.2, 1.2, 1.0], [1, 3.6, 2, 4.4], [0, 15, 1, 16]], 'A4': [[0, 15.85, 8, 16.1], [-0.15, 0, 0.1, 16]], 'A5': [[0, 0, 8, 16]],
+ 'B1': [[1.65, 1.7, 8, 9.8]], 'B2': [[1.65, 1.7, 8, 9.8]], 'B3': [[1.74, 5.29, 6.46, 9.51]], 'B4': [[3.8, 7.2, 4.7, 7.8]], 'B5': [[3.3, 8.0, 3.6, 8.3]], 'B6': [[2.43, 6.23, 5.61, 8.82]], 'B7': [[4.3, 6.0, 5.5, 6.8]],
+ 'C1': [[2.66, 4.22, 7.11, 8.02]], 'C2': [[2.5, 5.8, 2.9, 6.1], [5.9, 7.85, 6.25, 8.2]], 'C3': [[2.66, 4.22, 7.11, 8.02]], 'C4': [[2.66, 4.22, 7.11, 8.02]], 'C5': [[2.66, 4.22, 7.11, 8.02]], 'C6': [[2.15, 5.75, 2.75, 6.85]], 'C7': [[2.66, 4.22, 7.11, 8.02]],
+ 'E1': [[0, 4.35, 8, 4.65]], 'E2': [[0.4, 1.75, 2.4, 3.05]], 'E3': [[2.5, 0.5, 3.5, 1.5]], 'E4': [[0, 0, 2.6, 9.6]], 'E5': [[0.85, 8.15, 1.15, 8.45]], 'E6': [[0, 6.3, 1.55, 6.55]], 'E7': [[0.05, 4.6, 0.95, 5.35]],
  'E8': [[0.1, 4.5, 2.2, 9.2]], 'E9': [[1.95, 9.25, 2.55, 9.85]], 'E10': [[0.2, 5.6, 1.6, 8.3]], 'E11': [[0.3, 4.8, 1.8, 9.6]],
  'F1': [[0.4, 1.0, 2.8, 4.0]], 'F2': [[1.45, 2.25, 1.75, 2.55]], 'F3': [[0.4, 1.0, 2.8, 4.0]],
- 'G1': [[7.35, 14, 9, 16]], 'G2': [[7.5, 12.4, 9, 13.9]], 'G3': [[7.6, 11, 9, 12.3]], 'G4': [[7.8, 9.9, 9, 10.9]], 'G5': [[8, 9.15, 9, 9.85]], 'G6': [[6, 9.2, 7.55, 16]], 'G7': [[5.15, 10.75, 6.05, 11.65]],
- 'G8': [[4.4, 12.4, 5.8, 13.4]], 'G9': [[3.9, 10.4, 5.0, 11.0]], 'G10': [[5.3, 14.7, 5.95, 15.55]], 'G11': [[6.15, 9.15, 6.85, 9.85]], 'G12': [[4.7, 11.5, 5.0, 11.9]],
- 'H1': [[0, 0.2, 1.2, 1.0]], 'H2': [[0.2, 0, 0.45, 16], [0, 0.3, 9, 0.55], [8.6, 0, 8.85, 16]],
- 'H3': P((3.7, 8.3), (4.7, 7.0), (4.3, 7.6), (5.1, 6.7), (5.4, 6.0), (1.0, 8.3), (7.5, 15), (7.8, 10.4), (2.9, 11.2), (8.2, 7), r=0.35),
- 'H4': P((1.6, 6.4), (2.9, 8.6), (2.0, 0.8), (8.3, 2.0), (1.8, 2.3), (0.9, 11.2), (1.4, 12.4), r=0.4),
- 'I1': [[7.3, 0.7, 8.3, 1.7]], 'I2': [[7.0, 0.4, 8.6, 2.0]], 'I3': P((7.8, 1.2), (7.3, 2.2), (6.8, 3.2), (6.4, 4.2), (6.0, 4.9), r=0.45), 'I4': P((7.3, 2.2), (6.8, 3.2), (6.4, 4.2), (6.0, 4.9), r=0.45),
- 'I5': P((7.8, 1.2), (6.9, 2.8), (6.1, 4.6), (5.4, 6.2), r=0.3), 'I6': P((7.8, 1.2), (6.8, 3.0), (6.0, 4.9), r=0.4),
- 'J1': [[0, -0.1, 9, 0.1], [8.9, 0, 9.1, 16]], 'J2': [[0, -0.15, 9, 0.15]], 'J3': [[8.85, 0, 9.15, 16]],
- 'K1': [[7.8, 5.2, 8.6, 9.0]], 'K2': [[7.8, 5.2, 8.6, 9.0]], 'K3': [[8.7, 5.4, 9.0, 8.4]], 'K4': [[8.7, 5.4, 9.0, 8.4]],
- 'L1': [[0.4, 14.0, 1.0, 14.6], [3.4, 12.0, 4.0, 12.6]], 'L2': [[3.2, 15.5, 5.2, 15.9]], 'L3': [[-3.5, 18.5, -2.5, 19.5], [-1.3, 15.2, 0.7, 17.3]],
+ 'G1': [[6.35, 14, 8, 16]], 'G2': [[6.5, 12.4, 8, 13.9]], 'G3': [[6.6, 11, 8, 12.3]], 'G4': [[6.8, 9.9, 8, 10.9]], 'G5': [[7, 9.15, 8, 9.85]], 'G6': [[5, 9.2, 6.55, 16]], 'G7': [[4.7, 10.75, 5.6, 11.65]],
+ 'G8': [[3.95, 12.4, 5.35, 13.4]], 'G9': [[3.6, 10.3, 4.7, 10.9]], 'G10': [[4.4, 14.7, 5.05, 15.55]], 'G11': [[5.15, 9.8, 5.85, 10.5]], 'G12': [[4.8, 11.7, 5.1, 11.95]],
+ 'H1': [[0, 0.2, 1.2, 1.0]], 'H2': [[0.2, 0, 0.45, 16], [0, 0.3, 8, 0.55], [7.75, 0, 8, 16]],
+ 'H3': P((3.4, 8.3), (4.4, 7.0), (4.0, 7.6), (4.8, 6.7), (5.1, 6.0), (1.0, 8.3), (6.5, 15), (6.8, 10.4), (2.85, 11.2), (7.45, 7), r=0.35),
+ 'H4': P((1.6, 6.4), (2.45, 8.6), (2.0, 0.8), (7.3, 2.0), (1.8, 2.3), (0.9, 11.2), (1.4, 12.4), r=0.4),
+ 'I1': [[6.3, 0.7, 7.3, 1.7]], 'I2': [[6.0, 0.4, 7.6, 2.0]], 'I3': P((6.8, 1.2), (6.5, 2.2), (6.2, 3.2), (5.9, 4.2), (5.7, 4.8), r=0.45), 'I4': P((6.5, 2.2), (6.2, 3.2), (5.9, 4.2), (5.7, 4.8), r=0.45),
+ 'I5': P((6.8, 1.2), (6.0, 2.8), (5.2, 4.6), (4.6, 6.2), r=0.3), 'I6': P((6.8, 1.2), (6.3, 3.0), (5.7, 4.8), r=0.4),
+ 'J1': [[0, -0.1, 8, 0.1], [7.9, 0, 8.1, 16]], 'J2': [[0, -0.15, 8, 0.15]], 'J3': [[7.85, 0, 8.15, 16]],
+ 'K1': [[7.2, 5.2, 8.0, 9.0]], 'K2': [[7.2, 5.2, 8.0, 9.0]], 'K3': [[7.7, 5.4, 8.0, 8.4]], 'K4': [[7.7, 5.4, 8.0, 8.4]],
+ 'L1': [[0.4, 14.0, 1.0, 14.6], [3.25, 11.6, 3.85, 12.2]], 'L2': [[2.2, 15.5, 4.2, 15.9]], 'L3': [[-3.5, 18.5, -2.5, 19.5], [-1.3, 15.2, 0.7, 17.3]],
  'M1': [[-7.0, 18.5, -5.0, 19.5]], 'M2': [[-5.0, 19.6, -4.3, 20.4]],
- 'N1': [[0, 13.6, 1.7, 16]], 'N2': [[2.5, 14.9, 3.1, 15.4]], 'N3': [[3.4, 14.6, 5.25, 14.9]], 'N4': [[0.35, 10.3, 1.95, 13.3]], 'N5': [[3.0, 14.6, 6.0, 16.0]],
+ 'N1': [[0, 13.6, 1.7, 16]], 'N2': [[2.5, 14.9, 3.1, 15.4]], 'N3': [[2.5, 14.55, 4.35, 14.85]], 'N4': [[0.35, 10.3, 1.95, 13.3]], 'N5': [[2.5, 14.9, 4.9, 16.0]],
 }
 
 def labels():
@@ -146,13 +146,13 @@ const byBlock={};D.pieces.forEach(p=>(byBlock[p.block]=byBlock[p.block]||[]).pus
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function topSVG(hl,clickable,hi){
   const wide=!(innerWidth<700)||(hi&&hi.some(r=>r[0]<-1||r[3]>16.6));const X0=wide?-8.5:-2,Y0=wide?-2:-1.6,W=wide?19.5:13,H=wide?23.5:18.9;let s=`<svg class="top" viewBox="${X0} ${Y0} ${W} ${H}">`;
-  s+=`<rect x="-6.5" y="17" width="13" height="5" fill="#0000" /><rect x="0" y="0" width="9" height="16" fill="#e9d3a2" stroke="#222" stroke-width=".1"/>`;
-  s+=`<rect x="0" y="0" width="9" height="4.5" fill="#d0ab6a" opacity=".9"/><line x1="0" y1="4.5" x2="9" y2="4.5" stroke="#6b5a36" stroke-width=".12" stroke-dasharray=".5 .3"/>`;
-  s+=`<rect x="-.25" y="-.25" width="9.5" height=".25" fill="#2f3f90"/><rect x="9" y="-.25" width=".25" height="16.25" fill="#2f3f90"/>`;
-  for(let i=0;i<=9;i++)s+=`<line x1="${i}" y1="0" x2="${i}" y2="16" stroke="#0001" stroke-width=".03"/><text x="${i}" y="-.35" font-size=".5" text-anchor="middle" fill="#666">${i}</text>`;
-  for(let j=0;j<=16;j++)s+=`<line x1="0" y1="${j}" x2="9" y2="${j}" stroke="#0001" stroke-width=".03"/><text x="-.3" y="${j+.18}" font-size=".5" text-anchor="end" fill="#666">${j}</text>`;
-  s+=`<text x="4.5" y="16.9" font-size=".6" text-anchor="middle" fill="#555">FRONT 9 ft (public side)</text><text x="-1.4" y="8" font-size=".6" text-anchor="middle" fill="#555" transform="rotate(-90 -1.4 8)">LEFT 16 ft</text>`;
-  s+=`<line x1="0" y1="16" x2="9" y2="16" stroke="#111" stroke-width=".18"/><line x1="0" y1="0" x2="0" y2="16" stroke="#111" stroke-width=".18"/>`;
+  s+=`<rect x="-6.5" y="17" width="13" height="5" fill="#0000" /><rect x="0" y="0" width="8" height="16" fill="#e9d3a2" stroke="#222" stroke-width=".1"/>`;
+  s+=`<rect x="0" y="0" width="8" height="4.5" fill="#d0ab6a" opacity=".9"/><line x1="0" y1="4.5" x2="8" y2="4.5" stroke="#6b5a36" stroke-width=".12" stroke-dasharray=".5 .3"/>`;
+  s+=`<rect x="-.25" y="-.25" width="8.5" height=".25" fill="#2f3f90"/><rect x="8" y="-.25" width=".25" height="16.25" fill="#2f3f90"/>`;
+  for(let i=0;i<=8;i++)s+=`<line x1="${i}" y1="0" x2="${i}" y2="16" stroke="#0001" stroke-width=".03"/><text x="${i}" y="-.35" font-size=".5" text-anchor="middle" fill="#666">${i}</text>`;
+  for(let j=0;j<=16;j++)s+=`<line x1="0" y1="${j}" x2="8" y2="${j}" stroke="#0001" stroke-width=".03"/><text x="-.3" y="${j+.18}" font-size=".5" text-anchor="end" fill="#666">${j}</text>`;
+  s+=`<text x="4" y="16.9" font-size=".6" text-anchor="middle" fill="#555">FRONT 8 ft (public side)</text><text x="-1.4" y="8" font-size=".6" text-anchor="middle" fill="#555" transform="rotate(-90 -1.4 8)">LEFT 16 ft</text>`;
+  s+=`<line x1="0" y1="16" x2="8" y2="16" stroke="#111" stroke-width=".18"/><line x1="0" y1="0" x2="0" y2="16" stroke="#111" stroke-width=".18"/>`;
   D.els.forEach(e=>{const c=D.blocks[e.b]?D.blocks[e.b].color:'#999';const cls='poly'+(hl&&hl!==e.b?' dim':'')+(hl===e.b?' hl':'');
     if(e.k==='spiral'){s+=`<line class="${cls}" data-b="${e.b}" data-n="${esc(e.n)}" x1="${e.p[0][0]}" y1="${e.p[0][1]}" x2="${e.p[1][0]}" y2="${e.p[1][1]}" stroke="${c}" stroke-width=".35" stroke-dasharray=".2 .3"/>`;return}
     if(e.k==='star'){const cx=e.p.reduce((a,q)=>a+q[0],0)/e.p.length,cy=e.p.reduce((a,q)=>a+q[1],0)/e.p.length;s+=`<circle class="${cls}" data-b="${e.b}" data-n="${esc(e.n)}" cx="${cx}" cy="${cy}" r=".6" fill="${c}"/>`;return}
@@ -182,7 +182,7 @@ function wireTop(root,onClick){wireLights(root);wirePins(root);root.querySelecto
   if(onClick)el.addEventListener('click',()=>{location.hash='#'+el.dataset.b})})}
 function home(){
   let leg=Object.entries(D.blocks).map(([k,b])=>`<a href="#${k}"><i style="background:${b.color}"></i><div><b>${k} · ${esc(b.name)}</b><br><small>${(byBlock[k]||[]).length} pieces · ${esc(b.team.split(':')[0])}</small></div></a>`).join('');
-  app.innerHTML=`<div class="land"><div><div class="chips">${piecesBtn()}${lightsBtn()}<a class="chip" href="#gallery" style="text-decoration:none">All pictures</a></div>${topSVG(null,true)}<p class="empty" style="padding:6px 2px">Top view of the stage (the mirror M and the public spot V stand on the church floor to the left and in front; see their pages): 9 ft wide × 16 ft long. Hover a part to see what it is. Click it to open its block. Press Show lights to see every light, its colour and the thin 12 V leads.</p></div>
+  app.innerHTML=`<div class="land"><div><div class="chips">${piecesBtn()}${lightsBtn()}<a class="chip" href="../layout/layout-16x8.pdf" style="text-decoration:none">16 × 8 ft layout with all sizes (PDF)</a><a class="chip" href="#gallery" style="text-decoration:none">All pictures</a></div>${topSVG(null,true)}<p class="empty" style="padding:6px 2px">Top view of the stage (the mirror M and the public spot V stand on the church floor to the left and in front; see their pages): 8 ft wide × 16 ft long. Hover a part to see what it is. Click it to open its block. Press Show lights to see every light, its colour and the thin 12 V leads.</p></div>
   <div><div class="card"><h2 style="margin:0 0 6px">Pick your block</h2><div class="legend">${leg}</div></div>
   <div class="card" style="margin-top:12px"><h3 style="margin-top:0">The finished crib</h3><img class="pic" src="img/final-3q.jpg" onerror="this.style.display='none'"><p class="empty" style="padding:6px 0 0">Back wall at the top of the plan. The step (dashed line) is 11.5 ft from the front; the back 4.5 ft is raised 1.5 ft.</p></div></div></div>`;
   wireTop(app,true)}

@@ -9,7 +9,7 @@ IGN = {'deck + skirting', 'upper layer (second level)', 'rock hill', 'path of li
 OK_PAIRS = {('cave', 'Holy Family'), ('olive tree (front left)', 'rock outcrop')}
 
 def mask(poly):
-    im = Image.new('1', (900, 1600), 0); ImageDraw.Draw(im).polygon([(x*100, y*100) for x, y in poly], fill=1); return im
+    im = Image.new('1', (1000, 1600), 0); ImageDraw.Draw(im).polygon([(x*100, y*100) for x, y in poly], fill=1); return im
 
 def inside(poly, x, y):
     n = len(poly); c = False
@@ -33,8 +33,8 @@ def main():
         if e['b'] in 'EGLMN' and ImageChops.logical_and(hill, m).getbbox(): print('ON HILL', e['b'], e['name']); bad += 1
     # sightlines from the eye at V to the things that must be seen
     eye = (mv.V[0], mv.V[1], mv.EYE)
-    targets = {'baby in the manger': (4.3, 7.6, 1.0), 'Magi caravan': (8.85, 6.9, 3.8), 'far village': (8.2, 7.0, 3.2), 'campfire': (1.07, 8.37, 0.3),
-               'angel choir': (1.6, 2.4, 3.5), 'house 3 front': (7.55, 11.6, 1.5), 'census table': (5.1, 12.9, 0.8), 'well': (5.6, 11.2, 0.6)}
+    targets = {'baby in the manger': (4.0, 7.6, 1.0), 'Magi caravan': (7.85, 6.9, 3.8), 'far village': (7.5, 7.0, 3.2), 'campfire': (1.07, 8.37, 0.3),
+               'angel choir': (1.6, 2.4, 3.5), 'house 3 front': (6.55, 11.6, 1.5), 'census table': (4.65, 12.9, 0.8), 'well': (5.15, 11.2, 0.6)}
     solids = [e for e in mv.E if e['kind'] in ('box', 'cave', 'tree') and e['name'] not in IGN and not e.get('hidden') and e['b'] not in 'J']
     for nm, tp in targets.items():
         for k in range(1, 100):

@@ -163,10 +163,10 @@ CHECK['N4'] = ['1 ft 7¼ in × 3 ft, flat', 'No real water anywhere']
 
 # ---------------- TEAM 1 · E field ----------------
 NAMES.update({'E1': 'Stacked-stone step wall', 'E2': 'Sheepfold', 'E3': 'Watchtower', 'E6': 'Terrace wall', 'E8': 'Trough'})
-add('E1', 'step-wall face (3 side by side = 9 ft)', 36, 18, 'stone', qty=3, sc=3.0)
+add('E1', 'step-wall face (3 side by side = 8 ft)', 32, 18, 'stone', qty=3, sc=3.0)
 add('E1', 'left end face of the upper level (2 side by side = 4 ft 6 in)', 27, 18, 'stone', qty=2, sc=3.0)
-STEPS['E1'] = ['Cut the 5 panels.', 'Stick the 3 face panels side by side on the front of the upper level (the step), 9 ft in all. Use double-sided foam tape or Fevicol SR on the plywood.', 'Stick the 2 end panels side by side on the open left end of the upper level.', 'Rub dust or a little sand into the joints so they do not show.']
-CHECK['E1'] = ['Covers the whole 9 ft × 1 ft 6 in step', 'Joints lined up, no bubbles']
+STEPS['E1'] = ['Cut the 5 panels.', 'Stick the 3 face panels side by side on the front of the upper level (the step), 8 ft in all. Use double-sided foam tape or Fevicol SR on the plywood.', 'Stick the 2 end panels side by side on the open left end of the upper level.', 'Rub dust or a little sand into the joints so they do not show.']
+CHECK['E1'] = ['Covers the whole 8 ft × 1 ft 6 in step', 'Joints lined up, no bubbles']
 fold_out = [('back', 24), ('side', 15.5), ('side', 15.5), ('front half', 10), ('front half', 10)]
 for nm, L in [('back', 24), ('side', 15.5), ('front piece (gate gap 4 in between)', 10)]:
     q = 1 if nm == 'back' else 2
@@ -274,7 +274,7 @@ STEPS = {
  'C6': ['Cut the big piece in 2 along the step line.', 'Printed side faces out. White side against the hill.', 'Stand them 12 in apart. Glue 4 braces between.', 'Glue risers and steps, bottom to top.'],
  'N3': ['Glue front, back, 2 ends into a box.', 'Fill with crumpled paper. Glue the top on.'],
  'N4': ['Lay the water flat (x 0.35–1.95 ft, y 10.3–13.3 ft). Tape it.', 'Lay the clear sheet on top.', 'Glue the 4 rim strips round it. Hide with stones and reeds.'],
- 'E1': ['Stick 3 panels across the front of the upper level (9 ft).', 'Stick 2 panels on its open left end.', 'Use double-sided foam tape. Rub sand in the joints.'],
+ 'E1': ['Stick 3 panels across the front of the upper level (8 ft).', 'Stick 2 panels on its open left end.', 'Use double-sided foam tape. Rub sand in the joints.'],
  'E2': ['Each wall: outer strip, inner strip 1 in inside, top strip on both.', 'Make a U: back, 2 sides, 2 front pieces. Leave a 4 in gate.', 'Close the gate ends. Set on the upper level.'],
  'E3': ['Make 4 corner Ls (2 strips each).', 'Glue front + 2 sides. L in each corner. Back stays open.', 'Glue 2 back braces and the ring inside.', 'Glue platform on top, then 4 parapets.'],
  'E6': ['Glue front, back, 2 ends into a box.', 'Fill with paper. Glue the top on.'],

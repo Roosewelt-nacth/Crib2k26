@@ -17,23 +17,23 @@ MIST = '#AEBBD9'      # pond / angel cool
 TRUNK = '#444450'
 
 # (kind, label, [(x, y), ...])
-HOUSES = [(7.35, 14.0, 16.0, 6), (7.5, 12.4, 13.9, 5), (7.6, 11.0, 12.3, 4), (7.8, 9.9, 10.9, 3), (8.0, 9.15, 9.85, 2)]
+HOUSES = [(6.35, 14.0, 16.0, 6), (6.5, 12.4, 13.9, 5), (6.6, 11.0, 12.3, 4), (6.8, 9.9, 10.9, 3), (7.0, 9.15, 9.85, 2)]
 WINDOWS = [(hx + 0.05, y0 + (y1 - y0) * (i + 0.5) / n) for hx, y0, y1, n in HOUSES for i in range(n)]
 LIGHTS = [
- ('warm', 'cave glow (2 warm COB, above the arch and behind the manger)', [(3.7, 8.3), (4.7, 7.0)]),
- ('wwhite', 'manger spot (warm white)', [(4.3, 7.6)]),
- ('warm', 'cross-shadow lamp (fixed, behind the Holy Family)', [(5.1, 6.7)]),
- ('warm', 'house room lamps x3', [(4.9, 5.7), (5.4, 6.0), (5.9, 6.3)]),
+ ('warm', 'cave glow (2 warm COB, above the arch and behind the manger)', [(3.4, 8.3), (4.4, 7.0)]),
+ ('wwhite', 'manger spot (warm white)', [(4.0, 7.6)]),
+ ('warm', 'cross-shadow lamp (fixed, behind the Holy Family)', [(4.8, 6.7)]),
+ ('warm', 'house room lamps x3', [(4.6, 5.7), (5.1, 6.0), (5.6, 6.3)]),
  ('warm', 'window lamps x20 (houses 1-5: 6, 5, 4, 3, 2)', WINDOWS),
  ('warm', 'campfire (orange flicker)', [(1.0, 8.3)]),
- ('warm', 'far village + Magi lanterns (40 micro LEDs)', [(8.2, 5.4+0.5*i) for i in range(8)]),
- ('neutral', 'field flood x2 (3500-4000 K)', [(1.6, 6.4), (2.9, 8.6)]),
+ ('warm', 'far village + Magi lanterns (40 micro LEDs)', [(7.45, 5.4+0.5*i) for i in range(8)]),
+ ('neutral', 'field flood x2 (3500-4000 K)', [(1.6, 6.4), (2.45, 8.6)]),
  ('cool', 'angel lamp (cool white clip lamp)', [(1.6, 2.4)]),
  ('mist', 'pond lights x2 (cool white)', [(0.9, 11.2), (1.4, 12.4)]),
 ]
-PATH = [(1.9, 15.9), (2.2, 13.6), (2.9, 11.2), (3.45, 9.25), (3.73, 8.45)]
-STAR = (7.8, 1.2)
-WASH = [(2.0, 0.8), (8.3, 2.0)]     # indigo wash floods on small stands on the upper layer, aimed up at the backdrop
+PATH = [(1.9, 15.9), (2.25, 13.6), (2.85, 11.2), (3.25, 9.25), (3.45, 8.47)]
+STAR = mv.HANG
+WASH = [(2.0, 0.8), (7.3, 2.0)]     # indigo wash floods on small stands on the upper layer, aimed up at the backdrop
 STARBAND = []
 DBOX = (0.7, 0.75)       # hatch A: distribution box, back-left corner of the upper layer, next to the church socket
 SOCKET = (0.0, 0.0)
@@ -42,25 +42,25 @@ HATCH_B = (1.5, 4.0)     # field junction (upper layer)
 TRUNKS = [
  ('L1 left lead', [DBOX, (0.3, 4.2), (0.3, 12.0), HATCH_C]),
  ('L1b field branch', [(0.3, 4.1), HATCH_B]),
- ('L2 back lead', [DBOX, (4.5, 0.4), (8.9, 0.3)]),
- ('L3 right lead', [(8.9, 0.3), (8.5, 5.4), (8.7, 9.0), (8.7, 13.0), (8.2, 15.5)]),
- ('L4 cave lead', [DBOX, (3.0, 4.3), (4.4, 7.4)]),
+ ('L2 back lead', [DBOX, (4.0, 0.4), (7.9, 0.3)]),
+ ('L3 right lead', [(7.9, 0.3), (7.9, 5.4), (7.9, 9.0), (7.9, 13.0), (7.4, 15.5)]),
+ ('L4 cave lead', [DBOX, (3.0, 4.3), mv.C]),
 ]
 
 def svg():
     S = 52; W, H = 1500, 960; tx, ty = 110, 90
-    vw = mv.View('top', S, tx, ty, (0, 9, 0, 16))
+    vw = mv.View('top', S, tx, ty, (0, mv.SW, 0, 16))
     def P(x, y): return vw.pt(x, y)
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{mv.DEFS}<rect width="{W}" height="{H}" fill="#fff"/>']
     s.append(mv.T(20, 34, 'Crib 2026 · lighting plan: one RCCB plug (back-left), three switched boards under hatch A, everything else 12 V', 24, weight='bold'))
     s.append(mv.T(tx, ty-14, 'TOP VIEW (x from the left edge, y from the back wall, feet)', 15, weight='bold'))
-    s.append(f'<rect x="{tx}" y="{ty}" width="{9*S}" height="{16*S}" fill="#fdfdfb" stroke="#2b2a33" stroke-width="2"/>')
-    for i in range(10): s.append(f'<line x1="{vw.X(i):.1f}" y1="{ty}" x2="{vw.X(i):.1f}" y2="{ty+16*S}" stroke="#e8ebf2"/>')
-    for j in range(17): s.append(f'<line x1="{tx}" y1="{ty+j*S}" x2="{tx+9*S}" y2="{ty+j*S}" stroke="#e8ebf2"/>')
+    s.append(f'<rect x="{tx}" y="{ty}" width="{mv.SW*S}" height="{16*S}" fill="#fdfdfb" stroke="#2b2a33" stroke-width="2"/>')
+    for i in range(int(mv.SW)+1): s.append(f'<line x1="{vw.X(i):.1f}" y1="{ty}" x2="{vw.X(i):.1f}" y2="{ty+16*S}" stroke="#e8ebf2"/>')
+    for j in range(17): s.append(f'<line x1="{tx}" y1="{ty+j*S}" x2="{tx+mv.SW*S}" y2="{ty+j*S}" stroke="#e8ebf2"/>')
     ctx = [e for e in mv.E if not e.get('dark') and e['name'] != 'selfie mirror']
     s.append(mv.draw_view(vw, ctx, lambda e: '#f2f2f2', lambda e: '#c8c8c8', ghost=lambda e: True))
     # step line
-    x1, y1 = P(0, 4.5); x2, _ = P(9, 4.5)
+    x1, y1 = P(0, 4.5); x2, _ = P(mv.SW, 4.5)
     s.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y1:.1f}" stroke="#6b5a36" stroke-width="3" stroke-dasharray="12 6"/>' + mv.T(x2-6, y1-6, 'step +1.5 ft', 12, '#6b5a36', 'end'))
     # star band along the walls
     for (a, b) in STARBAND:
@@ -86,7 +86,7 @@ def svg():
     for (x, y) in WASH:
         X, Y = P(x, y); s.append(f'<polygon points="{X:.1f},{Y-9:.1f} {X-9:.1f},{Y+7:.1f} {X+9:.1f},{Y+7:.1f}" fill="{INDIGO}" stroke="#fff" stroke-width="1.5"/>')
     X, Y = P(*STAR)
-    st = ' '.join(f'{X+math.cos(math.radians(-90+i*36))*(14 if i%2==0 else 6):.1f},{Y+math.sin(math.radians(-90+i*36))*(14 if i%2==0 else 6):.1f}' for i in range(10))
+    st = ' '.join(f'{X+math.cos(math.radians(-90+i*36))*(14 if i%2==0 else 6):.1f},{Y+math.sin(math.radians(-90+i*36))*(14 if i%2==0 else 6):.1f}' for i in range(int(mv.SW)+1))
     s.append(f'<polygon points="{st}" fill="{WARM}" stroke="#7a5a10" stroke-width="1.5"/>')
     # distribution box + junctions
     X, Y = P(*DBOX); s.append(f'<rect x="{X-16:.1f}" y="{Y-12:.1f}" width="32" height="24" fill="#fff2c8" stroke="#a8322c" stroke-width="3"/>' + mv.T(X, Y+5, 'D', 18, '#a8322c', 'middle', 'bold'))

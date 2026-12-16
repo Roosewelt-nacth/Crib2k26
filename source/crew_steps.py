@@ -1,5 +1,5 @@
 """Exact build data per block for the crew pack: cut/make list and numbered steps with measurements (plan of 19 Nov 2026).
-Sizes in feet and inches. Positions are measured from the LEFT edge (x) and the BACK wall (y) of the 9 x 16 ft stage; heights above the deck.
+Sizes in feet and inches. Positions are measured from the LEFT edge (x) and the BACK wall (y) of the 8 x 16 ft stage; heights above the deck.
 Things marked 'about' are working sizes: confirm on the first mock-up."""
 
 STACK_NOTE = ('STACK (cave, hill, house): the cave floor is at deck level and the arch is 2.5 ft high. The hill top and the house floor are at +3.3 ft, so about 10 in of rock sits above the arch. '
@@ -8,18 +8,18 @@ STACK_NOTE = ('STACK (cave, hill, house): the cave floor is at deck level and th
 X = {}
 
 X['A'] = dict(
- cut=[('Upper layer', 'plywood box 9 ft wide × 4.5 ft deep × 1.5 ft high against the back wall, built as two boxes each 4.5 ft × 4.5 ft × 1.5 ft side by side (the step is 11.5 ft from the front)'),
+ cut=[('Upper layer', 'plywood box 8 ft wide × 4.5 ft deep × 1.5 ft high against the back wall, built as two boxes each 4 ft × 4.5 ft × 1.5 ft side by side (the step is 11.5 ft from the front)'),
       ('Frame', '2 × 2 in battens: 4 sides per box plus cross battens at 1.5 ft centres both ways; about 90 ft in total'),
-      ('Skin', 'plywood 9–12 mm: top 9 × 4.5 ft, step face 9 × 1.5 ft, two ends 4.5 × 1.5 ft; 3 sheets of 8 × 4 ft'),
+      ('Skin', 'plywood 9–12 mm: top 8 × 4.5 ft, step face 8 × 1.5 ft, two ends 4.5 × 1.5 ft; 3 sheets of 8 × 4 ft'),
       ('Lower layer', 'the rented deck stays as it is: flat, 2 ft above the floor; nothing is built on it except the other blocks'),
       ('Hatch lids (loose plywood)', 'A: 1.2 × 0.8 ft at x 0–1.2, y 0.2–1.0 (power boards) · B: 1 × 0.8 ft at x 1.0–2.0, y 3.6–4.4 (field junction) · C: 1 × 1 ft at x 0–1, y 15–16 (front-left lead junction)'),
-      ('Skirting, black pleated', '25 ft run (9 ft front + 16 ft left), 2 ft drop, fixed with Velcro')],
- steps=['On site: measure the real deck (2 ft high assumed, free 9 × 16 ft, level) and ask the stage supplier whether you may screw into it. If not, clamp the boxes to the deck edge and weigh them down. Mark the 9 × 16 ft rectangle with tape and the step line 11.5 ft from the front.',
+      ('Skirting, black pleated', '24 ft run (8 ft front + 16 ft left), 2 ft drop, fixed with Velcro')],
+ steps=['On site: measure the real deck (2 ft high assumed, free 8 × 16 ft, level) and ask the stage supplier whether you may screw into it. If not, clamp the boxes to the deck edge and weigh them down. Mark the 8 × 16 ft rectangle with tape and the step line 11.5 ft from the front.',
         'Workshop: build two frames 4.5 ft × 4.5 ft from 2 × 2 in battens, fixed with screws (not glue), with cross battens at 1.5 ft centres both ways. Number each frame in marker.',
-        'Skin each frame: top 12 mm plywood, front and end faces 9 mm. Make the step face 9 ft long × 1.5 ft high; it will be faced with dry-stone by block E.',
+        'Skin each frame: top 12 mm plywood, front and end faces 9 mm. Make the step face 8 ft long × 1.5 ft high; it will be faced with dry-stone by block E.',
         'Cut the three hatch lids (sizes in the cut list) and leave them loose, labelled A, B, C.',
-        'Place the two frames against the back wall on the deck, side by side, and tie them together. The front faces line up in one straight step across the full 9 ft.',
-        'Fix the black skirting with Velcro along the front edge (9 ft) and the left edge (16 ft), 2 ft drop, down to the floor.',
+        'Place the two frames against the back wall on the deck, side by side, and tie them together. The front faces line up in one straight step across the full 8 ft.',
+        'Fix the black skirting with Velcro along the front edge (8 ft) and the left edge (16 ft), 2 ft drop, down to the floor.',
         'Spray all cloth and any thermocol with fire retardant (4 L in total).',
         'Check: two people on any part without flex, the step is 1.5 ft high all along, and every piece passes through the church door.'],
  )
@@ -63,14 +63,14 @@ X['C'] = dict(
  )
 
 X['E'] = dict(
- cut=[('Step wall', 'face the whole step, 9 ft long × 1.5 ft high, with 2 in thermocol carved as dry-stone and real pebbles, in 3 pieces of 3 ft (the hill hides the middle part)'),
+ cut=[('Step wall', 'face the whole step, 8 ft long × 1.5 ft high, with 2 in thermocol carved as dry-stone and real pebbles, in 3 pieces of 3 ft (the hill hides the middle part)'),
       ('Upper level (behind the step)', 'sheepfold: ring of pebbles 2.0 × 1.3 ft, walls 3 in high, thorn gate, at x 0.4–2.4, y 1.75–3.05 · watchtower: 1 ft across, 1.5 ft tall at x 3.0, y 1.0 (PVC core + pebble clay)'),
-      ('Terrace wall (lower level)', '1.55 ft long × 0.25 ft deep × 0.5 ft high at x 0–1.55, y 6.3–6.55: a low dry-stone wall that splits the field into two terraces'),
+      ('Terrace wall (lower level)', '1.55 ft long × 0.24 ft deep × 0.5 ft high at x 0–1.55, y 6.3–6.55: a low dry-stone wall that splits the field into two terraces'),
       ('Shepherds (1:6, 1 ft)', 'old man with a staff at x 0.5, y 7.5 · young man with a lamb at x 1.3, y 8.0 · one lying down 0.9 × 0.3 ft at x 0.2–1.1, y 5.6–5.9'),
       ('Sheep ×14', 'each about 5 in long, 5 in tall: 6 near the fire (y 8.2–9.6), 3 by the terrace wall (y 6.9–7.4), 5 on the upper terrace (y 4.8–5.9)'),
       ('Campfire', 'twigs and pebbles about 4 in across at x 1.0, y 8.3 (light fitted by H)'),
       ('Shepherds\' tent', 'black goat-hair tent 0.9 × 0.75 ft, 0.7 ft high, at x 0.05–0.95, y 4.6–5.35, open side facing the field'),
-      ('Boulders ×3, thorn bushes ×3', 'boulders 0.3 ft across, 0.3 ft high at (2.05, 4.95), (0.15, 7.75), (1.95, 8.0); thorn bushes 0.25 ft across, 0.35 ft high at (1.55, 4.6), (0.1, 8.9), (1.85, 9.75)'),
+      ('Boulders ×3, thorn bushes ×3', 'boulders 0.3 ft across, 0.3 ft high at (2.05, 4.95), (0.17, 7.75), (1.9, 8.25); thorn bushes 0.24 ft across, 0.35 ft high at (1.55, 4.6), (0.14, 8.9), (1.85, 9.75)'),
       ('Stone water trough', '0.7 × 0.22 ft, 0.2 ft high, at x 0.3–1.0, y 9.75'),
       ('Fig tree', '1.6 ft tall, canopy 0.6 ft across, at x 2.25, y 9.55'),
       ('Ground', 'sand and soil with patches of artificial grass and moss on both terraces'),
@@ -101,17 +101,17 @@ X['F'] = dict(
  )
 
 X['G'] = dict(
- cut=[('House 1 (front, roof terrace)', '1.65 ft wide (across) × 2.0 ft long (along the wall) × 3.5 ft high; x 7.35–9.0, y 14.0–16.0; 6 windows; parapet 1 in'),
-      ('House 2 (outside stair)', '1.5 × 1.5 ft × 3.0 ft high; x 7.5–9.0, y 12.4–13.9; 5 windows; stair of 7 blocks up the street side'),
-      ('House 3', '1.4 × 1.3 ft × 2.5 ft high; x 7.6–9.0, y 11.0–12.3; 4 windows'),
-      ('House 4', '1.2 × 1.0 ft × 2.0 ft high; x 7.8–9.0, y 9.9–10.9; 3 windows'),
-      ('House 5 (back)', '1.0 × 0.7 ft × 1.5 ft high; x 8.0–9.0, y 9.15–9.85; 2 windows; paler paint'),
+ cut=[('House 1 (front, roof terrace)', '1.65 ft wide (across) × 2.0 ft long (along the wall) × 3.5 ft high; x 6.35–8.0, y 14.0–16.0; 6 windows; parapet 1 in'),
+      ('House 2 (outside stair)', '1.5 × 1.5 ft × 3.0 ft high; x 6.5–8.0, y 12.4–13.9; 5 windows; stair of 7 blocks up the street side'),
+      ('House 3', '1.4 × 1.3 ft × 2.5 ft high; x 6.6–8.0, y 11.0–12.3; 4 windows'),
+      ('House 4', '1.2 × 1.0 ft × 2.0 ft high; x 6.8–8.0, y 9.9–10.9; 3 windows'),
+      ('House 5 (back)', '1.0 × 0.7 ft × 1.5 ft high; x 7.0–8.0, y 9.15–9.85; 2 windows; paler paint'),
       ('House build (all five)', '2 mm foam board printed with stone and whitewash (Foam boards page): walls, flat roof, corner strips and rings all cut from the printed boards and glued; plywood base; back (wall side) left open for the lamps; doors printed, windows cut out'),
-      ('Cobbled street', 'flat at deck level; 1.25 ft wide at the front (x 6.0–7.25, y 16) narrowing to 0.55 ft at the back (x 7.0–7.55, y 9.2); cobbles smaller toward the back'),
-      ('Well', '0.9 ft across, 0.6 ft high, blue plastic sheet for the water (centre x 5.6, y 11.2)'),
-      ('Census scene', 'table 1.4 × 1.0 ft, 0.5 ft high, at x 4.4–5.8, y 12.4–13.4 with a standing soldier, a seated scribe and scrolls; figures 1 ft (1:6)'),
-      ('Donkeys and travellers', '2 donkeys 1.1 ft long, 1 ft high, with panniers, and 2 travellers 1 ft, at x 3.9–5.0, y 10.4–11.0, walking toward the cave'),
-      ('Market stall', '0.65 × 0.85 ft, 1.5 ft high with a cloth awning, at x 5.3–5.95, y 14.7–15.55; baskets of bread and fruit'),
+      ('Cobbled street', 'flat at deck level; 1.24 ft wide at the front (x 5.0–6.25, y 16) narrowing to 0.55 ft at the back (x 6.0–6.55, y 9.2); cobbles smaller toward the back'),
+      ('Well', '0.9 ft across, 0.6 ft high, blue plastic sheet for the water (centre x 5.15, y 11.2)'),
+      ('Census scene', 'table 1.4 × 1.0 ft, 0.5 ft high, at x 3.95–5.35, y 12.4–13.4 with a standing soldier, a seated scribe and scrolls; figures 1 ft (1:6)'),
+      ('Donkeys and travellers', '2 donkeys 1.1 ft long, 1 ft high, with panniers, and 2 travellers 1 ft, at x 3.6–4.7, y 10.3–10.9, walking toward the cave'),
+      ('Market stall', '0.65 × 0.85 ft, 1.5 ft high with a cloth awning, at x 4.4–5.05, y 14.7–15.55; baskets of bread and fruit'),
       ('Palm tree', '3.5 ft tall, crown 0.7 ft across, at x 6.5, y 9.5 (end of the street)'),
       ('Life details', 'washing line between houses 2 and 3 at 2.5 ft; two hanging lamps; three clay chickens at x 4.8, y 11.7'),
       ('Light points', '20 small window holes (houses 1–5: 6, 5, 4, 3, 2) and a 1 ft cable tail inside each house; one lamp in the market stall (block H fits them)')],
@@ -119,7 +119,7 @@ X['G'] = dict(
         'Cut doors and windows with a jigsaw (houses 1–2: door 1.2 × 0.6 ft, windows 4 × 3 in; houses 3–5: door 1.0 × 0.5 ft, windows 3 × 2 in).',
         'Add the outside stair on house 2 (7 offcut blocks, 5 in high), wooden lintels and the roof parapets.',
         'Fill joints with wall putty, dab putty + sand for a stone texture, lime-wash; paint houses 4–5 a shade paler and bluer (they are farther away).',
-        'Make the street boards 1.25 ft wide at the front narrowing to 0.55 ft at the back, with cobbles that get smaller toward the back.',
+        'Make the street boards 1.24 ft wide at the front narrowing to 0.55 ft at the back, with cobbles that get smaller toward the back.',
         'Build the well (0.9 ft across, 0.6 ft high), the market stall with its cloth awning, and the 3.5 ft palm.',
         'Place the houses against the right wall, tallest at the front; keep 1 in clear below the drape bottom (block J). Leave the 20 window holes and the cable tails.',
         'Place the census scene, donkeys, travellers, chickens, washing line and lamps last (people 1 ft tall). Check from V that the census table and well are visible.'],
@@ -129,8 +129,8 @@ X['H'] = dict(
  cut=[('Plug', 'ONE 30 mA RCCB plug-in adapter in the church socket right behind the stage, then a 5 m extension lead (3-core 1.0 mm²) to hatch A at the back-left of the upper level (x 0–1.2, y 0.2–1.0)'),
       ('Boards', 'under the loose lid of hatch A: three switched 4-way extension boards, labelled Lamps, Night sky, Glory; total load about 215 W (about 1 A)'),
       ('Adapters', 'six plug-in 12 V adapters (2–3 A), one per light group: warm lamps, windows and campfire, path and spiral, floods, star burst, pond and lanterns; each plugged into its board'),
-      ('12 V leads', 'twin 0.75 mm² cable from hatch A: left edge to the front-left corner about 16 ft, branch to the field (x 1.5, y 4.0), back wall to the back-right corner about 9 ft and 13 ft up behind the banner to the ceiling, right wall down to the front right about 15 ft, and to the cave about 8 ft; label both ends, 1 ft loop at every hatch'),
-      ('Warm lights (gold, 2200–2700 K)', 'cave: 2 warm COB at the arch (3.7, 8.3, 2.3 ft) and behind the manger (4.7, 7.0, 1.5 ft) dimmable · cross-shadow lamp (5.1, 6.7, 0.8 ft), fixed · house room lamps ×3 flicker (4.9–5.9, 5.7–6.3, 4.0 ft) · window lamps flicker in houses 1–5 (x 7.3–8.0, y 9.2–16) and one market-stall lamp (5.6, 15.1) · campfire orange flicker (1.0, 8.3) · star burst 10 W (7.8, 1.2) at the ceiling · far village and Magi lanterns 40 micro LEDs'),
+      ('12 V leads', 'twin 0.75 mm² cable from hatch A: left edge to the front-left corner about 16 ft, branch to the field (x 1.5, y 4.0), back wall to the back-right corner about 8 ft and 13 ft up behind the banner to the ceiling, right wall down to the front right about 15 ft, and to the cave about 8 ft; label both ends, 1 ft loop at every hatch'),
+      ('Warm lights (gold, 2200–2700 K)', 'cave: 2 warm COB at the arch (3.4, 8.3, 2.3 ft) and behind the manger (4.4, 7.0, 1.5 ft) dimmable · cross-shadow lamp (4.8, 6.7, 0.8 ft), fixed · house room lamps ×3 flicker (4.6–5.6, 5.7–6.3, 4.0 ft) · window lamps flicker in houses 1–5 (x 6.3–7.0, y 9.2–16) and one market-stall lamp (4.7, 15.1) · campfire orange flicker (1.0, 8.3) · star burst 10 W (6.8, 1.2) at the ceiling · far village and Magi lanterns 40 micro LEDs'),
       ('Warm white 2700–3000 K', 'manger spot at (4.3, 7.6, 1.8 ft) aimed at the baby: the brightest spot in the crib'),
       ('Path of light', '3 m warm LED strip 2200–2700 K, 6 in wide, from the front edge (1.9, 15.9) to the cave mouth (3.7, 8.5), under sand, steady'),
       ('Cool and indigo', 'field floods ×2 3500–4000 K on small stands at (1.6, 6.4) and (2.9, 8.6) · angel lamp 10 W cool white 5000 K clipped to the sheepfold post (1.6, 2.4) · night-sky wash ×2 cool-white floods behind a deep night-blue gel on small stands on the upper level at (2.0, 0.8) and (8.3, 2.0) aimed up at the banners · cloud-spiral strings ×3 warm white · pond lights ×2 cool white at (0.9, 11.2), (1.4, 12.4)'),
@@ -148,11 +148,11 @@ X['H'] = dict(
  )
 
 X['I'] = dict(
- cut=[('Star burst', '2 ft wide, foil on card or foam core with silver, light from block H; hung about 1 ft below the ceiling at x 7.8, y 1.2 (ceiling corner)'),
+ cut=[('Star burst', '2 ft wide, foil on card or foam core with silver, light from block H; hung about 1 ft below the ceiling at x 6.8, y 1.2 (ceiling corner)'),
       ('Bead strands', '30 strands of plastic crystal beads, each 6 ft long, on a 1.8 ft wire ring'),
-      ('Spiral frame', 'galvanised wire 3 mm, ribbon 2.5 ft wide wound as a 3-turn helix, skinned in polyfill; from the star down to 4.5 ft above the deck near x 6.0, y 4.9'),
+      ('Spiral frame', 'galvanised wire 3 mm, ribbon 2.5 ft wide wound as a 3-turn helix, skinned in polyfill; from the star down to 4.5 ft above the deck near x 5.7, y 4.8'),
       ('Angels', '30 small pipe-cleaner angels (same method as block F) on the spiral'),
-      ('Gold rays', '5 gold metallic threads, each about 10 ft, from the star down to the cave roof (about x 4.5–5.5, y 6.0–7.0, +3.3 ft), fanning 6 in apart at the bottom; a leading line from star to baby'),
+      ('Gold rays', '5 gold metallic threads, each about 10 ft, from the star down to the cave roof (about x 4.2–5.2, y 6.0–7.0, +3.3 ft), fanning 6 in apart at the bottom; a leading line from star to baby'),
       ('Hang points', '3 points only on the ceiling: the star hub, and two anchors for the spiral; two 20 kg fishing lines or 0.5 mm wires per point'),
       ('Height', 'ceiling about 15 ft above the church floor (13 ft above the deck): CONFIRM on site; if higher, strands and lines get longer')],
  steps=['Measure the ceiling height and check its type (concrete, beam or plasterboard); plasterboard needs toggle anchors or a rope over a beam. Mark the 3 hang points with a plumb line.',
@@ -167,9 +167,9 @@ X['I'] = dict(
  )
 
 X['J'] = dict(
- cut=[('Back banner', '9 ft wide × 7 ft high (108 × 84 in), printed night scene, eyelets every 1 ft along the top; bottom edge on the deck'),
+ cut=[('Back banner', '8 ft wide × 7 ft high (96 × 84 in), printed night scene, eyelets every 1 ft along the top; bottom edge on the deck'),
       ('Right banner', '16 ft wide × 7 ft high (192 × 84 in), printed; its left edge meets the back banner exactly in the wall corner, so the picture runs on'),
-      ('Banner hanging', 'a rope or wooden batten 25 ft long fixed at 7 ft above the deck along the back wall (9 ft) and the right wall (16 ft), with hooks every 2 ft'),
+      ('Banner hanging', 'a rope or wooden batten 24 ft long fixed at 7 ft above the deck along the back wall (8 ft) and the right wall (16 ft), with hooks every 2 ft'),
       ('Nothing else', 'no drape, no stars, no screen, no angels on the walls: the printed banner is the whole background')],
  steps=['Send the two print files (2026/banners/) to the printer: matt finish, eyelets every 1 ft along the top. Do this first.',
         'Mark a straight line 7 ft above the deck along both walls. Check it with a spirit level.',
@@ -181,14 +181,14 @@ X['J'] = dict(
  )
 
 X['K'] = dict(
- cut=[('Rock ridge', '3.8 ft × 0.8 ft and 3 ft high, thermocol 4 in + plaster, on the lower level along the right wall (x 7.8–8.6, y 5.2–9.0)'),
+ cut=[('Rock ridge', '3.8 ft × 0.8 ft and 3 ft high, thermocol 4 in + plaster, on the lower level along the right wall (x 7.2–8.0, y 5.2–9.0)'),
       ('Far village strip', '20 tiny houses 3–5 in tall on the ridge top at +3.0 ft; 1 in thermocol + clay'),
-      ('Magi shelf', '3 ft × 0.3 ft plywood shelf at +3.6 ft on the right wall (x 8.7–9.0, y 5.4–8.4), painted as a road'),
+      ('Magi shelf', '3 ft × 0.3 ft plywood shelf at +3.6 ft on the right wall (x 7.7–8.0, y 5.4–8.4, above the back of the ridge), painted as a road'),
       ('Caravan', '1:24: 3 kings on camels, 1 servant; tiny gold bead lanterns'),
       ('Light points', '40 micro-LED points on the houses and lanterns with a 1 ft cable tail (block H fits the lights)'),
       ('Bearings from V', 'both must sit at 38–49°, clear of the cave house (25–41°)')],
  steps=['Re-run the sightline check from the public spot V before fixing anything: the first layout hid both behind the house.',
-        'Build the rock ridge 3.8 × 0.8 ft and 3 ft high from thermocol and plaster at x 7.8–8.6, y 5.2–9.0 along the right wall.',
+        'Build the rock ridge 3.8 × 0.8 ft and 3 ft high from thermocol and plaster at x 7.2–8.0, y 5.2–9.0 along the right wall.',
         'Make 20 houses 3–5 in tall; paint them pale with blue shadows (tier D: paler, cooler, less saturated) and fix them on the ridge top at +3.0 ft.',
         'Fix the 3 × 0.3 ft plywood shelf at +3.6 ft on the right wall and paint a road line on it.',
         'Mount the caravan on the shelf and add tiny gold bead lanterns.',
@@ -198,14 +198,14 @@ X['K'] = dict(
 
 X['L'] = dict(
  cut=[('Olive tree 23', 'grows out of the front-left rocks (block N) at x 0.7, y 14.3; 2.6 ft tall, canopy about 1.1 ft wide; wire, jute, paper, dried leaves, umber trunk'),
-      ('Olive tree 24', 'at x 3.7, y 12.3, beside the path; 1.8 ft tall, canopy about 0.9 ft wide'),
-      ('Plaque', '2 ft × 0.4 ft, 0.8 ft high, at the front edge (x 3.2–5.2, y 15.5–15.9), 12 hidden icons'),
+      ('Olive tree 24', 'at x 3.55, y 11.9, beside the path; 1.8 ft tall, canopy about 0.9 ft wide'),
+      ('Plaque', '2 ft × 0.4 ft, 0.8 ft high, at the front edge (x 2.2–4.2, y 15.5–15.9), 12 hidden icons'),
       ('Rope barrier', '15 m jute rope + 4 posts, curved 5 ft from the stage front; keep a 4 ft clear aisle'),
       ('Public spot V', '3 ft left and 3 ft in front of the stage corner; eye height 5.2 ft above the floor; room for 6 people at a time'),
       ('Signs and safety', 'A4 signs, CO₂ extinguisher location, floor marker; cables under a ramp or taped flat')],
  steps=['Mark V on the church floor: 3 ft to the left of and 3 ft in front of the front-left corner of the stage.',
         'Make the two olive trees (wire, jute, paper, dried leaves) with umber trunks; olive 23 is 2.6 ft, olive 24 is 1.8 ft; darker than the field behind them.',
-        'Plant olive 23 in the hole block N leaves in the front-left rocks (x 0.7, y 14.3); stand olive 24 at x 3.7, y 12.3 beside the path.',
+        'Plant olive 23 in the hole block N leaves in the front-left rocks (x 0.7, y 14.3); stand olive 24 at x 3.55, y 11.9 beside the path.',
         'Make the plaque 2 × 0.4 ft with 12 hidden details and place it at the front edge (x 3.2–5.2).',
         'Curve the rope barrier 5 ft from the stage front, with 4 posts; keep a 4 ft clear aisle for wheelchairs.',
         'Place the signs ("Please stand here", "Find 12 details").',
@@ -228,10 +228,10 @@ X['M'] = dict(
 X['N'] = dict(
  cut=[('Rock outcrop', 'irregular, about 1.7 ft wide × 2.4 ft deep, 1 ft high, in the front-left corner: x 0–1.7, y 13.6–16, cut back to x 1.05 over hatch C (x 0–1, y 15–16); thermocol 4 in core with real rocks pressed in; hole for olive 23 at x 0.7, y 14.3'),
       ('Shepherd boy with lamb', 'sitting, 1.3 ft tall (1:3, the same scale as the Holy Family: he is the nearest person to the visitors), on a rock at x 2.5–3.1, y 14.9–15.4, facing the cave'),
-      ('Front dry-stone wall', '1.85 ft long × 0.3 ft deep × 0.6 ft high, x 3.4–5.25, y 14.6–14.9; stones bigger than in the field wall'),
+      ('Front dry-stone wall', '1.85 ft long × 0.3 ft deep × 0.6 ft high, x 2.5–4.35, y 14.55–14.85; stones bigger than in the field wall'),
       ('Sleeping dog', '0.4 × 0.2 ft, 0.2 ft high, at x 3.15–3.55, y 15.1–15.3, beside the boy'),
-      ('Water jar', 'terracotta, 0.25 ft across, 0.4 ft high, at x 3.0, y 14.6'),
-      ('Herbs and reeds', 'a strip 0.6 × 0.2 ft, 0.5 ft high, at x 5.4–6.0, y 15.75–15.95, plus tufts between the rocks'),
+      ('Water jar', 'terracotta, 0.24 ft across, 0.4 ft high, at x 3.8, y 15.2'),
+      ('Herbs and reeds', 'a strip 0.6 × 0.2 ft, 0.5 ft high, at x 4.3–4.9, y 15.75–15.95, plus tufts between the rocks'),
       ('Pond (part of the scene)', 'plywood tray 1.6 ft wide × 3 ft long, walls 1.5 in high, set into the field floor with its long side front to back at x 0.35–1.95, y 10.3–13.3; blue cloth under a clear 3 mm sheet (NO water); the front rocks run down to its edge; pebbles, sand and 3–5 reeds around it; two cool-white lights from block H')],
  steps=['Mark the front-left corner with tape: rocks from x 0 to 1.7, y 13.6 to 16, and keep hatch C (x 0–1, y 15–16) free.',
         'Glue 4 in thermocol layers to 1 ft high, carve them as rough rock, and press real rocks and pebbles in while the plaster is wet.',
