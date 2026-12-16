@@ -323,14 +323,6 @@ S['C4'] = ['Cut the roof 48 × 24 in from foam board.', 'Glue a 3 in strip along
 S['C5'] = ['Stick the printed stone sticker on the outside walls, or paint stone shapes by hand.', 'Paint the roof top plain warm white.', 'Rub a little brown paint into the corners.']
 S['J1'] = ['Mark a line 7 ft above the deck along the back wall and the right wall. Check it with a spirit level.', 'Fix a rope or wooden batten on that line. Put a hook every 2 ft.', 'Use the church ladder with a second person.']
 
-# Foam-board pieces: steps come from the foam-board kit (board_parts.py), so every guide says the same thing.
-try:
-    import board_parts as _bp
-    for _k, _st in _bp.STEPS.items(): S[_k] = list(_st)
-    S['C5'] = ['Nothing to paint: stone and whitewash are printed on the foam-board walls and roof (C3, C4).', 'Only touch up a white cut edge with a cream paint pen.']
-except ImportError:
-    pass
-
 # ---------------- SHORT steps for every other piece (14 Dec, user: few words, max 4 steps) ----------------
 S.update({
  'A1': ['Make 2 square pine frames, 4 ft 6 in a side (top and bottom).', 'Screw 9 legs between them, 1 ft 5½ in long.', 'Screw 12 mm plywood on top. Screw every 6 in.', 'Make 2. Write U1, U2. Stand on it: no wobble.'],
@@ -339,7 +331,9 @@ S.update({
  'A4': ['Stick hook tape along the front and left deck edge (25 ft).', 'Press the black skirt on. It just touches the floor.'],
  'A5': ['Tape the 9 × 16 ft outline on the deck.', 'Mark every 1 ft on the left and front edges.', 'Tape the step line 11.5 ft from the front.'],
  'B1': ['Draw the hill shape on plywood (see top view).', 'Cut in 2–3 pieces, none wider than 4 ft. Number them.', 'Cut out 4 ft × 2 ft 6 in for the cave floor.'],
- 'B2': ['Glue thermocol layers to 3 ft 4 in high.', 'Cut a rough rock shape. Back stays flat.', 'Spread putty + sand. Press pebbles in.', 'Paint sand, then ochre, dark olive in the cracks.'],
+ 'B2': ['Frame: 2 × 2 in battens, posts 3 ft 3 in high every 2 ft. Screw the 12 mm top for the guest room.', 'Bend chicken mesh over it into rock shapes. Leave the cave mouth: 3 ft wide, 2 ft 6 in high.', 'Push crumpled newspaper under the mesh for bumps and ledges. Tape it.', 'Dip old cloth strips in runny plaster. Lay 2 layers. Squeeze folds and cracks while wet. Press real stones in at the foot.'],
+ 'B3': ['Inside: same mesh + plaster cloth. Low, uneven roof. Floor: real soil and straw.', 'Paint everything thin dark brown. Push it into every crack.', 'Dry-brush: almost-dry brush, sand colour, then cream, only on the bumps. Inside stays darker.', 'Dust olive-grey in the cracks at the foot. Smoky dark on the cave roof.'],
+ 'B4': ['Nail 4 wood offcuts into a trough 1 ft × 6 in, 6 in high, on 2 short legs.', 'Scratch with a wire brush. Wash with thin brown paint.', 'Fill with straw. Baby Jesus on top.'],
  'B5': ['Roll clay 3 in long. Press a dip on top.', 'Dry 1 day. Paint brown. Put a small orange bead in the dip.'],
  'B6': ['Wipe the Holy Family statue.', 'Stand in the cave by the manger, facing the public. Glue the base.'],
  'B7': ['Wipe the ox and donkey.', 'Stand behind the manger. Glue the bases.'],
@@ -359,8 +353,8 @@ S.update({
  'G12': ['Tie a string 2 ft 6 in high, houses 2 to 3. Hang small cloths.', 'Hang 2 small lamps on houses 1 and 3.', 'Make 3 clay chickens for the street.'],
  'H1': ['Screw 3 switch boards on a 1 ft 6 in × 10 in tray.', 'Label: Lamps, Night sky, Glory. Plug in the 12 V adapters.', 'Plug the safety plug in the church socket. Press test: it must cut off.', 'Electrician checks it. Close the lid.'],
  'H2': ['Cut each 12 V lead 1 ft longer than the list.', 'Label both ends with its group.', 'Run along the left edge, back wall, right wall. Tape flat.', 'Leave a 1 ft loop at each hatch.'],
- 'H3': ['Test each warm light 10 seconds.', 'Push into its hole. Plug into its lead.', 'Aim the cave light: baby is the brightest spot.'],
- 'H4': ['Blue gel on the 2 wash lights. Aim up at the banners.', 'Hide 2 field lights behind rocks. Aim at the shepherds.', 'Clip the cool lamp on the fold post. Aim at the angels.'],
+ 'H3': ['Cave: 1 warm light (2700 K) hidden behind the rock lip inside, above the manger. Aim at the baby. Dim to half.', 'A tiny flicker LED in the clay lamp by Mary. Flicker only in flames.', 'Windows: warm flicker LED inside each house, behind tracing paper. No bulb seen.', 'Campfire: orange flicker under the twigs. Path: warm strip in its channel.'],
+ 'H4': ['Moon: 1 cool flood high on the left, soft blue gel, across the field.', 'Sky: 2 floods, deep blue gel, low, aim up the banners.', 'Angels: cool clip lamp from below, shielded with black tape.', 'From the public spot: no bulb visible, cave brightest. Fix with black tape.'],
  'I1': ['Cut two 2 ft stars from card. Cover in gold foil.', 'Glue together with a small light inside.', 'Hang by 2 strings from the ceiling hook.'],
  'I2': ['Bend thick wire into a 1 ft 10 in ring.', 'Tie 30 bead strands, 6 ft each.', 'Hang under the star.'],
  'I3': ['Bend thick wire into a 2 ft 6 in spiral, 3 turns.', 'Glue thin cotton wool on it. Spray fire spray.'],
@@ -377,10 +371,18 @@ S.update({
  'L3': ['Tape spot V: 3 ft left, 3 ft in front of the stage corner.', 'Set 4 posts in a curve 5 ft from the stage. Tie the rope.', 'Keep a 4 ft aisle behind.'],
  'M1': ['Mirror 2 × 5 ft, or mirror film on 6 mm plywood.', 'Pine frame round all edges.', 'Screw on a heavy base 2 ft 6 in × 1 ft 6 in.', 'Stand at the mark, turned 23° to the crib.'],
  'M2': ['Print the sign on A4, big letters. Glue on a board.', 'Fix on a stand. Stick a floor mark.'],
- 'N1': ['Glue thermocol rock: 1 ft 8 in × 2 ft 5 in, 1 ft high.', 'Cut a corner out so hatch C opens.', 'Putty + pebbles. Paint grey-brown. Add moss.'],
+ 'N1': ['Stack old boxes or bricks: 1 ft 8 in × 2 ft 5 in, 1 ft high. Keep hatch C clear.', 'Pile real rocks over it. Fill gaps with pebbles.', 'Grout the joints. Paint grey-brown. Add moss.'],
  'N2': ['Wipe the shepherd boy.', 'Sit on the rock, facing the cave. Glue the base.'],
  'N5': ['Make a 5 in sleeping clay dog. Paint brown and white.', 'Add a 5 in clay jar. Glue herbs and reeds along the front.'],
 })
+
+# Foam-board pieces (after the short steps, so the kit wins): steps come from the foam-board kit (board_parts.py), so every guide says the same thing.
+try:
+    import board_parts as _bp
+    for _k, _st in _bp.STEPS.items(): S[_k] = list(_st)
+    S['C5'] = ['Nothing to paint: stone and whitewash are printed on the foam-board walls and roof (C3, C4).', 'Only touch up a white cut edge with a cream paint pen.']
+except ImportError:
+    pass
 
 def checks(key, has_size, lit):
     """Short check list for any piece."""

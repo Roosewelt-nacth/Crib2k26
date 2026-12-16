@@ -16,7 +16,7 @@ TEAMS = [  # code, name, blocks, board colour
     ('T1', 'Team 1', 'E', (200, 90, 30)),
     ('T4', 'Team 4', 'B, K', (200, 50, 140)),
 ]
-PIECE_TEAM = {'G': 'T5', 'C': 'T2', 'N': 'T2', 'E': 'T1', 'B': 'T4', 'K': 'T4'}
+PIECE_TEAM = {'G': 'T5', 'C': 'T2', 'N': 'T2', 'E': 'T1', 'B': 'T4', 'K': 'T4'}   # B (cave, hill, manger) is real rock and wood since 15 Dec: not on foam board
 
 P = []          # all parts
 NAMES = {}      # piece key -> piece name
@@ -196,27 +196,21 @@ add('E8', 'trough end', 2.34, 2, 'stone', qty=2, sc=0.6)
 add('E8', 'trough bottom', 6, 2.5)
 STEPS['E8'] = ['Glue the 2 sides and 2 ends on the bottom. Put a little straw inside.']
 CHECK['E8'] = ['6 × 2½ in, 2 in high']
+NAMES['E7'] = "Shepherds' tent"
+add('E7', 'tent roof (bend over, sags a little)', 12, 11, 'tent')
+add('E7', 'tent back', 10.8, 6, 'tent')
+add('E7', 'tent side, left', 9, 8.4, 'tent', shape=('poly', [(0, 0), (9, 2.4), (9, 8.4), (0, 8.4)]))
+add('E7', 'tent side, right', 9, 8.4, 'tent', shape=('poly', [(0, 2.4), (9, 0), (9, 8.4), (0, 8.4)]))
+
+def crest(w, h, drop, seed, step=4.0):
+    """Outline of a rock panel: straight bottom and ends, a rough broken top (the cut follows it)."""
+    r = random.Random(seed); n = max(2, int(w / step)); top = [(0, r.uniform(0, drop * .4))]
+    for i in range(1, n): top.append((w * i / n + r.uniform(-.8, .8), r.uniform(0, drop)))
+    top.append((w, r.uniform(0, drop * .4)))
+    return ('poly', top + [(w, h), (0, h)])
 
 # ---------------- TEAM 4 · B cave (only some parts), K far village and shelf ----------------
-NAMES.update({'B3': 'Cave', 'B4': 'Manger', 'K2': 'Far village ×20 houses', 'K3': 'Magi shelf'})
-add('B3', 'cave front face with the arch (small parts are printed inside the arch: cut them out too)', 52, 40, 'rock', sc=3.0, marks=[('arch', 8, 10, 36, 30)],
-    holes=[(8.4, 28.0, 35.2, 11.6), (11.5, 18.0, 29.0, 21.6)])
-add('B3', 'face back layer: left and right leg (glue behind the face)', 8, 40, qty=2)
-add('B3', 'face back layer: top piece over the arch', 36, 10)
-add('B3', 'cave inside back wall', 46, 30, 'rockdark', sc=3.0)
-add('B3', 'cave inside side wall', 29, 30, 'rockdark', qty=2, sc=3.0)
-add('B3', 'cave floor (earth and straw)', 46, 29, 'floor', sc=3.0)
-STEPS['B3'] = ['The rock hill and its wooden frame stay as planned: they carry the weight. The board only gives the cave its faces.',
-               'Cut the arch out of the face (dashed). Glue the 2 legs and the top piece behind it, round the arch, to make it stiff.',
-               'Lay the floor on the deck. Glue the back wall and the 2 side walls standing on it.',
-               'No board ceiling: visitors look down into the cave, so paint the underside of the hill frame dark brown.',
-               'Fix the front face to the hill frame, arch over the cave mouth. Blend the edges into the hill with plaster cloth.']
-CHECK['B3'] = ['Arch 3 ft wide, 2 ft 6 in high', 'Front face upright and turned toward the public spot', 'Hill frame underside painted dark']
-add('B4', 'manger side', 12, 6, 'limestone', qty=2, sc=1.2)
-add('B4', 'manger end', 5.84, 6, 'limestone', qty=2, sc=1.2)
-add('B4', 'manger bottom (hidden)', 11.84, 5.84)
-STEPS['B4'] = ['A stone feeding trough. Glue the 2 sides and 2 ends round the bottom.', 'Fill with straw; lay baby Jesus on top.']
-CHECK['B4'] = ['1 ft × 6 in, 6 in high, stands level']
+NAMES.update({'K2': 'Far village ×20 houses', 'K3': 'Magi shelf'})
 rnd = random.Random(7)
 for i in range(20):
     W = round(rnd.uniform(2.0, 3.5) * 4) / 4; D = round(rnd.uniform(2.0, 3.0) * 4) / 4; H = round(rnd.uniform(2.5, 4.75) * 4) / 4
@@ -232,9 +226,16 @@ add('K3', 'shelf front lip', 36, 1, 'rock', sc=0.8)
 add('K3', 'brackets: 2 triangles in a square, cut on the diagonal (glue 2 together, make 3)', 3, 3, qty=3, marks=[('diag',)])
 STEPS['K3'] = ['Glue the 3 shelf layers together, press flat for 1 hour.', 'Glue the lip along the front edge.', 'Make 3 brackets (2 triangles glued together). Fix the shelf to the right wall with 2 small L-brackets and screws, the triangles underneath.', 'Only the light Magi caravan goes on it.']
 CHECK['K3'] = ['3 ft long, level', 'Firm when pressed lightly']
+# Rock hill and ridge: printed rock walls round a light wooden frame (no thermocol, no plaster)
+NAMES['K1'] = 'Rock ridge'
+add('K1', 'ridge front', 45.5, 37.5, 'cliffpale', sc=1.4, shape=crest(45.5, 37.5, 2, 320), seed=320)
+add('K1', 'ridge end (front end; the back end is a cardboard brace)', 9.4, 36, 'cliffpale', sc=1.4)
+add('K1', 'ridge top (far village stands here)', 45.5, 9.6, 'cliffpale', sc=1.4)
 
-ORDER = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G10', 'C1', 'C2', 'C3', 'C4', 'C6', 'N3', 'N4', 'E1', 'E2', 'E3', 'E6', 'E8',
-         'B3', 'B4', 'K2', 'K3']
+OWN_FIRST = {'T4': [['K1']]}     # make_boards packs these big panels on their own boards first
+
+ORDER = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G10', 'C1', 'C2', 'C3', 'C4', 'C6', 'N3', 'N4', 'E1', 'E2', 'E3', 'E6', 'E7', 'E8',
+         'K1', 'K2', 'K3']
 
 def label_parts():
     n = {}
@@ -278,8 +279,8 @@ STEPS = {
  'E3': ['Make 4 corner Ls (2 strips each).', 'Glue front + 2 sides. L in each corner. Back stays open.', 'Glue 2 back braces and the ring inside.', 'Glue platform on top, then 4 parapets.'],
  'E6': ['Glue front, back, 2 ends into a box.', 'Fill with paper. Glue the top on.'],
  'E8': ['Glue 2 sides + 2 ends on the bottom. Add straw.'],
- 'B3': ['Glue arch legs and top behind the cave front.', 'Lay the floor. Glue back wall + 2 side walls on it.', 'Fix the front to the hill frame, arch over the mouth.', 'Paint the hill frame underside dark brown.'],
- 'B4': ['Glue 2 sides + 2 ends round the bottom. Fill with straw.'],
+ 'E7': ['Glue the 2 sides to the back. Tall end to the front.', 'Bend the roof over them and glue. Let it sag a little.', 'Push 2 skewers under the front edge as poles. Open side to the field.'],
+ 'K1': ['Glue the end to the front (an L). Back open against the wall.', 'Glue 4 cardboard braces inside (9 × 36 in, old boxes), 1 ft apart, one at the back end.', 'Glue the top on. Stand along the right wall.', 'Set the 20 far houses (K2) on top.'],
  'K2': ['Cut halfway along each blue line.', 'Fold into a box, print outside. Glue the flap.', 'Glue the roof on. Make all 20.', 'Group on the ridge, big ones in front.'],
  'K3': ['Glue 3 shelf layers. Books on top, 1 hour.', 'Glue the lip on the front edge.', 'Cut each bracket pair on the diagonal. Glue 2 together. Make 3.', 'Screw to the right wall with 2 L-brackets.'],
 }
@@ -289,7 +290,8 @@ CHECK = {k: [] for k in STEPS}
 CHECK.update({'G1': ['3 ft 6 in tall, square'], 'G2': ['3 ft tall, square'], 'G3': ['2 ft 6 in tall, square'], 'G4': ['2 ft tall, square'], 'G5': ['1 ft 6 in tall, square'],
   'G6': ['Lies flat'], 'G7': ['Round, posts upright'], 'G10': ['Stands steady'], 'C1': ['Flat, rim all round'], 'C2': ['Both upright'], 'C3': ['4 × 2 ft box, windows open'],
   'C4': ['Roof flat'], 'C5': [], 'C6': ['Every step level'], 'N3': ['No gaps'], 'N4': ['No real water'], 'E1': ['Whole step covered'], 'E2': ['Gate 4 in'],
-  'E3': ['1 ft 6 in tall, upright'], 'E6': ['No gaps'], 'E8': ['Stands level'], 'B3': ['Arch 3 ft wide, 2 ft 6 in high'], 'B4': ['Stands level'], 'K2': ['20 houses'], 'K3': ['Level, firm']})
+  'E3': ['1 ft 6 in tall, upright'], 'E6': ['No gaps'], 'E8': ['Stands level'], 'K2': ['20 houses'], 'K3': ['Level, firm'],
+  'E7': ['Open side to the field'], 'K1': ['3 ft 10 in long, 3 ft high, steady']})
 
 # ---------------- DRESS-UP, PRINTED IN (14 Dec, user: jars, pots, household things printed into the design with a 3D look; nothing to cut or paste) ----------------
 def _part(piece, start):
@@ -343,15 +345,10 @@ mark('C4', 'roof, top layer', ('rug', 6, 6, 16, 11)); top('C4', 'roof, top layer
 top('C4', 'roof, top layer', 'plant', 30, 19, 5)
 mark('C1', 'floor', ('rug', 4, 4, 16, 10)); mark('C1', 'floor', ('rug', 26, 8, 16, 10))
 top('C1', 'floor', 'jar', 44, 4, 4); top('C1', 'floor', 'basket', 22, 18, 4, 'bread'); top('C1', 'floor', 'pot', 44, 19, 4)
-# Cave (hero size)
-row('B3', 'inside back wall', [('hay', 10, 6.5), ('pot', 5.5, 4.5), ('jar', 4.2, 7.5)], x=2)
-row('B3', 'inside side wall', [('bucket', 4.5, 5), ('hay', 8, 5.5)], x=3)
-mark('B3', 'inside back wall', ('niche', 34, 6, 5, 7))
-top('B3', 'cave floor', 'hay', 8, 6, 9); top('B3', 'cave floor', 'bucket', 38, 22, 4.5); top('B3', 'cave floor', 'jar', 41, 6, 4)
 # Field
 row('E2', 'inner back', [('hay', 3.2, 2.1)], x=4, base=0.15); row('E2', 'inner side', [('bucket', 1.5, 1.7)], x=9, base=0.15)
 row('E3', 'tower front', [('ladder', 2.6, 13)], x=8.6); row('E3', 'tower side', [('jar', 1.8, 3)], x=2)
 top('E3', 'top platform', 'jar', 3, 3, 2.4); top('E3', 'top platform', 'basket', 10, 10, 2.2, 'grain')
 CHECK.setdefault('G1', [])
-for _k in ('G1', 'G2', 'G3', 'G4', 'G5', 'C3', 'C4', 'B3'):
+for _k in ('G1', 'G2', 'G3', 'G4', 'G5', 'C3', 'C4'):
     CHECK[_k] = CHECK.get(_k, []) + ['Printed jars and pots face the visitors']

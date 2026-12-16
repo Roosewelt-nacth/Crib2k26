@@ -226,7 +226,15 @@ def plan():
     Tries several fill limits and keeps the plan with the fewest boards."""
     UW, UH = UWH(); per = {}
     for code, *_ in bp.TEAMS:
-        per[code] = best_pack(expand([p for p in bp.P if p['team'] == code]), UW, UH)[1]
+        # big panels (rock hill, ridge) are packed on their own boards first, so the team keeps clean boards
+        groups = [g for g in getattr(bp, 'OWN_FIRST', {}).get(code, [])] + [None]
+        taken = {k for g in groups if g for k in g}; per[code] = []; off = 0
+        for g in groups:
+            ps = [p for p in bp.P if p['team'] == code and ((p['piece'] in g) if g else p['piece'] not in taken)]
+            if not ps: continue
+            its = best_pack(expand(ps), UW, UH)[1]
+            for i in its: i['board'] += off
+            off = max(i['board'] for i in its); per[code] += its
     best = None
     for thr in (0.7, 0.75, 0.8, 0.85, 0.9, 1.01):
         boards = []; pool = []
@@ -244,7 +252,9 @@ def plan():
                 bi = [dict(i, x=MX + i['x'], y=MTOP + i['y']) for i in its if i['board'] == k]
                 boards.append(dict(kind='shared', teams=[c for c, *_ in bp.TEAMS if any(i['team'] == c for i in bi)], items=bi))
         squeeze(boards)
-        score = (len(boards), -sum(1 for b in boards if b['kind'] == 'own'))
+        nsh = sum(1 for b in boards if b['kind'] == 'shared')
+        score = (len(boards) + 0.3 * nsh, -(len(boards) - nsh))      # one more board is worth it if it saves 4 shared boards (teams keep their own)
+        if os.environ.get('PLAN_DEBUG'): print('thr', thr, 'boards', len(boards), 'own', -score[1], [len(b['teams']) for b in boards if b['kind'] == 'shared'])
         if best is None or score < best[0]: best = (score, boards)
     return best[1]
 

@@ -80,8 +80,9 @@ def cobbles(w, h, dpi, sc, seed, taper=True):
     img = tint(img, mottle(w, h, max(6, int(sc * dpi)), seed + 1), mix(OCHRE, INK, .35), WARM, .18)
     return grain(img, seed + 2, max(2, dpi // 30))
 
-def rock(w, h, dpi, sc, seed, dark=False):
+def rock(w, h, dpi, sc, seed, dark=False, pale=False):
     base = mix(OCHRE, SAND, .35) if not dark else mix(OCHRE, INK, .45)
+    if pale: base = mix(mix(SAND, LIME, .45), MIST, .3)      # far away: paler and cooler
     img = Image.new('RGB', (w, h), base)
     for i, (cell, st) in enumerate([(sc * dpi * 3, .45), (sc * dpi, .35), (sc * dpi * .3, .25), (max(2, dpi / 25), .15)]):
         img = tint(img, mottle(w, h, max(2, cell), seed + i), mix(base, INK, .6), mix(base, LIME if not dark else SAND, .6), st)
@@ -92,6 +93,109 @@ def rock(w, h, dpi, sc, seed, dark=False):
             x += r.uniform(-1, 1) * sc * dpi * .5; y += r.uniform(-.3, 1) * sc * dpi * .5; pts.append((x, y))
         d.line(pts, fill=cc, width=max(1, dpi // 40))
     return img.filter(ImageFilter.GaussianBlur(max(0.5, dpi / 120)))
+
+def tent(w, h, dpi, seed):
+    """Goat-hair tent cloth: near-black with woven brown stripes along the length."""
+    base = mix(INK, OCHRE, .22); img = Image.new('RGB', (w, h), base); d = ImageDraw.Draw(img); sw = max(3, int(dpi * 1.1))
+    for i, x in enumerate(range(0, w, sw)):
+        d.rectangle([x, 0, x + sw - 1, h], fill=mix(INK, OCHRE, (.10, .30, .18)[i % 3]))
+        d.line([(x, 0), (x, h)], fill=mix(INK, OCHRE, .05), width=max(1, dpi // 30))
+    img = tint(img, mottle(w, h, max(2, dpi * 2), seed), mix(base, INK, .6), mix(base, SAND, .35), .3)
+    return grain(img, seed, cell=max(2, dpi // 20), s=.2)
+
+def cliff(w, h, dpi, sc, seed, pale=False):
+    """Layered limestone cliff: wandering rock layers, each lit on top and shadowed under its overhang,
+    with joints, cracks, a little moss and darker weathering toward the foot (rock hill, ridge)."""
+    import numpy as np
+    r = random.Random(seed); u = sc * dpi
+    base = np.array(mix(SAND, LIME, .3) if not pale else mix(mix(SAND, LIME, .55), MIST, .35), float)
+    ink = np.array(INK, float); warm = np.array(WARM, float); ochre = np.array(OCHRE, float)
+    X = np.arange(w, dtype=float); Y = np.arange(h, dtype=float)[:, None]
+    def wave(amp):
+        f = [(r.uniform(.2, .9) / u, r.uniform(0, 6.3), r.uniform(.4, 1)) for _ in range(3)] + [(r.uniform(2.5, 6) / u, r.uniform(0, 6.3), .18) for _ in range(3)]
+        jag = np.interp(X, np.arange(0, w + u * .4, u * .4), [r.uniform(-.12, .12) for _ in np.arange(0, w + u * .4, u * .4)])
+        return amp * sum(a * np.sin(X * k + ph) for k, ph, a in f) / 2 + jag * u
+    bounds = []; y = -u; tilt = r.uniform(-.04, .04)
+    while y < h + 2 * u:
+        bounds.append(y + wave(u * .3) + X * tilt); y += r.uniform(.8, 2.4) * u
+    out = np.zeros((h, w, 3)); top = np.full(w, -1e9)
+    for i in range(len(bounds) - 1):
+        b0, b1 = bounds[i], np.maximum(bounds[i + 1], bounds[i] + u * .3)
+        m = (Y >= b0) & (Y < b1)
+        t = np.clip((Y - b0) / (b1 - b0), 0, 1)
+        tone = base * (1 - r.uniform(0, .22)) + (ochre if r.random() < .5 else warm) * r.uniform(0, .22)
+        light = 1.10 - .32 * t ** 1.6                                   # lit on top, darker toward the overhang
+        col = tone[None, None, :] * light[..., None]
+        out = np.where(m[..., None], col, out)
+    for b in bounds:                                                    # ledge: dark shadow line with a lit lip above it
+        d = Y - b
+        sh = np.exp(-(d / (u * .07)) ** 2) * (d < 0) * .55 + np.exp(-((d - u * .05) / (u * .04)) ** 2) * -.25
+        out = out * (1 - sh[..., None]) + ink * np.clip(sh, 0, 1)[..., None] * .0
+    out = np.clip(out, 0, 255).astype('uint8'); img = Image.fromarray(out)
+    dk = mix(tuple(int(v) for v in base), INK, .6); lt = mix(tuple(int(v) for v in base), WARM, .6)
+    img = tint(img, mottle(w, h, max(2, u * 4), seed + 1), dk, lt, .45)
+    img = tint(img, mottle(w, h, max(2, u * .6), seed + 2), dk, lt, .16)
+    d = ImageDraw.Draw(img)
+    for i in range(len(bounds) - 1):                                     # vertical joints between blocks
+        x = r.uniform(0, 3) * u
+        while x < w:
+            xi = int(min(w - 1, max(0, x))); y0, y1 = bounds[i][xi], bounds[i + 1][xi]
+            if y1 - y0 > u * .3:
+                d.line([(x, y0 + u * .05), (x + r.uniform(-.2, .2) * u, (y0 + y1) / 2), (x + r.uniform(-.2, .2) * u, y1)], fill=mix(dk, INK, .3), width=max(1, int(dpi * .07)))
+            x += r.uniform(2, 6) * u
+    for _ in range(int(w * h / u ** 2 * .08)):                          # hairline cracks
+        x, yy = r.uniform(0, w), r.uniform(0, h); pts = [(x, yy)]
+        for _ in range(r.randint(2, 4)): x += r.uniform(-.2, .2) * u; yy += r.uniform(.1, .4) * u; pts.append((x, yy))
+        d.line(pts, fill=mix(dk, INK, .2), width=max(1, dpi // 30))
+    moss = mix(OLIVE, INK, .3) if not pale else mix(OLIVE, MIST, .55)
+    mm = mottle(w, h, max(2, u * .45), seed + 4).point(lambda v: 95 if v > 215 else 0).filter(ImageFilter.GaussianBlur(max(1, u * .08)))
+    img = Image.composite(Image.new('RGB', (w, h), moss), img, mm)
+    g = Image.linear_gradient('L').resize((w, h)).point(lambda v: int(max(0, v - 120) * .55))
+    img = Image.composite(Image.new('RGB', (w, h), mix(tuple(int(v) for v in base), INK, .45)), img, g)
+    return grain(img.filter(ImageFilter.GaussianBlur(max(.5, dpi / 150))), seed, cell=max(2, dpi // 25), s=.1)
+
+def crag(w, h, dpi, sc, seed, stage='final'):
+    """Hand-sculpted plaster-cloth rock (cave and hill): folds and ledges lit from the top left.
+    stage: 'plaster' (white, wet), 'dark' (dark brown base coat), 'final' (dry-brushed sand and cream, moss, cracks)."""
+    import numpy as np
+    rng = np.random.default_rng(seed); u = max(2.0, sc * dpi)
+    def noise(cell):
+        sw, sh = max(2, int(w / cell) + 3), max(2, int(h / cell) + 3)
+        a = Image.fromarray((rng.random((sh, sw)) * 255).astype('uint8')).resize((w, h), Image.BICUBIC)
+        return np.asarray(a, float) / 255
+    n1, n2, n3 = noise(u * 3.5), noise(u * 1.3), noise(u * .45)
+    ridge = 1 - np.abs(2 * n2 - 1)                                   # sharp folds
+    Hh = .55 * n1 + .3 * ridge + .15 * n3
+    Hh += np.linspace(0, .25, h)[:, None] * 0                         # (flat on average)
+    gy, gx = np.gradient(Hh * u * 1.3)
+    L = np.array([-.5, -.65, .58]); L /= np.linalg.norm(L)
+    nz = 1 / np.sqrt(gx ** 2 + gy ** 2 + 1)
+    sh = np.clip((-gx * L[0] - gy * L[1] + L[2]) * nz, 0, 1)
+    sh = .5 + .65 * sh
+    cav = np.clip((Hh - np.asarray(Image.fromarray((Hh * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(u * .8)), float) / 255) * 6 + .5, 0, 1)   # high-pass: bumps vs hollows
+    if stage == 'plaster':
+        base = np.array([236, 232, 222], float)[None, None] * (0.55 + .45 * sh)[..., None]
+    else:
+        dark = np.array(mix(OCHRE, INK, .62), float); sand = np.array(SAND, float); cream = np.array(LIME, float)
+        col = dark[None, None] * np.ones((h, w, 1))
+        if stage == 'final':      # painted: limestone layers and colour, with the sculpted folds' light and shade
+            col = np.asarray(cliff(w, h, dpi, sc * .6, seed), float)
+            col = col * (.82 + .3 * (cav - .5))[..., None]
+        base = col * (0.45 + .6 * sh)[..., None]
+        crack = np.clip((.08 - ridge) * 12, 0, 1)                       # thin dark cracks in the folds
+        base = base * (1 - crack[..., None] * .6)
+    img = Image.fromarray(np.clip(base, 0, 255).astype('uint8'))
+    return img.filter(ImageFilter.GaussianBlur(max(.4, dpi / 200)))
+
+def mesh(w, h, dpi, seed):
+    """Chicken mesh (hexagons) on a see-through background, RGBA."""
+    img = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(img); c = max(4, int(dpi * 1.0)); col = (150, 150, 158, 255)
+    for j in range(-1, int(h / (c * .87)) + 2):
+        for i in range(-1, int(w / c) + 2):
+            x, y = i * c + (c / 2 if j % 2 else 0), j * c * .87
+            pts = [(x + c / 2 * math.cos(a), y + c / 2 * math.sin(a)) for a in [k * math.pi / 3 + math.pi / 6 for k in range(7)]]
+            d.line(pts, fill=col, width=max(1, dpi // 40))
+    return img
 
 def floor(w, h, dpi, sc, seed):
     img = Image.new('RGB', (w, h), mix(SAND, OCHRE, .4))
@@ -167,6 +271,11 @@ def render(p, w, h, dpi):
     if t == 'cobble': return cobbles(w, h, dpi, sc, sd)
     if t == 'rock': return rock(w, h, dpi, sc, sd)
     if t == 'rockdark': return rock(w, h, dpi, sc, sd, dark=True)
+    if t == 'rockpale': return rock(w, h, dpi, sc, sd, pale=True)
+    if t == 'cliff': return cliff(w, h, dpi, sc, sd)
+    if t.startswith('crag'): return crag(w, h, dpi, sc, sd, (t.split(':') + ['final'])[1])
+    if t == 'cliffpale': return cliff(w, h, dpi, sc, sd, pale=True)
+    if t == 'tent': return tent(w, h, dpi, sd)
     if t == 'floor': return floor(w, h, dpi, sc, sd)
     if t == 'roof': return roof(w, h, dpi, sc, sd)
     if t == 'farroof': return roof(w, h, dpi, sc, sd, pale=True)

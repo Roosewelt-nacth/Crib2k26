@@ -23,9 +23,14 @@ def tex(p, ppi, mask=None, crop=None, plain_stone=False, plain=None):
     k = (p['label'], dpi, plain)
     if k not in _TEX:
         if plain: im = tx.render(dict(p, tex=plain, marks=[]), max(2, int(p['w'] * dpi)), max(2, int(p['h'] * dpi)), dpi).convert('RGB')
-        else: im = mb.part_image(p, dpi).convert('RGB')
+        al = None
+        if not plain:
+            pim = mb.part_image(p, dpi)
+            if p['shape']: al = pim.split()[3]          # shaped part (rock crest, tent side): keep its outline
+            im = pim.convert('RGB')
         a = np.array(im); win = (a[:, :, 0] == 235) & (a[:, :, 1] == 235) & (a[:, :, 2] == 235); a[win] = (28, 30, 48)
         _TEX[k] = Image.fromarray(a).convert('RGBA')
+        if al is not None: _TEX[k].putalpha(al)
     im = _TEX[k]
     if crop: im = im.crop((int(crop[0] * dpi), 0, max(int(crop[0] * dpi) + 1, int(crop[1] * dpi)), im.height))
     if mask:
@@ -245,7 +250,7 @@ def m_C6():
     S1 = [flat(A, 0, 0, 0, X0, Ht, [(1, 'fn', lambda e: ((0, Ht, 0), (X0, 0, 0), (0, -Ht, 0)))], until=1),
           flat(Bm, 0, 0, 0, X0, Ht, [(1, 'fn', lambda e: ((-6 * e, Ht + 6 * e, 0), (X0, 0, 0), (0, -Ht, 0)))], until=1)]
     F = box(ROCK, -2, Wd + .5, 0, X0 + 4, 8, Ht + 4, [(2, 'fade')])
-    F[0] = wall(tex(dict(part('B3', 'cave front'), label='C6-hill'), 20, plain='rock'), -2, Wd + .5, 0, X0 + 4, Ht + 4, 'x', [(2, 'fade')], shade=.8)
+    F[0] = wall(tx.crag(int((X0 + 4) * 8), int((Ht + 4) * 8), 8, 6.0, 5, 'final').convert('RGBA'), -2, Wd + .5, 0, X0 + 4, Ht + 4, 'x', [(2, 'fade')], shade=.8)
     F.append(wall(A, 0, Wd, 0, X0, Ht, 'x', [(2, 'rise')], shade=.65))
     for i, x in enumerate((6, 18, 30, 42)):
         z = max(1, min(Ht - 4, (X0 - x) / run * rise - 5))
@@ -311,23 +316,6 @@ def m_E2():
     F += box(PLY, -4, -4, -2, 32, 24, 2, [(3, 'fade')], bias=-40)
     return [Scene(F, [1, 2, 3])]
 
-def m_B3():
-    fr, lg, tp, bw, sw, fl = [part('B3', s) for s in ('cave front', 'arch back leg', 'arch back top', 'inside back wall', 'inside side wall', 'cave floor')]
-    ppi = ppi_for(52); arch = next(m for m in fr['marks'] if m[0] == 'arch'); _, ax, ay, aw, ah = arch
-    def cut(d, w, h, s):
-        d.rectangle([0, 0, w, h], fill=255); r = aw / 2 * s
-        d.rectangle([ax * s, ay * s + r, (ax + aw) * s, (ay + ah) * s + 2], fill=0); d.pieslice([ax * s, ay * s, (ax + aw) * s, ay * s + 2 * r], 180, 360, fill=0)
-    front = tex(fr, ppi, mask=cut); G = {2}
-    F = [wall(front, 0, 0, 0, 52, 40, 'x', [(1, 'fade')], ghost=G, bias=1)]
-    F += [wall(tex(lg, ppi), ax - 7, .4, 0, 8, 40, 'x', [(1, 'slide', (0, 8, 0))], ghost=G), wall(tex(lg, ppi), ax + aw - 1, .4, 0, 8, 40, 'x', [(1, 'slide', (0, 8, 0))], ghost=G),
-          wall(tex(tp, ppi), ax - 1, .4, 40 - ay - 2, 36, 10, 'x', [(1, 'slide', (0, 8, 0))], ghost=G)]
-    F.append(flat(tex(fl, ppi), 3, 1, 0, 46, 29, [(2, 'drop')]))
-    F += [wall(tex(bw, ppi), 3, 30, 0, 46, 30, 'x', [(2, 'rise')], shade=.85), wall(tex(sw, ppi), 3, 1, 0, 29, 30, 'y', [(2, 'rise')], shade=.7),
-          wall(tex(sw, ppi), 49, 1, 0, 29, 30, 'y', [(2, 'rise')], shade=.6)]
-    F += box(ROCK, -3, 0, 40, 58, 32, 4, [(3, 'fade')], bias=-.5)
-    F.append(wall(solid((60, 40, 26)), -3.05, -.06, 39.0, 58.1, 1.0, 'x', [(4, 'grow')], bias=2))
-    return [Scene(F, [1, 2, 3, 4])]
-
 def m_K2():
     nets = [p for p in bp.P if p['piece'] == 'K2' and p['tex'] == 'farhouse']; roofs = [p for p in bp.P if p['piece'] == 'K2' and p['tex'] == 'farroof']
     p, rf = nets[0], roofs[0]; folds = p['folds']; ppi = 60; Hh = p['h']
@@ -371,9 +359,40 @@ def m_K3():
         F += box(GREY, x, D - .35, Z - 2.2, .5, .35, 2.2, [(4, 'drop')])
     return [Scene(F, [1, 2, 3, 4])]
 
+def seg(im, A, B, z, h, acts, **kw):
+    """Standing face from plan point A to B (inches), bottom at z, height h."""
+    return face(im, (A[0], A[1], z + h), (B[0] - A[0], B[1] - A[1], 0), (0, 0, -h), acts, **kw)
+
+def m_K1():
+    """Rock ridge: front and front end (an L), cardboard braces, top, far houses."""
+    fr, en, tp = part('K1', 'ridge front'), part('K1', 'ridge end'), part('K1', 'ridge top'); ppi = 18; W, D, H = fr['w'], en['w'], 36
+    CARD = tx.mix(tx.SAND, tx.OCHRE, .45)
+    F = [wall(solid(tx.mix(tx.LIME, tx.MIST, .3)), -4, D + .1, 0, W + 8, 44, 'x', [(1, 'fade')], shade=1, bias=-30)]
+    F.append(wall(tex(fr, ppi), 0, 0, 0, W, fr['h'], 'x', [(1, 'rise')], bias=3))
+    F.append(wall(tex(en, ppi), 0, 0, 0, D, H, 'y', [(1, 'rise')], shade=.8, bias=2))
+    for i, x in enumerate((W - .3, 33, 21, 9)):
+        f = wall(solid(CARD), x, 0, 0, D, H - .2, 'y', [(2, 'slide', (0, 0, 20))], shade=.7, bias=-5); f['seq'] = i; F.append(f)
+    F.append(flat(tex(tp, ppi), 0, 0, H, W, D, [(3, 'drop')], bias=-2))
+    import random; r = random.Random(5)
+    for i in range(8):
+        w, d, h = r.uniform(2.5, 4), r.uniform(2.5, 3.5), r.uniform(3, 5)
+        f = box(tx.mix(tx.LIME, tx.MIST, .35), 2 + i * 5.3, 2 + r.uniform(0, 3), H, w, d, h, [(4, 'drop')]); [q.__setitem__('seq', i) for q in f]; F += f
+    return [Scene(F, [1, 2, 3, 4])]
+
+def m_E7():
+    """Goat-hair tent: 2 sides on the back, roof bent over, 2 skewer poles in front."""
+    rf, bk, sl, sr = [part('E7', s) for s in ('tent roof', 'tent back', 'tent side, left', 'tent side, right')]; ppi = 50; W, D = bk['w'], 9
+    F = [flat(solid(tx.mix(tx.SAND, tx.OLIVE, .35)), -6, -5, -.05, W + 12, D + 10, [(1, 'fade')], bias=-50)]
+    F.append(wall(tex(bk, ppi), 0, D, 0, W, 6, 'x', [(1, 'rise')], shade=.7, bias=-3))
+    F.append(wall(tex(sl, ppi), 0, 0, 0, D, 8.4, 'y', [(1, 'rise')], shade=.6))
+    F.append(wall(tex(sr, ppi, ), W, D, 0, D, 8.4, '-y', [(1, 'rise')], shade=.85))
+    F.append(face(tex(rf, ppi), (-.4, -.6, 8.6), (W + .8, 0, 0), (0, D + 1.2, -2.6), [(2, 'drop')], shade=1.05, bias=-1))
+    for x in (.3, W - .6):
+        F += box(tx.mix(tx.SAND, tx.OCHRE, .3), x, -.4, 0, .3, .3, 8.6, [(3, 'grow')], bias=1)
+    return [Scene(F, [1, 2, 3])]
+
 MODELS = {'G6': m_G6, 'G7': m_G7, 'G10': m_G10, 'C1': m_C1, 'C2': m_C2, 'C4': m_C4, 'C6': m_C6,
           'N3': lambda: m_boxwall('N3', 'wall front', 'wall back', 'wall end', 'wall top'),
           'E6': lambda: m_boxwall('E6', 'terrace front', 'terrace back', 'terrace end', 'terrace top'),
           'E8': lambda: m_boxwall('E8', 'trough long', 'trough long', 'trough end', 'trough bottom', straw=True),
-          'B4': lambda: m_boxwall('B4', 'manger side', 'manger side', 'manger end', 'manger bottom', straw=True),
-          'N4': m_N4, 'E1': m_E1, 'E2': m_E2, 'B3': m_B3, 'K2': m_K2, 'K3': m_K3}
+          'N4': m_N4, 'E1': m_E1, 'K1': m_K1, 'E7': m_E7, 'E2': m_E2, 'K2': m_K2, 'K3': m_K3}
