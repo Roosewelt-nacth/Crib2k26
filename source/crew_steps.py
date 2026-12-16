@@ -8,20 +8,17 @@ STACK_NOTE = ('STACK (cave, hill, house): the cave floor is at deck level and th
 X = {}
 
 X['A'] = dict(
- cut=[('Upper layer', 'plywood box 8 ft wide × 4.5 ft deep × 1.5 ft high against the back wall, built as two boxes each 4 ft × 4.5 ft × 1.5 ft side by side (the step is 11.5 ft from the front)'),
-      ('Frame', '2 × 2 in battens: 4 sides per box plus cross battens at 1.5 ft centres both ways; about 90 ft in total'),
-      ('Skin', 'plywood 9–12 mm: top 8 × 4.5 ft, step face 8 × 1.5 ft, two ends 4.5 × 1.5 ft; 3 sheets of 8 × 4 ft'),
-      ('Lower layer', 'the rented deck stays as it is: flat, 2 ft above the floor; nothing is built on it except the other blocks'),
-      ('Hatch lids (loose plywood)', 'A: 1.2 × 0.8 ft at x 0–1.2, y 0.2–1.0 (power boards) · B: 1 × 0.8 ft at x 1.0–2.0, y 3.6–4.4 (field junction) · C: 1 × 1 ft at x 0–1, y 15–16 (front-left lead junction)'),
+ cut=[('Upper layer', 'RENTED riser 8 ft wide × 4 ft deep × 1.5 ft high (one 8 × 4 ft or two 4 × 4 ft) from the stage supplier, set 6 in off the back wall so the step is 11.5 ft from the front; the gap behind takes the wires'),
+      ('Step face', 'nothing to build: covered by the printed stone panels of block E (E1)'),
+      ('Lower layer', 'the rented deck stays as it is: flat, 2 ft above the floor'),
+      ('Cover boxes (loose)', 'A: 1 ft 3 in × 10 in × 6 in over the power boards, riser top back-left (x 0–1.2, y 0.6–1.4) · B: 1 ft × 10 in × 4 in, riser front-left (x 1.0–2.0, y 3.6–4.4) · C: 1 × 1 ft lid at x 0–1, y 15–16 under the rocks'),
       ('Skirting, black pleated', '24 ft run (8 ft front + 16 ft left), 2 ft drop, fixed with Velcro')],
- steps=['On site: measure the real deck (2 ft high assumed, free 8 × 16 ft, level) and ask the stage supplier whether you may screw into it. If not, clamp the boxes to the deck edge and weigh them down. Mark the 8 × 16 ft rectangle with tape and the step line 11.5 ft from the front.',
-        'Workshop: build two frames 4.5 ft × 4.5 ft from 2 × 2 in battens, fixed with screws (not glue), with cross battens at 1.5 ft centres both ways. Number each frame in marker.',
-        'Skin each frame: top 12 mm plywood, front and end faces 9 mm. Make the step face 8 ft long × 1.5 ft high; it will be faced with dry-stone by block E.',
-        'Cut the three hatch lids (sizes in the cut list) and leave them loose, labelled A, B, C.',
-        'Place the two frames against the back wall on the deck, side by side, and tie them together. The front faces line up in one straight step across the full 8 ft.',
+ steps=['Ask the stage supplier now for the riser (8 × 4 ft, or two 4 × 4 ft, 1.5 ft high). On site: measure the deck (2 ft high assumed, 8 × 16 ft, level). Mark the 8 × 16 ft rectangle with tape and the step line 11.5 ft from the front.',
+        'Set the riser 6 in off the back wall, its front edge on the step line. Strap it to the deck and check it is level.',
+        'Make the loose cover boxes A and B and lid C from offcuts or strong cartons; paint them dark earth and write A, B, C inside.',
         'Fix the black skirting with Velcro along the front edge (8 ft) and the left edge (16 ft), 2 ft drop, down to the floor.',
-        'Spray all cloth and any thermocol with fire retardant (4 L in total).',
-        'Check: two people on any part without flex, the step is 1.5 ft high all along, and every piece passes through the church door.'],
+        'Spray all cloth with fire retardant (4 L in total).',
+        'Check: two people on the riser without movement, the step is 1.5 ft high all along.'],
  )
 
 X['B'] = dict(

@@ -25,20 +25,20 @@ CREWS = {
  'CRAFT': dict(color='#7a3fb3', tag='C', one='Everything made by hand and placed last.',
    people=['Rufus', 'Sanjeetha', 'Andrew', 'Suja', 'Adrian', 'Deric', 'Vk', 'Samuel'],
    groups=[('Figures and angels group', 'make the pipe-cleaner angels, sheep, shepherds, star and spiral angels; paint figures'),
-           ('Decor and backdrop group', 'hang the banners, make trees, plaque, rope, pond dressing, mirror frame')],
+           ('Decor and backdrop group', 'Vk and Samuel order the banner prints and fix the 7 ft rope, then hang the banners; make trees, borrow the queue stands, pond dressing')],
    steps=[('By 3 Dec', 'Make ONE pattern angel and ONE pattern sheep. When they look right, copy them. Do not start the batch before.'),
           ('By 10 Dec', 'Assembly line: one person cuts, one twists, one glues. Angels: 9 small, 1 hero, 30 for the spiral. Sheep: 14.'),
-          ('By 13 Dec', 'Finish figures, trees, plaque, sign, mirror frame, pond dressing. Banners come from the printer. Use only the colours on your piece page: no red, bright green or pink.'),
+          ('By 13 Dec', 'Finish figures, trees, pond dressing. Banners come from the printer. Use only the colours on your piece page: no red, bright green or pink.'),
           ('14–17 Dec', 'Place AFTER Build is installed: figures into the cave and houses, sheep and shepherds in the field, trees and the banners. Lights go in after you.'),
           ('18–20 Dec', 'Check the whole crib from the public spot V, move figures if hidden, help Lights aim.')],
    tools='Glue guns and sticks, scissors, pliers, wire cutters, sewing machine, needles, brushes, paints, hot knife, string, tape measure'),
  'LIGHTS': dict(color='#c79a00', tag='L', one='Every light and every wire, from one safety plug.',
    people=['Austin Joel', 'Richard', 'Allwyn'],
-   groups=[('One crew', 'Austin Joel leads the power tray and thin wires, Richard the ceiling work and banners, Allwyn the light fitting. Borrow helpers from Craft for ceiling days.')],
-   steps=[('By 5 Dec', 'Order everything now: banner print, RCCB plug and boards, 12 V adapters, lights. Give every crew the light-hole list.'),
+   groups=[('One crew', 'Austin Joel leads the power tray and thin wires, Richard the ceiling work, Allwyn the light fitting. Banners: the Stage team (Vk, Samuel). Borrow helpers from Craft for ceiling days.')],
+   steps=[('By 5 Dec', 'Order everything now: RCCB plug and boards, 12 V adapters, lights. Give every crew the light-hole list.'),
           ('By 10 Dec', 'Build on the workshop table: three switched boards on a tray and six small adapters. Test every light for 10 seconds. Write a name on both ends of every wire.'),
-          ('By 13 Dec', 'Cut the thin wires to length and label them. Fix the banner rope if the walls are free.'),
-          ('14–17 Dec', 'One ladder day (borrow the church ladder, two people always): banner rope, banners, the 3 hang points, ceiling wire. Then fit the power tray and leads and every light into the holes the others left.'),
+          ('By 13 Dec', 'Cut the thin wires to length and label them.'),
+          ('14–17 Dec', 'One ladder day (borrow the church ladder, two people always): the 3 hang points, ceiling wire. Then fit the power tray and leads and every light into the holes the others left.'),
           ('18–20 Dec', 'The electrician checks the plug and boards. You aim the lights, set the cave light and test the three switches.'),
           ('21–23 Dec', 'Practise the show: Lamps on low, then Night sky on, then Glory on for 20 to 30 seconds, then all warm, then Night sky off.')],
    tools='Soldering iron, multimeter, wire strippers, screwdrivers, drill, pliers, wire cutters, heat-shrink, ties and labels, plumb line, borrowed ladder, glue gun'),
@@ -55,7 +55,7 @@ def crew_of(block, name):
     if block == 'F': return 'CRAFT'
     if block == 'G': return 'CRAFT' if any(w in n for w in ('census', 'donkeys', 'market', 'palm', 'washing')) else 'BUILD'
     if block == 'I': return 'LIGHTS' if 'hanging' in n else 'CRAFT'
-    if block == 'J': return 'LIGHTS' if 'hanging' in n else 'CRAFT'
+    if block == 'J': return 'CRAFT'   # banners and their rope: Stage team (16 Dec)
     if block == 'K': return 'CRAFT' if 'caravan' in n else 'BUILD'
     if block in ('L', 'M'): return 'CRAFT'
     if block == 'N': return 'CRAFT' if any(w in n for w in ('shepherd boy', 'dog', 'water jar')) else 'BUILD'
@@ -97,7 +97,7 @@ def pieces():
 
 # ---------- shopping rows per crew (no prices) ----------
 CRAFT_WORDS = ('figure', 'holy family', 'ox and', 'wool sheep', 'shepherd', 'census', 'donkeys', 'travellers', 'caravan', 'angel', 'wool', 'olive', 'plaque', 'star base', 'polyfill', 'bead', 'gold', 'banner', 'drape', 'tulle', 'chenille', 'wooden beads', 'sleeping', 'props', 'palm', 'market', 'washing', 'dog', 'herbs', 'mirror', 'sign', 'rope', 'sambrani', 'extinguisher', 'glue-gun', 'stitching', 'eyelets', 'tent')
-LIGHT_ROW_WORDS = ('curtain track', 'banner hanging', 'fishing line', 'ladder', 'scaffold')
+LIGHT_ROW_WORDS = ('curtain track', 'fishing line', 'ladder', 'scaffold')
 def row_crew(k, name):
     n = name.lower()
     if k == 'H': return 'LIGHTS'

@@ -111,7 +111,7 @@ def drawing():
     for e, k, cx, cy, w, d in labels:
         name = e['name'] if e else 'outside stair'
         many = sum(1 for q in E if e and q['name'] == e['name'])
-        big = w * d >= 0.9 or k in ('G5', 'G7', 'G10', 'N3', 'E6', 'L2', 'E7')
+        big = w * d >= 0.9 or k in ('G5', 'G7', 'G10', 'N3', 'E6', 'E7')
         dy = {'B3': 0.55, 'B6': 0.05, 'C1': -0.25, 'B2': -2.4, 'K1': 0, 'G6': 2.6, 'H3': 0}.get(k, 0)
         if k == 'B2': cx, cy = 6.6, 4.1
         if k == 'H3': cx, cy = 2.55, 13.0
@@ -140,7 +140,7 @@ def drawing():
         d.append(dim(a, -0.85, b, -0.85, t, 1))
     d += [ext(0.4, 1.75, 0.4, -1.0), ext(2.4, 1.75, 2.4, -1.0), ext(2.5, 0.5, 2.5, -1.0), ext(3.5, 0.5, 3.5, -1.0)]
     # front row (bottom chain) x positions at the front edge
-    fr = [(0, 1.6, 'N1'), (1.75, 2.05, 'path'), (2.2, 4.2, 'L2'), (4.3, 4.9, 'N5'), (5.0, 6.25, 'G6'), (6.35, SW, 'G1')]
+    fr = [(0, 1.6, 'N1'), (1.75, 2.05, 'path'), (4.3, 4.9, 'N5'), (5.0, 6.25, 'G6'), (6.35, SW, 'G1')]
     for a, b, t in fr:
         d.append(dim(a, SL + 0.55, b, SL + 0.55, f'{t} {fi(b-a)}', -1, size=12)); d += [ext(a, SL, a, SL + 0.7), ext(b, SL, b, SL + 0.7)]
     for i in range(len(fr) - 1):
@@ -187,7 +187,7 @@ def schedule_rows():
             if els:
                 xs = [p[0] for e in els for p in e['poly']]; ys = [p[1] for e in els for p in e['poly']]
                 where = f"x {fi(min(xs))}–{fi(max(xs))}, y {fi(min(ys))}–{fi(max(ys))}"
-            else: where = {'A': 'whole stage', 'C': 'in the guest room on the hill', 'H': 'see lights plan', 'I': 'hangs above the back-right', 'J': 'on the walls', 'M': 'church floor, left of the queue', 'L': 'outside the stage, at V'}.get(k, 'see piece page')
+            else: where = {'A': 'whole stage', 'C': 'in the guest room on the hill', 'H': 'see lights plan', 'I': 'hangs above the back-right', 'J': 'on the walls', 'L': 'outside the stage, at V'}.get(k, 'see piece page')
             if key == 'C6': where = "on the hill face, x 2'2\"–2'9\", y 5'9\"–6'10\""
             if key in ('C2', 'C3', 'C4', 'C5', 'C7'): where = 'guest room on the hill top (+3\'4")'
             if key in ('A2', 'E1'): where = "along the step, y 4'6\", full 8'0\""
@@ -222,7 +222,7 @@ def main():
     for i, s_ in enumerate(summ): extra += T(1520, y + 30 + i * 22, s_, 14, '#222', 'start', '700' if i < 2 else 'normal')
     todo = [('Team 4', 'B2 hill + B3 cave: frame, mesh, paper, plaster cloth, paint'), ('Team 4', 'B4 manger from old wood'), ('Stage team', 'A1–A5 plywood upper layer, step, hatches, skirting'),
             ('Team 2', 'N1 rock outcrop (real rocks), N5 dog, jar, herbs'), ('Team 3', 'H1–H4 lights, I1–I6 star, beads, spiral'), ('Team 1', 'E4 ground, E5 campfire, E8 boulders + thorns, E9 fig tree'),
-            ('Team 5', 'G11 palm, G12 chickens + washing line'), ('Craft', 'F1–F3 angel choir, L1 olives, L2 plaque'), ('Print', 'J2 back banner now 8 × 7 ft (was 9)'),
+            ('Team 5', 'G11 palm, G12 chickens + washing line'), ('Stage team', 'L1 olive trees, L2 rope at V (borrowed stands)'), ('Print', 'J2 back banner now 8 × 7 ft (was 9)'),
             ('Have it', 'Figures: B6, B7, E10, E11, G8, G9, K4, N2 (place only)')]
     y2 = y + 30 + len(summ) * 22 + 30; extra += T(1520, y2, 'TO DO BESIDES THE FOAM BOARDS', 20, '#15151a', 'start', '800')
     for i, (who, what) in enumerate(todo):

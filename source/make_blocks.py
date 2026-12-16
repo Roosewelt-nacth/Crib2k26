@@ -15,7 +15,7 @@ TEAMS = {'A': 'Stage team: Vk, Samuel',
          'G': 'Team 5: Jino, Shibi, Suja, Adrian, Deric, Vk',
          'H': 'Team 3: Austin Joel, Richard, Allwyn',
          'I': 'Team 3: Austin Joel, Richard, Allwyn',
-         'J': 'Team 3: Austin Joel, Richard, Allwyn',
+         'J': 'Stage team: Vk, Samuel',
          'K': 'Team 4: Janet, Mithul, Yugesh, Stephen, Alvin',
          'L': 'Stage team: Vk, Samuel',
          'M': 'Stage team: Vk, Samuel',
@@ -26,31 +26,30 @@ def add(k, **kw): B[k] = kw
 
 add('A', name='Two-layer stage', items='12 second layer (the upper level); the rented deck stays as the lower level',
     window='20 Nov → 5 Dec', days='4', phase='20–22 Nov: measure on site and buy wood (week 1). 23 Nov – 5 Dec: build in the workshop and fit on the deck.',
-    where='Lower level: the rented deck, flat, 8 ft wide × 16 ft long, 2 ft above the church floor. Upper level: a plywood box 8 ft wide × 4.5 ft deep × 1.5 ft high against the back wall (the step starts 11.5 ft from the front). Black skirting on the front and the left side.',
-    rows=[['Plywood 9–12 mm, 8 × 4 ft', '3 sheets', '1,950', '3,900', '5,100'],
-          ['Pine battens 2 × 2 in', '~90 ft', '1,800', '2,000', '2,800'],
-          ['Screws, brackets, clamps, wood glue', 'lot', '400', '400', '700'],
+    where='Lower level: the rented deck, flat, 8 ft wide × 16 ft long, 2 ft above the church floor. Upper level: a RENTED riser 8 ft wide × 4 ft deep × 1.5 ft high, set 6 in off the back wall (its front is 11.5 ft from the stage front; wires run in the gap behind). Black skirting on the front and the left side.',
+    rows=[['Rented riser 8 × 4 ft, 1.5 ft high (stage supplier; get a quote)', '1', '1,500', '2,000', '3,000'],
+          ['Straps or clamps to tie the riser to the deck', '2', '200', '300', '400'],
           ['Black pleated skirting + Velcro (reuse the 2023 skirting for about half the 24 ft)', '24 ft run × 2 ft', '0', '900', '3,000'],
           ['Fire-retardant spray (all cloth, thermocol, cotton)', '4 L', '1,200', '1,200', '2,000'],
-          ['Hatch lids, hinges, floor markers', 'lot', '200', '300', '500']],
-    before=['Measure the real deck: height (2 ft assumed), size, level, and whether you may screw into it. If not, clamp and weigh the boxes down.', 'Mark the 8 × 16 ft grid and the step line 11.5 ft from the front with tape.'],
-    done=['Both boxes are rigid: two people can stand on any part without flex.', 'Hatch lids A, B and C open easily and are labelled.', 'Skirting hides the open front and left side down to the floor.', 'Every piece passes through the church door.'],
+          ['Cover boxes A, B and lid C: offcuts or cartons, paint', 'lot', '0', '200', '400']],
+    before=['Ask the stage supplier NOW for a riser 8 × 4 ft (or two 4 × 4 ft), 1.5 ft high, same make as the deck.', 'Measure the real deck: height (2 ft assumed), size and level.', 'Mark the 8 × 16 ft grid and the step line 11.5 ft from the front with tape.'],
+    done=['The riser is level, strapped to the deck, 6 in off the back wall.', 'Two people can stand on it without movement.', 'Cover boxes A, B and lid C lift off easily.', 'Skirting hides the open front and left side down to the floor.'],
     hands='Everything stands on A. B, C, E, F, G, K, L and M go on after A is placed; H uses the hatches.',
-    tools='Saw, drill, screw gun, spirit level, tape measure, staple gun')
+    tools='Tape measure, spirit level, straps, cutter, brush, staple gun')
 
 add('B', name='Cave, rock hill and Holy Family', items='2 cave, 3 Holy Family with ox, donkey and manger, 5 rock hill',
     window='23 Nov → 14 Dec', days='14',
     where='One unit about 7 × 6 ft, 3.3 ft high, on the lower level with its back against the step. Cave 4 × 2.5 ft at floor level, turned 33° so the 3 ft wide mouth faces the public spot V; arch 2.5 ft high, centre x 4.1, y 7.4. Hill top and house floor at +3.3 ft. Figures 2 ft (hero scale 1:3), ox and donkey about 1 ft.',
     rows=[['Hill frame: pine battens 2 × 2 in, screws', '~70 ft', '1,400', '1,600', '2,200'],
-          ['Chicken mesh 3 ft wide + binding wire (hill and cave shell)', '30 ft', '900', '900', '1,200'],
-          ['Plaster of Paris 25 kg (dip old cloth strips in it)', '3 bags', '1,350', '1,800', '2,400'],
+          ['Chicken mesh 3 ft wide + binding wire (front and left faces only)', '20 ft', '600', '600', '800'],
+          ['Plaster of Paris (dip old cloth strips in it; visible faces only)', '2 bags', '900', '1,200', '1,600'],
           ['Old cotton cloth or jute strips, newspaper (collect)', 'lot', '0', '200', '500'],
           ['Paint: dark brown, sand, cream, olive-grey (1 L each) + 2 old brushes, gloves', '4 L', '800', '1,000', '1,400'],
           ['Real stones, soil and straw (collect)', 'lot', '0', '100', '300'],
           ['Manger: old wood offcuts, small nails', '1', '0', '150', '300'],
           ['Plywood 12 mm base, 8 × 4 ft', '2 sheets', '1,300', '2,600', '3,400'],
           ['Clay lamp', '1', '100', '100', '200']],
-    before=['Wear a mask for plaster dust; cut thermocol outdoors; fire-retardant spray every cut surface.', 'The Holy Family, ox and donkey statues are already available: nothing to buy or make, only place them.', 'Make a cardboard mock-up of cave + house first (see the stack note).'],
+    before=['Wear gloves and a mask for plaster dust; cover the floor with an old sheet.', 'The Holy Family, ox and donkey statues are already available: nothing to buy or make, only place them.', 'Before plastering, stand the guest room (C) dry on the frame top and the Holy Family in the cave to check the fit from the public spot.'],
     done=['Rock reaches +3.3 ft and about 10 in of rock sits above the arch.', 'From V the manger and baby are visible and not hidden by the arch.', 'Every piece fits through the church door.', 'Holes and 1 ft cable tails are left for the cave lights (block H fits them).'],
     hands='C (house) rests on the hill top. E (field) and K (far village) sit beside it. H fits the cave and manger lights.',
     tools='Hot-wire cutter, hot knife, trowel, mesh cutters, glue gun, brushes, sculpting clay, dust mask')
@@ -176,19 +175,19 @@ add('K', name='Far village and Magi caravan', items='14 far village (1:24), 15 M
     hands='Sits on the right wall beside B. H fits the micro LEDs and the lanterns.',
     tools='Craft knife, tweezers, small brushes')
 
-add('L', name='Foreground and view spot', items='23–24 olive trees, 25 "find 12 details" plaque, 30 public view spot and rope',
-    window='19 Dec → 23 Dec (olives and plaque can start earlier)', days='4',
+add('L', name='Foreground and view spot', items='23–24 olive trees, 30 public view spot and rope (borrowed church queue stands)',
+    window='19 Dec → 23 Dec (olives can start earlier)', days='4',
     where='V is 3 ft left and 3 ft in front of the stage corner, eye 5.2 ft above the floor. Rope barrier curved 5 ft from the stage front, 4 ft clear aisle. Olive 23 grows from the front-left rocks at x 0.7, y 14.3 (2.6 ft tall); olive 24 at x 3.55, y 11.9 (1.8 ft); plaque 2 × 0.4 ft at x 2.2–4.2, y 15.5–15.9.',
-    rows=[['Jute rope 15 m + 4 brass or wood posts', '1 set', '1,000', '1,200', '2,200'],
+    rows=[['Rope barrier: borrow the church queue stands or posts', '1 set', '0', '0', '0'],
           ['Floor marker, signage, printing', 'lot', '300', '400', '800'],
           ['CO2 extinguisher (if the church has none)', '1', '0', '0', '3,000'],
           ['Sambrani brass holder (closed)', '1', '300', '300', '800'],
           ['Olive trees (wire, jute, paper, dried leaves)', '2', '800', '800', '1,200'],
-          ['Plaque: wood + printed icons', '1', '300', '900', '1,500']],
+          ],
     before=['Confirm the extinguisher location and the exit with the church.', 'Print the signs (A4, large type).'],
     done=['Six people can stand at V with the full view.', '4 ft clear aisle for wheelchairs; cables under a ramp or taped flat.', 'Olive trees are darker and less saturated than the field behind.', 'Extinguisher and exit are marked.'],
-    hands='Last to place. Plaque and olives stand on A at the front; the rope and signs are on the church floor.',
-    tools='Rope, posts, floor tape, printer, wire, jute')
+    hands='Last to place. Olives stand on A at the front; the rope and signs are on the church floor.',
+    tools='Borrowed queue stands, floor tape, printer, wire, jute')
 
 add('M', name='Selfie mirror (church floor)', items='32 selfie mirror (photo spot on the church floor beside V); the pond is now part of the crib (block N)',
     window='11 Dec → 20 Dec', days='4',
@@ -214,9 +213,11 @@ add('N', name='Foreground: rocks, pond, shepherd boy, front wall', items='31 pon
     done=['From V the rocks, boy and wall frame the scene but hide nothing (check from V).', 'Everything here is darker and larger than the field behind.', 'Hatch C opens without moving a rock.', 'The pond sits flush in the scene floor, edged by rocks and reeds, no water on the deck; H fits two cool-white pond lights.', 'Each piece lifts out on its own.'],
     hands='Sits on A at the front. L plants olive 23 in the rocks; H runs the path of light between them.',
     tools='Hot knife, trowel, glue gun, brushes, gloves')
-for _k, _t in TEAMS.items(): B[_k]['team'] = _t
+for _k, _t in TEAMS.items():
+    if _k in B: B[_k]['team'] = _t
 
-ORDER = list('ABCEFGHIJKLMN')
+B.pop('M', None); TEAMS.pop('M', None)   # 16 Dec (user): selfie mirror dropped
+ORDER = list('ABCEFGHIJKLN')
 ALL = ORDER
 ADDITIONAL = []
 

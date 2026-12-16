@@ -89,6 +89,15 @@ LOOK = {
  'N5': 'A small sleeping clay dog, a terracotta water jar 5 in high, and a strip of herbs and reeds along the front.',
 }
 
+
+# ---- 16 Dec (user): plaque (old L2) and the selfie mirror (block M) dropped; rope barrier is now L2 ----
+def _renum(d):
+    if not isinstance(d, dict): return
+    for k in ('L2', 'M1', 'M2'): d.pop(k, None)
+    if 'L3' in d: d['L2'] = d.pop('L3')
+_renum(LOOK)
+LOOK.update({'A1': 'A plain rented stage riser, 8 ft wide, 4 ft deep and 1 ft 6 in high, standing level 6 in in front of the back wall. Its top is the upper level of the crib.', 'A2': 'No plywood face: the front of the riser is hidden behind the printed stacked-stone wall of block E.', 'A3': 'Two small loose boxes painted dark earth on the riser top, and one loose square lid in the front-left corner, all lifting off by hand.'})
+
 def ftin(x):
     """Feet as '4 ft 6 in' to the nearest 1/4 in."""
     if x is None: return ''

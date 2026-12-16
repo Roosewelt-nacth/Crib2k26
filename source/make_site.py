@@ -62,7 +62,7 @@ def light_data():
 
 def P(*pts, r=0.4): return [[round(x - r, 2), round(y - r, 2), round(x + r, 2), round(y + r, 2)] for x, y in pts]
 POS = {
- 'A1': [[0, 0, 4, 4.5], [4, 0, 8, 4.5]], 'A2': [[0, 4.35, 8, 4.65]], 'A3': [[0, 0.2, 1.2, 1.0], [1, 3.6, 2, 4.4], [0, 15, 1, 16]], 'A4': [[0, 15.85, 8, 16.1], [-0.15, 0, 0.1, 16]], 'A5': [[0, 0, 8, 16]],
+ 'A1': [[0, 0.5, 8, 4.5]], 'A2': [[0, 4.35, 8, 4.65]], 'A3': [[0, 0.6, 1.2, 1.4], [1, 3.6, 2, 4.4], [0, 15, 1, 16]], 'A4': [[0, 15.85, 8, 16.1], [-0.15, 0, 0.1, 16]], 'A5': [[0, 0, 8, 16]],
  'B1': [[1.65, 1.7, 8, 9.8]], 'B2': [[1.65, 1.7, 8, 9.8]], 'B3': [[1.74, 5.29, 6.46, 9.51]], 'B4': [[3.8, 7.2, 4.7, 7.8]], 'B5': [[3.3, 8.0, 3.6, 8.3]], 'B6': [[2.43, 6.23, 5.61, 8.82]], 'B7': [[4.3, 6.0, 5.5, 6.8]],
  'C1': [[2.66, 4.22, 7.11, 8.02]], 'C2': [[2.5, 5.8, 2.9, 6.1], [5.9, 7.85, 6.25, 8.2]], 'C3': [[2.66, 4.22, 7.11, 8.02]], 'C4': [[2.66, 4.22, 7.11, 8.02]], 'C5': [[2.66, 4.22, 7.11, 8.02]], 'C6': [[2.15, 5.75, 2.75, 6.85]], 'C7': [[2.66, 4.22, 7.11, 8.02]],
  'E1': [[0, 4.35, 8, 4.65]], 'E2': [[0.4, 1.75, 2.4, 3.05]], 'E3': [[2.5, 0.5, 3.5, 1.5]], 'E4': [[0, 0, 2.6, 9.6]], 'E5': [[0.85, 8.15, 1.15, 8.45]], 'E6': [[0, 6.3, 1.55, 6.55]], 'E7': [[0.05, 4.6, 0.95, 5.35]],
@@ -70,7 +70,7 @@ POS = {
  'F1': [[0.4, 1.0, 2.8, 4.0]], 'F2': [[1.45, 2.25, 1.75, 2.55]], 'F3': [[0.4, 1.0, 2.8, 4.0]],
  'G1': [[6.35, 14, 8, 16]], 'G2': [[6.5, 12.4, 8, 13.9]], 'G3': [[6.6, 11, 8, 12.3]], 'G4': [[6.8, 9.9, 8, 10.9]], 'G5': [[7, 9.15, 8, 9.85]], 'G6': [[5, 9.2, 6.55, 16]], 'G7': [[4.7, 10.75, 5.6, 11.65]],
  'G8': [[3.95, 12.4, 5.35, 13.4]], 'G9': [[3.6, 10.3, 4.7, 10.9]], 'G10': [[4.4, 14.7, 5.05, 15.55]], 'G11': [[5.15, 9.8, 5.85, 10.5]], 'G12': [[4.8, 11.7, 5.1, 11.95]],
- 'H1': [[0, 0.2, 1.2, 1.0]], 'H2': [[0.2, 0, 0.45, 16], [0, 0.3, 8, 0.55], [7.75, 0, 8, 16]],
+ 'H1': [[0, 0.6, 1.2, 1.4]], 'H2': [[0.2, 0, 0.45, 16], [0, 0.3, 8, 0.55], [7.75, 0, 8, 16]],
  'H3': P((3.4, 8.3), (4.4, 7.0), (4.0, 7.6), (4.8, 6.7), (5.1, 6.0), (1.0, 8.3), (6.5, 15), (6.8, 10.4), (2.85, 11.2), (7.45, 7), r=0.35),
  'H4': P((1.6, 6.4), (2.45, 8.6), (2.0, 0.8), (7.3, 2.0), (1.8, 2.3), (0.9, 11.2), (1.4, 12.4), r=0.4),
  'I1': [[6.3, 0.7, 7.3, 1.7]], 'I2': [[6.0, 0.4, 7.6, 2.0]], 'I3': P((6.8, 1.2), (6.5, 2.2), (6.2, 3.2), (5.9, 4.2), (5.7, 4.8), r=0.45), 'I4': P((6.5, 2.2), (6.2, 3.2), (5.9, 4.2), (5.7, 4.8), r=0.45),
@@ -81,6 +81,14 @@ POS = {
  'M1': [[-7.0, 18.5, -5.0, 19.5]], 'M2': [[-5.0, 19.6, -4.3, 20.4]],
  'N1': [[0, 13.6, 1.7, 16]], 'N2': [[2.5, 14.9, 3.1, 15.4]], 'N3': [[2.5, 14.55, 4.35, 14.85]], 'N4': [[0.35, 10.3, 1.95, 13.3]], 'N5': [[2.5, 14.9, 4.9, 16.0]],
 }
+
+
+# ---- 16 Dec (user): plaque (old L2) and the selfie mirror (block M) dropped; rope barrier is now L2 ----
+def _renum(d):
+    if not isinstance(d, dict): return
+    for k in ('L2', 'M1', 'M2'): d.pop(k, None)
+    if 'L3' in d: d['L2'] = d.pop('L3')
+_renum(POS)
 
 def labels():
     out = {}
@@ -213,7 +221,7 @@ function pieceDetail(p){
   h+=`<h3>Check</h3><ul class="ck">${p.checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`;return h}
 function block(k,pin){
   const b=D.blocks[k];if(!b){home();return}const ps=byBlock[k]||[];let pinned=pin&&ps.find(p=>p.key===pin)?pin:(ps[0]&&ps[0].key);let shown=pinned;
-  app.innerHTML=`<p><a href="#" style="color:var(--acc)">← Top view</a></p><div class="chips"><span class="chip" style="background:${b.color};color:#fff">${k}</span><span class="chip">${esc(b.team)}</span><span class="chip">build ${esc(b.window)}</span>${FB&&FB.teams.some(t=>t.pieces.some(pc=>pc.key[0]===k))?`<a class="chip" href="#boards/${FB.teams.find(t=>t.pieces.some(pc=>pc.key[0]===k)).code}" style="text-decoration:none">Foam-board parts</a>`:''}</div><h1 style="margin:.1em 0">${esc(b.name)}</h1>
+  app.innerHTML=`<p><a href="#" style="color:var(--acc)">← Top view</a></p><div class="chips"><span class="chip" style="background:${b.color};color:#fff">${k}</span><span class="chip">${esc(b.team)}</span><a class="chip" href="../boards/video/blocks/${k}.mp4" style="text-decoration:none;background:#8a5a12;color:#fff">▶ Block video</a>${FB&&FB.teams.some(t=>t.pieces.some(pc=>pc.key[0]===k))?`<a class="chip" href="#boards/${FB.teams.find(t=>t.pieces.some(pc=>pc.key[0]===k)).code}" style="text-decoration:none">Foam-board parts</a>`:''}</div><h1 style="margin:.1em 0">${esc(b.name)}</h1>
   <p>${esc(b.where)}</p>${lightsCard(k)}<div class="blk"><div><div class="menu" id="menu">${ps.map(p=>`<div class="mi" data-k="${p.key}">${p.img?`<img src="${p.img}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(p.name)}</b><small>${p.crew}${p.have?' · have it':''}${p.lit?' · light':''}</small></div></div>`).join('')}</div>
   <div class="mini" style="margin-top:14px"><div class="chips">${piecesBtn()}${lightsBtn()}</div>${topSVG(k,false)}</div></div><div class="card" id="det"></div></div>`;
   const det=document.getElementById('det');

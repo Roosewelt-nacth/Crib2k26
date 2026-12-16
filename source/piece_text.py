@@ -325,13 +325,13 @@ S['J1'] = ['Mark a line 7 ft above the deck along the back wall and the right wa
 
 # ---------------- SHORT steps for every other piece (14 Dec, user: few words, max 4 steps) ----------------
 S.update({
- 'A1': ['Make 2 square pine frames, 4 ft 6 in a side (top and bottom).', 'Screw 9 legs between them, 1 ft 5½ in long.', 'Screw 12 mm plywood on top. Screw every 6 in.', 'Make 2. Write U1, U2. Stand on it: no wobble.'],
+ 'A1': ['Per box: 2 pine frames 4 ft wide × 4 ft 6 in deep (top and bottom). Make 2 boxes.', 'Screw 9 legs between them, 1 ft 5½ in long.', 'Screw 12 mm plywood on top. Screw every 6 in.', 'Make 2. Write U1, U2. Stand on it: no wobble.'],
  'A2': ['Screw an 8 ft × 1 ft 6 in plywood strip on the box fronts.', 'Screw a 1 ft strip at the right end.', 'Screw a 4 ft 6 in panel on the left side of U1.'],
  'A3': ['Cut holes: A 14½ × 9½ in, B 12 × 9½ in, C 12 × 12 in.', 'Cut each lid ⅛ in smaller. Add a 1 in finger hole.', 'Screw a strip under each hole edge. Lid sits flat.', 'Write A, B, C on the lids.'],
  'A4': ['Stick hook tape along the front and left deck edge (24 ft).', 'Press the black skirt on. It just touches the floor.'],
  'A5': ['Tape the 8 × 16 ft outline on the deck.', 'Mark every 1 ft on the left and front edges.', 'Tape the step line 11.5 ft from the front.'],
  'B1': ['Draw the hill shape on plywood (see top view).', 'Cut in 2–3 pieces, none wider than 4 ft. Number them.', 'Cut out 4 ft × 2 ft 6 in for the cave floor.'],
- 'B2': ['Frame: 2 × 2 in battens, posts 3 ft 3 in high every 2 ft. Screw the 12 mm top for the guest room.', 'Bend chicken mesh over it into rock shapes. Leave the cave mouth: 3 ft wide, 2 ft 6 in high.', 'Push crumpled newspaper under the mesh for bumps and ledges. Tape it.', 'Dip old cloth strips in runny plaster. Lay 2 layers. Squeeze folds and cracks while wet. Press real stones in at the foot.'],
+ 'B2': ['Frame: 2 × 2 in battens, posts 3 ft 3 in high every 2 ft. Screw the 12 mm top for the guest room.', 'Mesh ONLY the front and left faces (seen from the public spot). Leave the cave mouth 3 ft × 2 ft 6 in. Back and right: old cardboard.', 'Push crumpled newspaper under the mesh for bumps and ledges. Tape it.', 'Dip old cloth strips in runny plaster. Lay 2 layers. Squeeze folds and cracks while wet. Press real stones in at the foot.'],
  'B3': ['Inside: same mesh + plaster cloth. Low, uneven roof. Floor: real soil and straw.', 'Paint everything thin dark brown. Push it into every crack.', 'Dry-brush: almost-dry brush, sand colour, then cream, only on the bumps. Inside stays darker.', 'Dust olive-grey in the cracks at the foot. Smoky dark on the cave roof.'],
  'B4': ['Nail 4 wood offcuts into a trough 1 ft × 6 in, 6 in high, on 2 short legs.', 'Scratch with a wire brush. Wash with thin brown paint.', 'Fill with straw. Baby Jesus on top.'],
  'B5': ['Roll clay 3 in long. Press a dip on top.', 'Dry 1 day. Paint brown. Put a small orange bead in the dip.'],
@@ -393,3 +393,13 @@ def checks(key, has_size, lit):
     except ImportError:
         pass
     return c + (['Light works'] if lit else [])
+
+# ---- 16 Dec (user): plaque (old L2) and the selfie mirror (block M) dropped; rope barrier is now L2 ----
+def _renum(d):
+    if not isinstance(d, dict): return
+    for k in ('L2', 'M1', 'M2'): d.pop(k, None)
+    if 'L3' in d: d['L2'] = d.pop('L3')
+_renum(S)
+S['A1'] = ['Ask the stage supplier for a riser 8 × 4 ft (or two 4 × 4 ft), 1 ft 6 in high.', 'Set it 6 in off the back wall. Its front edge is 11 ft 6 in from the stage front.', 'Strap it to the deck. Check it is level and does not move.']
+S['A2'] = ['Nothing to build: Team 1 covers the riser front and left end with the printed stone panels (E1).', 'Check the riser front is straight across the full 8 ft.']
+S['A3'] = ['A: a loose box 1 ft 3 in × 10 in, 6 in high (offcut or strong carton) over the power boards, riser top back-left.', 'B: a loose box 1 ft × 10 in, 4 in high, riser front-left, for the field wires.', 'C: a loose 1 × 1 ft lid at the stage front-left corner, under the rocks.', 'Paint them dark earth. Write A, B, C inside.']

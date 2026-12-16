@@ -7,7 +7,7 @@ O = {}
 
 O['A'] = [
  ('Upper box U1 (left) and U2 (right): make 2 the same', '4 ft wide × 4.5 ft deep × 1.5 ft high each. U1 at x 0–4, U2 at x 4–8, both y 0–4.5 against the back wall.',
-  '2 × 2 in pine battens (about 45 ft per box), 12 mm plywood top 4.5 × 4.5 ft, 2½ in screws, wood glue only on the top.',
+  '2 × 2 in pine battens (about 45 ft per box), 12 mm plywood top 4 × 4.5 ft, 2½ in screws, wood glue only on the top.',
   'Reuse 2023 plywood and battens first. Screw, do not nail, so the boxes come apart and are used again next year.',
   ['Cut 4 battens 4.5 ft and 4 battens 4.2 ft; screw them into two square rings 4.5 × 4.5 ft (top ring and bottom ring).',
    'Cut 9 legs 1.5 ft minus 12 mm (17½ in). Screw one in each corner, one mid-side and one in the centre, between the two rings.',
@@ -55,8 +55,8 @@ O['B'] = [
    'Cut the base in 2–3 pieces along straight lines, none wider than 4 ft.',
    'Number each piece B1, B2, B3 underneath.',
    'Cut a 4 × 2.5 ft notch where the cave floor goes; the cave floor is the deck itself.']),
- ('Rock hill', 'About 7 × 6 ft base, up to 3.3 ft high, back against the step; keep 1 ft free behind for cables.',
-  'Pine battens 2 × 2 in about 70 ft, chicken mesh, newspaper, old cotton cloth or jute strips, plaster of Paris, real stones, dark brown, sand, cream and olive paint.',
+ ('Rock hill', 'About 7 × 6 ft base, up to 3.3 ft high, back against the riser front (step); wires run in the 6 in gap behind the riser.',
+  'Pine battens 2 × 2 in about 70 ft, chicken mesh 20 ft (front and left faces only), newspaper, old cotton cloth or jute strips, plaster of Paris, real stones, dark brown, sand, cream and olive paint.',
   'Make it in the numbered pieces of the base so it can be stored and reused next year.',
   ['Cut thermocol layers to the outline, each layer about 2 in smaller than the one below; glue with PVA.',
    'Build up about 10 layers to 3.3 ft at the highest point (the house sits on top).',
@@ -581,3 +581,13 @@ BOX['J'] = BOX['J'][:3]
 for _k in ('G', 'C'):
     O[_k] = [tuple(x.replace('6 mm plywood', '2 mm printed foam board').replace('4 mm plywood', '2 mm printed foam board').replace('plywood box', 'foam-board box') if isinstance(x, str) else x for x in o) for o in O[_k]]
 for _k in O: assert len(BOX[_k]) == len(O[_k]), _k
+# 16 Dec (user): plaque dropped (rope barrier becomes L2), selfie mirror block M dropped
+del O['L'][1]; del BOX['L'][1]; O.pop('M', None); BOX.pop('M', None)
+# 16 Dec (user): the upper level is a RENTED RISER, not built boxes
+O['A'][0] = ('Rented riser (upper level)', 'Platform 8 ft wide × 4 ft deep × 1.5 ft high (one 8 × 4 ft or two 4 × 4 ft) from the stage supplier. Set 6 in off the back wall, so its front edge is at y 4.5 (11.5 ft from the front). The 6 in gap behind takes the wires.',
+  'Rented platform(s) 1.5 ft high, same make as the deck; 2 straps or clamps to tie it to the deck.', 'Nothing to build. It goes back with the deck.', []) + tuple(O['A'][0][5:])
+O['A'][1] = ('Step face (covered by E1)', 'The riser front, 8 ft × 1.5 ft at y 4.5, and its left end: covered by the printed stone-wall panels of E1 (Team 1).',
+  'None.', 'Nothing to buy.', []) + tuple(O['A'][1][5:])
+O['A'][2] = ('Cover boxes A, B and hatch C', 'A: loose box 1 ft 3 in × 10 in × 6 in high over the power boards on the riser top, back-left (x 0–1.2, y 0.6–1.4) · B: loose box 1 ft × 10 in × 4 in at the riser front-left (x 1.0–2.0, y 3.6–4.4) for the field wires · C: loose 1 × 1 ft lid at the front-left corner (x 0–1, y 15–16) under the rocks.',
+  'Plywood offcuts or strong cartons, dark earth paint.', 'Loose: they lift off and are kept for next year.', []) + tuple(O['A'][2][5:])
+BOX['A'][0] = (8.0, 4.0, 1.5)
