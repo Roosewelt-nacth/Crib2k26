@@ -1,0 +1,38 @@
+piece	name	label	part	w_in	h_in	qty
+G4	House 4	G4-01	front wall	14½	24	1
+G4	House 4	G4-02	side wall, front	11¾	24	1
+G4	House 4	G4-03	side wall, back	11¾	24	1
+G4	House 4	G4-04	back brace	14½	2	2
+G4	House 4	G4-05	flat roof	15½	13	1
+G4	House 4	G4-06	roof edge, long	15½	1½	2
+G4	House 4	G4-07	roof edge, short	12¾	1½	2
+G4	House 4	G4-08	ring, long	14¼	1	2
+G4	House 4	G4-09	ring, short	11½	1	2
+G4	House 4	G4-10	corner strip	¾	22¾	8
+G7	Well	G7-01	well wall	34¾	7¼	1
+G7	Well	G7-02	well water	10½	10½	1
+G7	Well	G7-03	post strip	¾	13	4
+G7	Well	G7-04	cross beam	¾	12½	2
+G10	Market stall	G10-01	counter front	7¾	5	1
+G10	Market stall	G10-02	counter side	4	5	2
+G10	Market stall	G10-03	counter top	7¾	4¼	1
+G10	Market stall	G10-04	post strip	¾	13	4
+G10	Market stall	G10-05	awning	9	6	1
+E2	Sheepfold	E2-01	outer back	24	3	1
+E2	Sheepfold	E2-02	inner back	22	3	1
+E2	Sheepfold	E2-03	top of the back	24	1	1
+E2	Sheepfold	E2-04	outer side	15½	3	2
+E2	Sheepfold	E2-05	inner side	13½	3	2
+E2	Sheepfold	E2-06	top of the side	15½	1	2
+E2	Sheepfold	E2-07	outer front piece	10	3	2
+E2	Sheepfold	E2-08	inner front piece	8	3	2
+E2	Sheepfold	E2-09	top of the front piece	10	1	2
+E2	Sheepfold	E2-10	gate end	1	3	2
+E8	Trough	E8-01	trough long side	6	2	2
+E8	Trough	E8-02	trough end	2¼	2	2
+E8	Trough	E8-03	trough bottom	6	2½	1
+E7	Shepherds' tent	E7-01	tent roof	12	11	1
+E7	Shepherds' tent	E7-02	tent back	10¾	6	1
+E7	Shepherds' tent	E7-03	tent side, left	9	8½	1
+E7	Shepherds' tent	E7-04	tent side, right	9	8½	1
+G4	House 4	G4-11	base	14½	12	3
